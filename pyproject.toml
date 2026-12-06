@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embodied-cap-harness"
+version = "0.1.0"
+description = "Embodied Code as Policies research harness for RoboCasa"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2,<3", "mujoco>=3.3,<3.4", "scipy", "Pillow",
+  "requests", "imageio", "imageio-ffmpeg"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["legacy"]

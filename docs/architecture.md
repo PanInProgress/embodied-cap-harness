@@ -1,0 +1,18 @@
+# 模块边界与运行方式
+
+- perception：提取观测与目标测量，不制定任务阶段。
+- world：持有扁平节点、ID 关系、空间表面和精简记忆；为运动与规划提供统一查询。
+- motion：依据世界证据执行短时伺服，返回实际进展、退出原因和恢复条件。
+- planning：维护任务图并生成节点级 code policy。
+- runtime：编排观测、规划、policy、原语与回灌；服务客户端连接独立 GPU 解释器。
+- contracts：共用类型、API 描述、依赖捕获与证据失效约束。
+- workers：GPU 计算实现；按文件路径启动，随安装包分发，不依赖当前工作目录寻找脚本。
+
+本次按职责归属迁移现有模块，保留算法与控制语义；这不是依赖倒置重写。
+现有 world、motion 与 runtime 之间仍有运行时交叉依赖，后续应通过协议接口逐步解耦。
+跨层调用使用明确的包导入，不保留原顶层 perception 别名。
+
+从仓库根目录先执行 `pip install -e .`，再运行 `python -m tests.run_contract_tests`。
+真实任务入口：`python examples/close_drawer.py`。
+底盘专项验收：`python scripts/validate_base_rotation_axis.py`。
+实验导出：`python scripts/export_search_run.py --help`。

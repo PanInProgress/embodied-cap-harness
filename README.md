@@ -12,15 +12,28 @@
 
 全局持久三维占据地图不是必需结构。局部规划几何从表面记录生成。几何工作进程常驻；SAM3 处理器在语义工作进程中复用。
 
-## 文件布局
+## 项目结构
 
-- `perception/`：当前云端 42 个核心模块。重点为 `world_model.py`、`world_memory.py`、`world_queries.py`、`world_parts.py`、`primitives.py`、`motion_loop.py`、`harness.py`、`task_graph.py`、`planner_prompts.py`、`node_planner.py`。
-- `run_typed_drawer_task.py`：给定四阶段图的 CloseDrawer 实验入口；会真实调用 VLM，产生费用。
-- `gpu_geometry_service.py` / `gpu_depth_labels.py` / `sam3_box_infer.py`：常驻 GPU 服务及计算实现。
-- `validate_base_rotation_axis.py`：真实底盘旋转专项验收。
-- `run_contract_tests.py`：当前契约回归集合；其他 `test_*.py` 为保留的历史检查，未全部纳入当前验收集合。
-- `export_search_run.py`：精简实验数据导出。
-- `SOURCE_MANIFEST.json`：整理前云端导出文件的 SHA-256；发布副本仅作路径与文档适配，原始运行目录未改动。
+```text
+embodied-cap-harness/
+├── pyproject.toml              # 可安装的 Python 项目与依赖
+├── src/embodied_cap_harness/
+│   ├── perception/             # RGB-D、分割、VLM 定位及三维测量
+│   ├── world/                  # 世界记录、几何、关联、查询与证据存储
+│   ├── motion/                 # 原语、伺服、可达性与局部路径
+│   ├── planning/               # 任务图、提示词和节点策略生成
+│   ├── runtime/                # Harness 编排、policy 执行与服务客户端
+│   ├── contracts/              # 数据类型、执行证据和 API 契约
+│   └── workers/                # 常驻 GPU 服务、深度处理和 SAM3
+├── examples/close_drawer.py    # 真实任务示例，会调用 VLM
+├── scripts/                    # 几何专项验收与结果导出工具
+├── tests/                      # 契约回归与历史检查
+└── docs/                       # 架构、验证和源码迁移记录
+```
+
+运行代码统一从 `embodied_cap_harness` 导入，测试和实验入口不进入发行包。
+`docs/source_manifest.json` 保留整理前云端导出文件哈希；`docs/layout_migration.json` 记录路径迁移。
+当前验收集合由 `tests/run_contract_tests.py` 明确列出；其他历史检查不自动计为当前验收。
 
 ## 环境与上游版本
 
@@ -35,7 +48,7 @@
 | SAM3 | `31cb7e624e4fe95301b1be1d4e809111593d2e45` |
 | HexaShell（参考来源，非启动依赖） | `914d482e1d9fcf9a6b55c5e3b9334eafb534658f` |
 
-在主环境安装 RoboCasa、robosuite 对应源代码及资产，再 `pip install -r requirements.txt`。另建 GPU 工作环境，安装对应 PyTorch 与 SAM3 源码依赖，准备有权使用的 SAM3 权重。该仓库不包含仿真资产、上游源码或模型权重；分别遵循各自许可与安装说明。
+在主环境安装 RoboCasa、robosuite 对应源代码及资产，再 `pip install -e .`。另建 GPU 工作环境，安装对应 PyTorch 与 SAM3 源码依赖，准备有权使用的 SAM3 权重。该仓库不包含仿真资产、上游源码或模型权重；分别遵循各自许可与安装说明。
 
 ```bash
 # 在主环境，仓库根目录执行；路径替换为实际路径。
@@ -47,13 +60,13 @@ export HARNESS_GEOMETRY_GPU=0
 export HARNESS_SEMANTIC_GPU=0
 export MUJOCO_GL=egl
 export PYOPENGL_PLATFORM=egl
-python run_contract_tests.py
-python run_typed_drawer_task.py
+python -m tests.run_contract_tests
+python examples/close_drawer.py
 ```
 
 `.env.example` 只提供变量清单，不会自动加载。主环境也需能使用 RoboCasa 资产。EGL 必须先在目标主机上独立验收；若需指定 NVIDIA vendor JSON，外部设置 `__EGL_VENDOR_LIBRARY_FILENAMES`。没有把原主机的驱动库打包进来。`HARNESS_WORKER_PYTHON` 未设时使用当前解释器，因而该解释器必须同时具备 GPU 工作依赖。
 
-模型与端点目前在 `perception/llm_planner.py` 中配置为 `qwen3.8-flash` 和 DashScope compatible chat completions；使用前确认账户可调用该模型。API 密钥仅从环境读取。
+模型与端点目前在 `src/embodied_cap_harness/planning/llm_planner.py` 中配置为 `qwen3.8-flash` 和 DashScope compatible chat completions；使用前确认账户可调用该模型。API 密钥仅从环境读取。
 
 ## 实验记录和限制
 
@@ -61,6 +74,6 @@ python run_typed_drawer_task.py
 
 此前真实专项验收：一次约 60° 底盘旋转执行 44 步、72.05 秒，实际约 58.1°，轴位置变化约 0.814 mm。多视角搜索实验执行 200 步、930.92 秒；这些数据不构成完整六视图扫描或任务成功。最近端到端仍受目标身份/几何质量及模型服务网络错误影响，不能宣称已经跑通。需要继续分别验收定位、持续引用、接近、接触及真实抽屉位移。
 
-本次发布仅整理当前实现、消除启动路径硬编码、提供测试入口和复现说明，没有重新运行完整 RoboCasa 任务。精确回归结果见 `VALIDATION.md`。
+本次发布仅整理当前实现、消除启动路径硬编码、提供测试入口和复现说明，没有重新运行完整 RoboCasa 任务。精确回归结果见 `docs/validation.md`。
 
 仓库名称和介绍可以之后在 GitHub Settings 修改。当前未附加新的开源许可证；公开可见不自动授予额外的使用许可。

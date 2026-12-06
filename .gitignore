@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.secrets/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+outputs/
+artifacts/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.npy
+*.tar.gz

@@ -1,0 +1,8 @@
+# Install the pinned RoboCasa and robosuite source checkouts separately.
+numpy==2.2.5
+mujoco==3.3.1
+scipy
+Pillow
+requests
+imageio
+imageio-ffmpeg

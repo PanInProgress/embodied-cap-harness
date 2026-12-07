@@ -64,6 +64,8 @@ class PrimitiveContext:
                  on_step=None, observe=None, check_corridor=None,
                  check_base_path=None, visibility_map=None, fast_motion_check=None):
         self.env, self.world, self.updater = env, world, updater
+        from embodied_cap_harness.backends.robocasa import RoboCasaBackend
+        self.backend = RoboCasaBackend(env)
         self.segment_fn, self.on_step, self.observe = segment_fn, on_step, observe
         self.check_corridor, self.check_base_path = check_corridor, check_base_path
         self.visibility_map=visibility_map
@@ -76,30 +78,21 @@ class PrimitiveContext:
         self.robot_estimator = RobotStateEstimator(env)
 
     def _action(self, arm6=None, gripper=None, base=None, torso=None):
-        parts = {}
-        if arm6 is not None:
-            parts["right"] = np.asarray(arm6, dtype=float)
-        if torso is not None:
-            parts["torso"] = np.atleast_1d(torso).astype(float)
-        if base is not None:
-            parts["base"] = np.asarray(base, dtype=float)
-        if (base is not None or torso is not None) and (arm6 is None or np.allclose(arm6,0)):
-            # RoboSuite HYBRID_MOBILE_BASE otherwise defaults to arm mode.
-            # Base/torso primitives own those DOFs; the arm's desired pose must
-            # follow its moving origin rather than counteracting that motion.
-            parts['base_mode']=1
-        if gripper is not None:
-            parts["right_gripper"] = np.asarray(gripper, dtype=float)
-        return self.env.robots[0].create_action_vector(parts)
+        # Legacy tests construct contexts without __init__; keep that path usable.
+        from embodied_cap_harness.backends.robocasa import RoboCasaBackend
+        backend = getattr(self, 'backend', None) or RoboCasaBackend(self.env)
+        return backend.action(arm6, gripper, base, torso)
 
     def _gripper(self, close):
         return np.array([1.0 if close else -1.0])
 
     def step(self, arm6=None, gripper=None, base=None, torso=None, update_world=True):
+        from embodied_cap_harness.runtime.command_executor import command_checkpoint
+        command_checkpoint()
         if gripper is None:
             gripper = self._gripper(self.gripper_closed)
-        before = self.env._get_observations()
-        obs, _, _, _ = self.env.step(self._action(
+        before = self.backend.observe()
+        obs, _, _, _ = self.backend.step(self._action(
             arm6=arm6, gripper=gripper, base=base, torso=torso))
         self.step_count += 1
         self.robot_estimator.update(obs, self.step_count)
@@ -159,7 +152,7 @@ class PrimitiveContext:
         return result
 
     def observe_now(self, force=False):
-        obs = self.env._get_observations()
+        obs = self.backend.observe()
         self.robot_estimator.update(obs, self.step_count)
         if self.segment_fn is not None:
             self.segment_fn(obs, self.step_count, force=force)

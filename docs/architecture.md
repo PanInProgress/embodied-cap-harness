@@ -1,5 +1,9 @@
 # 模块边界与运行方式
 
+2026-12-07 执行边界增量：`HarnessApi.invoke → RobotClient → CommandExecutor → 原语`。
+`RoboCasaBackend` 已接管原语主路径的动作构造、观测和步进；FK 与部分状态直读尚未迁移。
+当前仍为进程内执行，不是 HTTP 服务。规划与验证限制见 [改造规划](execution_service_plan.md) 和 [实施记录](execution_service_progress.md)。
+
 - perception：提取观测与目标测量，不制定任务阶段。
 - world：持有扁平节点、ID 关系、空间表面和精简记忆；为运动与规划提供统一查询。
 - motion：依据世界证据执行短时伺服，返回实际进展、退出原因和恢复条件。

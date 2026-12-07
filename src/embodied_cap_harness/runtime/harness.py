@@ -368,6 +368,18 @@ class HarnessApi:
         self.engaged_candidate = None
 
     def invoke(self, node_id, op, args, attempt, action):
+        # Preserve simulator thread affinity and the existing audit/validation path.
+        if not hasattr(self, 'command_executor'):
+            from embodied_cap_harness.runtime.command_executor import CommandExecutor
+            from embodied_cap_harness.runtime.robot_client import RobotClient
+            self.command_executor = CommandExecutor(step_count=lambda: self.ctx.step_count)
+            self.robot_client = RobotClient(self.command_executor)
+        command_id = uuid4().hex
+        return self.robot_client.call(op, dict(node_id=node_id, arguments=args, attempt=attempt),
+            lambda: self._invoke_recorded(node_id, op, args, attempt, action, command_id),
+            command_id=command_id)
+
+    def _invoke_recorded(self, node_id, op, args, attempt, action, command_id):
         start = self.ctx.step_count
         initial_place=self.world.current_place_id
         frame = self.frame_count()
@@ -425,7 +437,8 @@ class HarnessApi:
                 target_reference=result.checks.get('target_reference'))
             result.events_diff = tuple(e for e in after.events if e.version > before.version)
             event = result_to_dict(result)
-            event.update(node_id=node_id, op=op, args=args, attempt=attempt,
+            event.update(command_id=command_id, episode_id=self.command_executor.episode_id,
+                         node_id=node_id, op=op, args=args, attempt=attempt,
                          steps_span=[start, self.ctx.step_count],
                          frames=[frame, self.frame_count()],
                          eef_before=eef_before, eef_after=self.ctx.eef_pos(self.ctx.env._get_observations()).tolist(),

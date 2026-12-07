@@ -372,7 +372,10 @@ class HarnessApi:
         if not hasattr(self, 'command_executor'):
             from embodied_cap_harness.runtime.command_executor import CommandExecutor
             from embodied_cap_harness.runtime.robot_client import RobotClient
-            self.command_executor = CommandExecutor(step_count=lambda: self.ctx.step_count)
+            self.command_executor = CommandExecutor(
+                episode_id=getattr(self, 'execution_episode_id', None),
+                step_count=lambda: self.ctx.step_count,
+                journal=getattr(self, 'execution_journal', None))
             self.robot_client = RobotClient(self.command_executor)
         command_id = uuid4().hex
         return self.robot_client.call(op, dict(node_id=node_id, arguments=args, attempt=attempt),
@@ -437,7 +440,8 @@ class HarnessApi:
                 target_reference=result.checks.get('target_reference'))
             result.events_diff = tuple(e for e in after.events if e.version > before.version)
             event = result_to_dict(result)
-            event.update(command_id=command_id, episode_id=self.command_executor.episode_id,
+            from embodied_cap_harness.runtime.policy_budget import execution_links
+            event.update(execution_links(), command_id=command_id, episode_id=self.command_executor.episode_id,
                          node_id=node_id, op=op, args=args, attempt=attempt,
                          steps_span=[start, self.ctx.step_count],
                          frames=[frame, self.frame_count()],
@@ -1191,6 +1195,8 @@ class Harness:
             raise
         finally:
             self._json(path / "run.json", final)
+            if hasattr(self, 'target_api') and getattr(self.target_api, 'execution_journal', None):
+                self.target_api.execution_journal.close()
             if hasattr(self,'target_api'):self.target_api.target_requests.close()
             self.world.close()
             if self.label_pool is not None:
@@ -1213,6 +1219,9 @@ class Harness:
                                fast_motion_check=self._fast_motion_check)
         api = HarnessApi(ctx, self.world)
         self.target_api=api
+        from embodied_cap_harness.runtime.execution_journal import ExecutionJournal
+        api.execution_episode_id = path.name
+        api.execution_journal = ExecutionJournal(path / 'execution.sqlite3', path.name)
         ctx.step_count=initial_step
         def refresh_target_candidates(part):
             from embodied_cap_harness.world.world_parts import PartHandle,MeasuredPartHandle
@@ -1353,10 +1362,17 @@ class Harness:
                     if graph is None:
                         summary += "\nChecked pre-approach candidates: " + json.dumps(catalog)
                     stage = "planner"
+                    api.model_request_id = None
                     with (self.round_dir / "planner_attempts.jsonl").open("w", encoding="utf-8") as attempts:
                         def record_attempt(row):
                             nonlocal attempt_count
                             attempt_count += 1
+                            api.model_request_id = self.round_dir.name + ':attempt:' + str(attempt_count)
+                            api.execution_journal.event('model_attempt_recorded', dict(
+                                model_request_id=api.model_request_id,
+                                evidence=str(self.round_dir.relative_to(path) / 'planner_attempts.jsonl'),
+                                attempt=attempt_count))
+                            row = dict(row, model_request_id=api.model_request_id)
                             self._jsonl(attempts, row)
                         feedback = failure
                         if previous_plan is not None:

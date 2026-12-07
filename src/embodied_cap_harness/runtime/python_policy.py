@@ -1,4 +1,4 @@
-﻿"""Direct model-written Python policies with bounded interpreter execution.
+"""Direct model-written Python policies with bounded interpreter execution.
 
 This is an API restriction for trusted experiment code, not an OS sandbox.
 """
@@ -240,23 +240,56 @@ class PolicyAPI:
 
 
 def execute(source, api):
+    """Bound computation separately from motion; persist policy identity first."""
+    from uuid import uuid4
+    from embodied_cap_harness.runtime.policy_budget import policy_scope, PolicyBudgetExceeded
+    import hashlib
+    policy_id = uuid4().hex
+    links = dict(policy_request_id=policy_id,
+                 task_node_id=getattr(api, 'active_node_id', None),
+                 model_request_id=getattr(api, 'model_request_id', None),
+                 tool_call_id=getattr(api, 'tool_call_id', None))
+    journal = getattr(api, 'execution_journal', None)
+    if journal is not None:
+        journal.event('policy_prepared', dict(links=links,
+            source_sha256=hashlib.sha256(source.encode('utf-8')).hexdigest()))
+    motion_start = len(getattr(getattr(api, 'ctx', None), 'motion_events', []))
+    try:
+        with policy_scope(float(os.environ.get('HARNESS_POLICY_MAX_SECONDS', '300')), links):
+            result = _execute(source, api)
+    except PolicyBudgetExceeded as error:
+        result = dict(status='replan', node_status='needs_planning',
+            reason_code='policy_budget_exhausted', reason=str(error), outputs={}, evidence_ids=[],
+            partial_effect=len(getattr(getattr(api, 'ctx', None), 'motion_events', [])) > motion_start)
+    except BaseException as error:
+        if journal is not None:
+            journal.event('policy_interrupted', dict(links=links, error_type=type(error).__name__))
+        raise
+    if journal is not None:
+        journal.event('policy_completed', dict(links=links, outcome=result))
+    return result
+
+
+def _execute(source, api):
     validate(source)
     motion_start=len(getattr(getattr(api,'ctx',None),'motion_events',[]))
     search_start=len(getattr(api,'search_history',[]))
     previous_execution=getattr(api,'last_execution_feedback',None)
     previous_target=getattr(api,'last_target_feedback',None)
     namespace={'__builtins__':dict(POLICY_BUILTINS)}
-    deadline, budget = time.monotonic()+float(os.environ.get('HARNESS_POLICY_MAX_SECONDS','300')), [30000]
+    from embodied_cap_harness.runtime.policy_budget import policy_checkpoint, PolicyBudgetExceeded
+    budget = [30000]
     def trace(frame,event,arg):
         if frame.f_code.co_filename != 'model_policy.py':return None
         budget[0] -= 1
-        if budget[0] < 0 or time.monotonic() > deadline:
-            raise RuntimeError('Python policy execution budget exhausted')
+        policy_checkpoint()
+        if budget[0] < 0:
+            raise PolicyBudgetExceeded('policy_instruction_budget_exhausted')
         return trace
     previous = sys.gettrace()
     try:
-        exec(compile(source,'model_policy.py','exec'),namespace)
         sys.settrace(trace)
+        exec(compile(source,'model_policy.py','exec'),namespace)
         facade=PolicyAPI(api)
         result = namespace['run'](facade)
         if not isinstance(result,dict) or result.get('status') not in {'done','replan','abort','blocked','needs_recovery','needs_planning'}:

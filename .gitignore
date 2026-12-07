@@ -17,3 +17,6 @@ checkpoints/
 *.tar.gz
 build/
 dist/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3.lock

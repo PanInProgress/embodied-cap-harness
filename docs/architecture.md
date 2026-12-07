@@ -1,5 +1,9 @@
 # 模块边界与运行方式
 
+M0–M1 增量：单局执行日志持久化为 SQLite；SDK 提交前、执行前和终态都有事务记录。
+policy 计算预算与运动执行时限分开；恢复旧日志只查询、不重放，未知结果阻止后续动作。
+具体行为、云端 176 项回归及未完成项见 [实施记录](m0_m1_execution_progress.md)。
+
 2026-12-07 执行边界增量：`HarnessApi.invoke → RobotClient → CommandExecutor → 原语`。
 `RoboCasaBackend` 已接管原语主路径的动作构造、观测和步进；FK 与部分状态直读尚未迁移。
 当前仍为进程内执行，不是 HTTP 服务。规划与验证限制见 [改造规划](execution_service_plan.md) 和 [实施记录](execution_service_progress.md)。

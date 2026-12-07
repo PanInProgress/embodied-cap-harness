@@ -17,8 +17,9 @@ class TypedHarnessTests(unittest.TestCase):
     def test_policy_instruction_guard_survives_trace_optimization(self):
         from embodied_cap_harness.runtime.python_policy import execute,public_record
         api=SimpleNamespace(ctx=SimpleNamespace(motion_events=[]))
-        with self.assertRaisesRegex(RuntimeError,'budget exhausted'):
-            execute('def run(api):\n    while True:\n        pass',api)
+        outcome = execute('def run(api):\n    while True:\n        pass',api)
+        self.assertEqual(outcome['reason_code'], 'policy_budget_exhausted')
+        self.assertEqual(outcome['status'], 'replan')
         self.assertEqual(public_record({'status':'not_found'}).reason,'not_found')
     def test_lookup_boolean_semantics(self):
         from embodied_cap_harness.runtime.python_policy import public_record

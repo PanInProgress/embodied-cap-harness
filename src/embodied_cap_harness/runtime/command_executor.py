@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextvars import ContextVar
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 import json
 import threading
@@ -18,9 +19,22 @@ class RecoveryRequired(RuntimeError):
 
 
 _checkpoint = ContextVar('command_checkpoint', default=None)
+_external_check = ContextVar('external_command_check', default=None)
+
+
+@contextmanager
+def external_command_scope(check):
+    token = _external_check.set(check)
+    try:
+        yield
+    finally:
+        _external_check.reset(token)
 
 
 def command_checkpoint():
+    external = _external_check.get()
+    if external is not None:
+        external()
     check = _checkpoint.get()
     if check is not None:
         check()

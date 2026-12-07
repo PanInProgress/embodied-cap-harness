@@ -1,0 +1,413 @@
+{
+  "task": "CloseDrawer",
+  "instruction": "Close the left drawer.",
+  "seed": 3,
+  "planner_model": "qwen3.8-flash",
+  "camera_resolution": [
+    640,
+    480
+  ],
+  "camera_order": [
+    "robot0_agentview_left",
+    "robot0_agentview_right",
+    "robot0_eye_in_hand"
+  ],
+  "fps": 20,
+  "max_rounds": 8,
+  "semantic_labeling": false,
+  "synthetic_depth_noise": true,
+  "map_mode": "multi",
+  "planner_vision": true,
+  "architecture": "revisable_task_graph",
+  "success": false,
+  "status": "completed",
+  "rounds": [
+    {
+      "round": 1,
+      "directory": "round_001",
+      "previous_round": null,
+      "incoming_feedback": "",
+      "outcome_status": "replan",
+      "outcome_reason": "Recognition status ambiguous. Captured view for further search planning.",
+      "node_status": "needs_planning",
+      "reason_code": "search_views_ready",
+      "recovery_need": null,
+      "partial_effect": false,
+      "active_task_node": "locate_drawer",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 0,
+      "planner_attempts": 1,
+      "primitive_states": [],
+      "new_recognition_results": 1,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        9,
+        9
+      ],
+      "world_events_added": 0,
+      "control_steps": [
+        0,
+        9
+      ],
+      "video_frames": 9,
+      "video_seconds": 0.45,
+      "elapsed_seconds": 48.291,
+      "outgoing_feedback": "round 1: replan Recognition status ambiguous. Captured view for further search planning.; env_success=False; last attempt={}"
+    },
+    {
+      "round": 2,
+      "directory": "round_002",
+      "previous_round": 1,
+      "incoming_feedback": "round 1: replan Recognition status ambiguous. Captured view for further search planning.; env_success=False; last attempt={}",
+      "outcome_status": "replan",
+      "outcome_reason": "all submitted search images were already shown to the planner; choose a checked viewpoint motion or report its concrete blocker, not repeated capture. Call cap=api.capture_view(camera_id=...) first; use cap.observation_id in outputs. observe/request IDs alone were not captured search views.",
+      "node_status": "needs_planning",
+      "reason_code": "policy_api_contract_error",
+      "recovery_need": null,
+      "partial_effect": false,
+      "active_task_node": "locate_drawer",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 0,
+      "planner_attempts": 1,
+      "primitive_states": [],
+      "new_recognition_results": 1,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        9,
+        9
+      ],
+      "world_events_added": 0,
+      "control_steps": [
+        9,
+        9
+      ],
+      "video_frames": 0,
+      "video_seconds": 0.0,
+      "elapsed_seconds": 19.496,
+      "outgoing_feedback": "round 2: replan all submitted search images were already shown to the planner; choose a checked viewpoint motion or report its concrete blocker, not repeated capture. Call cap=api.capture_view(camera_id=...) first; use cap.observation_id in outputs. observe/request IDs alone were not captured search views.; env_success=False; last attempt={}"
+    },
+    {
+      "round": 3,
+      "directory": "round_003",
+      "previous_round": 2,
+      "incoming_feedback": "round 2: replan all submitted search images were already shown to the planner; choose a checked viewpoint motion or report its concrete blocker, not repeated capture. Call cap=api.capture_view(camera_id=...) first; use cap.observation_id in outputs. observe/request IDs alone were not captured search views.; env_success=False; last attempt={}",
+      "outcome_status": "replan",
+      "outcome_reason": "all submitted search images were already shown to the planner; choose a checked viewpoint motion or report its concrete blocker, not repeated capture. Call cap=api.capture_view(camera_id=...) first; use cap.observation_id in outputs. observe/request IDs alone were not captured search views.",
+      "node_status": "needs_planning",
+      "reason_code": "policy_api_contract_error",
+      "recovery_need": null,
+      "partial_effect": false,
+      "active_task_node": "locate_drawer",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 0,
+      "planner_attempts": 1,
+      "primitive_states": [],
+      "new_recognition_results": 1,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        9,
+        9
+      ],
+      "world_events_added": 0,
+      "control_steps": [
+        9,
+        9
+      ],
+      "video_frames": 0,
+      "video_seconds": 0.0,
+      "elapsed_seconds": 24.93,
+      "outgoing_feedback": "round 3: replan all submitted search images were already shown to the planner; choose a checked viewpoint motion or report its concrete blocker, not repeated capture. Call cap=api.capture_view(camera_id=...) first; use cap.observation_id in outputs. observe/request IDs alone were not captured search views.; env_success=False; last attempt={}"
+    },
+    {
+      "round": 4,
+      "directory": "round_004",
+      "previous_round": 3,
+      "incoming_feedback": "round 3: replan all submitted search images were already shown to the planner; choose a checked viewpoint motion or report its concrete blocker, not repeated capture. Call cap=api.capture_view(camera_id=...) first; use cap.observation_id in outputs. observe/request IDs alone were not captured search views.; env_success=False; last attempt={}",
+      "outcome_status": "replan",
+      "outcome_reason": "all submitted search images were already shown to the planner; choose a checked viewpoint motion or report its concrete blocker, not repeated capture. Call cap=api.capture_view(camera_id=...) first; use cap.observation_id in outputs. observe/request IDs alone were not captured search views.",
+      "node_status": "needs_planning",
+      "reason_code": "policy_api_contract_error",
+      "recovery_need": null,
+      "partial_effect": false,
+      "active_task_node": "locate_drawer",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 0,
+      "planner_attempts": 2,
+      "primitive_states": [],
+      "new_recognition_results": 1,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        9,
+        9
+      ],
+      "world_events_added": 0,
+      "control_steps": [
+        9,
+        9
+      ],
+      "video_frames": 0,
+      "video_seconds": 0.0,
+      "elapsed_seconds": 40.116,
+      "outgoing_feedback": "round 4: replan all submitted search images were already shown to the planner; choose a checked viewpoint motion or report its concrete blocker, not repeated capture. Call cap=api.capture_view(camera_id=...) first; use cap.observation_id in outputs. observe/request IDs alone were not captured search views.; env_success=False; last attempt={}"
+    },
+    {
+      "round": 5,
+      "directory": "round_005",
+      "previous_round": 4,
+      "incoming_feedback": "round 4: replan all submitted search images were already shown to the planner; choose a checked viewpoint motion or report its concrete blocker, not repeated capture. Call cap=api.capture_view(camera_id=...) first; use cap.observation_id in outputs. observe/request IDs alone were not captured search views.; env_success=False; last attempt={}",
+      "outcome_status": "replan",
+      "outcome_reason": "Executed base rotation and captured new view for search planning.",
+      "node_status": "needs_planning",
+      "reason_code": "search_views_ready",
+      "recovery_need": null,
+      "partial_effect": true,
+      "active_task_node": "locate_drawer",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 1,
+      "planner_attempts": 2,
+      "primitive_states": [
+        "holds"
+      ],
+      "new_recognition_results": 0,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        9,
+        35
+      ],
+      "world_events_added": 91,
+      "control_steps": [
+        9,
+        34
+      ],
+      "video_frames": 25,
+      "video_seconds": 1.25,
+      "elapsed_seconds": 84.34,
+      "outgoing_feedback": "round 5: replan Executed base rotation and captured new view for search planning.; env_success=False; last attempt={'op': 'move_base', 'args': {'target_pose': [3.848007448021501, -1.4867453481229795, 1.0706450939178467]}, 'state': 'holds', 'residual': 0.03354012966156006, 'eef_after': [4.04043322353398, -1.0692507423352562, 1.2994279495219674], 'checks': {'latest_path_evidence': {'state': 'clear', 'reason': '', 'source': 'simulation_full_robot_collision_adapter', 'sample_spacing_rad_m': 0.04}, 'internal_replans': 0, 'internal_waits': 0, 'loop_trace': [{'step': 10, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.5, 'world': 9}, {'step': 11, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4729229211807251, 'world': 10}, {'step': 12, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.44387388229370117, 'world': 11}, {'step': 13, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.41482627391815186, 'world': 12}, {'step': 14, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3857772350311279, 'world': 13}, {'step': 15, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3567221164703369, 'world': 14}, {'step': 16, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.32765960693359375, 'world': 15}, {'step': 17, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2985894680023194, 'world': 16}, {'step': 18, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2695131301879882, 'world': 17}, {'step': 19, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2404329776763916, 'world': 18}, {'step': 20, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2113497257232666, 'world': 19}, {'step': 21, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.1822652816772461, 'world': 20}, {'step': 22, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.15317976474761963, 'world': 21}, {'step': 23, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.1269829273223877, 'world': 22}, {'step': 24, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.10646021366119385, 'world': 23}, {'step': 25, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.09058785438537599, 'world': 24}, {'step': 26, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.07830452919006348, 'world': 25}, {'step': 27, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.06878340244293213, 'world': 26}, {'step': 28, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.0610884428024292, 'world': 27}, {'step': 29, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.05434727668762207, 'world': 28}, {'step': 30, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.048351168632507324, 'world': 29}, {'step': 31, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.043017029762268066, 'world': 30}, {'step': 32, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.038272023200988776, 'world': 31}], 'execution_assessment': {'status': 'completed', 'reason_code': '', 'failure_layer': 'NONE', 'available_recoveries': [], 'next_action': 'continue', 'requires_high_level_decision': False, 'current_execution_authorized': False, 'note': 'Completion is a historical result; every subsequent motion requires fresh checks.', 'recovery_arguments': {}}, 'effect_status': 'operation_completed;task_requires_verifier', 'actual_eef_displacement_m': 0.2093332650012116, 'local_recovery_exhausted': False}}"
+    },
+    {
+      "round": 6,
+      "directory": "round_006",
+      "previous_round": 5,
+      "incoming_feedback": "round 5: replan Executed base rotation and captured new view for search planning.; env_success=False; last attempt={'op': 'move_base', 'args': {'target_pose': [3.848007448021501, -1.4867453481229795, 1.0706450939178467]}, 'state': 'holds', 'residual': 0.03354012966156006, 'eef_after': [4.04043322353398, -1.0692507423352562, 1.2994279495219674], 'checks': {'latest_path_evidence': {'state': 'clear', 'reason': '', 'source': 'simulation_full_robot_collision_adapter', 'sample_spacing_rad_m': 0.04}, 'internal_replans': 0, 'internal_waits': 0, 'loop_trace': [{'step': 10, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.5, 'world': 9}, {'step': 11, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4729229211807251, 'world': 10}, {'step': 12, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.44387388229370117, 'world': 11}, {'step': 13, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.41482627391815186, 'world': 12}, {'step': 14, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3857772350311279, 'world': 13}, {'step': 15, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3567221164703369, 'world': 14}, {'step': 16, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.32765960693359375, 'world': 15}, {'step': 17, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2985894680023194, 'world': 16}, {'step': 18, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2695131301879882, 'world': 17}, {'step': 19, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2404329776763916, 'world': 18}, {'step': 20, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2113497257232666, 'world': 19}, {'step': 21, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.1822652816772461, 'world': 20}, {'step': 22, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.15317976474761963, 'world': 21}, {'step': 23, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.1269829273223877, 'world': 22}, {'step': 24, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.10646021366119385, 'world': 23}, {'step': 25, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.09058785438537599, 'world': 24}, {'step': 26, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.07830452919006348, 'world': 25}, {'step': 27, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.06878340244293213, 'world': 26}, {'step': 28, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.0610884428024292, 'world': 27}, {'step': 29, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.05434727668762207, 'world': 28}, {'step': 30, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.048351168632507324, 'world': 29}, {'step': 31, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.043017029762268066, 'world': 30}, {'step': 32, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.038272023200988776, 'world': 31}], 'execution_assessment': {'status': 'completed', 'reason_code': '', 'failure_layer': 'NONE', 'available_recoveries': [], 'next_action': 'continue', 'requires_high_level_decision': False, 'current_execution_authorized': False, 'note': 'Completion is a historical result; every subsequent motion requires fresh checks.', 'recovery_arguments': {}}, 'effect_status': 'operation_completed;task_requires_verifier', 'actual_eef_displacement_m': 0.2093332650012116, 'local_recovery_exhausted': False}}",
+      "outcome_status": "replan",
+      "outcome_reason": "Executed base rotation and captured new view for search planning.",
+      "node_status": "needs_planning",
+      "reason_code": "search_views_ready",
+      "recovery_need": null,
+      "partial_effect": true,
+      "active_task_node": "locate_drawer",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 1,
+      "planner_attempts": 1,
+      "primitive_states": [
+        "holds"
+      ],
+      "new_recognition_results": 0,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        35,
+        61
+      ],
+      "world_events_added": 67,
+      "control_steps": [
+        34,
+        59
+      ],
+      "video_frames": 25,
+      "video_seconds": 1.25,
+      "elapsed_seconds": 92.734,
+      "outgoing_feedback": "round 6: replan Executed base rotation and captured new view for search planning.; env_success=False; last attempt={'op': 'move_base', 'args': {'target_pose': [3.847215979786061, -1.4867435617849667, 0.6041852235794067]}, 'state': 'holds', 'residual': 0.03354144096374512, 'eef_after': [4.206903834904549, -1.2005180440431074, 1.2994322319620717], 'checks': {'latest_path_evidence': {'state': 'clear', 'reason': '', 'source': 'simulation_full_robot_collision_adapter', 'sample_spacing_rad_m': 0.04}, 'internal_replans': 0, 'internal_waits': 0, 'loop_trace': [{'step': 35, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.5, 'world': 35}, {'step': 36, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.472941517829895, 'world': 36}, {'step': 37, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4438819885253906, 'world': 37}, {'step': 38, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.41482651233673096, 'world': 38}, {'step': 39, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.38577187061309814, 'world': 39}, {'step': 40, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3567129969596863, 'world': 40}, {'step': 41, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3276479244232178, 'world': 41}, {'step': 42, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2985767126083374, 'world': 42}, {'step': 43, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.26950037479400635, 'world': 43}, {'step': 44, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.24041950702667236, 'world': 44}, {'step': 45, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.21133607625961304, 'world': 45}, {'step': 46, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.18225157260894775, 'world': 46}, {'step': 47, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.15316617488861084, 'world': 47}, {'step': 48, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.12697243690490723, 'world': 48}, {'step': 49, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.10645711421966553, 'world': 49}, {'step': 50, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.09058719873428346, 'world': 50}, {'step': 51, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.07830566167831421, 'world': 51}, {'step': 52, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.06878513097763062, 'world': 52}, {'step': 53, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.061090290546417236, 'world': 53}, {'step': 54, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.05434900522232056, 'world': 54}, {'step': 55, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.04835283756256104, 'world': 55}, {'step': 56, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.043018639087677, 'world': 56}, {'step': 57, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.038273394107818604, 'world': 57}], 'execution_assessment': {'status': 'completed', 'reason_code': '', 'failure_layer': 'NONE', 'available_recoveries': [], 'next_action': 'continue', 'requires_high_level_decision': False, 'current_execution_authorized': False, 'note': 'Completion is a historical result; every subsequent motion requires fresh checks.', 'recovery_arguments': {}}, 'effect_status': 'operation_completed;task_requires_verifier', 'actual_eef_displacement_m': 0.21199898340815282, 'local_recovery_exhausted': False}}"
+    },
+    {
+      "round": 7,
+      "directory": "round_007",
+      "previous_round": 6,
+      "incoming_feedback": "round 6: replan Executed base rotation and captured new view for search planning.; env_success=False; last attempt={'op': 'move_base', 'args': {'target_pose': [3.847215979786061, -1.4867435617849667, 0.6041852235794067]}, 'state': 'holds', 'residual': 0.03354144096374512, 'eef_after': [4.206903834904549, -1.2005180440431074, 1.2994322319620717], 'checks': {'latest_path_evidence': {'state': 'clear', 'reason': '', 'source': 'simulation_full_robot_collision_adapter', 'sample_spacing_rad_m': 0.04}, 'internal_replans': 0, 'internal_waits': 0, 'loop_trace': [{'step': 35, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.5, 'world': 35}, {'step': 36, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.472941517829895, 'world': 36}, {'step': 37, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4438819885253906, 'world': 37}, {'step': 38, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.41482651233673096, 'world': 38}, {'step': 39, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.38577187061309814, 'world': 39}, {'step': 40, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3567129969596863, 'world': 40}, {'step': 41, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3276479244232178, 'world': 41}, {'step': 42, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2985767126083374, 'world': 42}, {'step': 43, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.26950037479400635, 'world': 43}, {'step': 44, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.24041950702667236, 'world': 44}, {'step': 45, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.21133607625961304, 'world': 45}, {'step': 46, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.18225157260894775, 'world': 46}, {'step': 47, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.15316617488861084, 'world': 47}, {'step': 48, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.12697243690490723, 'world': 48}, {'step': 49, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.10645711421966553, 'world': 49}, {'step': 50, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.09058719873428346, 'world': 50}, {'step': 51, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.07830566167831421, 'world': 51}, {'step': 52, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.06878513097763062, 'world': 52}, {'step': 53, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.061090290546417236, 'world': 53}, {'step': 54, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.05434900522232056, 'world': 54}, {'step': 55, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.04835283756256104, 'world': 55}, {'step': 56, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.043018639087677, 'world': 56}, {'step': 57, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.038273394107818604, 'world': 57}], 'execution_assessment': {'status': 'completed', 'reason_code': '', 'failure_layer': 'NONE', 'available_recoveries': [], 'next_action': 'continue', 'requires_high_level_decision': False, 'current_execution_authorized': False, 'note': 'Completion is a historical result; every subsequent motion requires fresh checks.', 'recovery_arguments': {}}, 'effect_status': 'operation_completed;task_requires_verifier', 'actual_eef_displacement_m': 0.21199898340815282, 'local_recovery_exhausted': False}}",
+      "outcome_status": "replan",
+      "outcome_reason": "Executed base rotation and captured new view for search planning.",
+      "node_status": "needs_planning",
+      "reason_code": "search_views_ready",
+      "recovery_need": null,
+      "partial_effect": true,
+      "active_task_node": "locate_drawer",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 1,
+      "planner_attempts": 1,
+      "primitive_states": [
+        "holds"
+      ],
+      "new_recognition_results": 0,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        61,
+        87
+      ],
+      "world_events_added": 60,
+      "control_steps": [
+        59,
+        84
+      ],
+      "video_frames": 25,
+      "video_seconds": 1.25,
+      "elapsed_seconds": 121.16,
+      "outgoing_feedback": "round 7: replan Executed base rotation and captured new view for search planning.; env_success=False; last attempt={'op': 'move_base', 'args': {'target_pose': [3.8465736481513706, -1.4865133094805687, 0.13772666454315186]}, 'state': 'holds', 'residual': 0.03354176878929138, 'eef_after': [4.296680797553632, -1.392569562962325, 1.2994323289933918], 'checks': {'latest_path_evidence': {'state': 'clear', 'reason': '', 'source': 'simulation_full_robot_collision_adapter', 'sample_spacing_rad_m': 0.04}, 'internal_replans': 0, 'internal_waits': 0, 'loop_trace': [{'step': 60, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.5, 'world': 61}, {'step': 61, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.47294777631759644, 'world': 62}, {'step': 62, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4438875913619995, 'world': 63}, {'step': 63, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4148322939872742, 'world': 64}, {'step': 64, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.38577765226364136, 'world': 65}, {'step': 65, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.35671859979629517, 'world': 66}, {'step': 66, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.32765361666679377, 'world': 67}, {'step': 67, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.29858252406120295, 'world': 68}, {'step': 68, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2695063054561615, 'world': 69}, {'step': 69, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2404256463050842, 'world': 70}, {'step': 70, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.21134227514266968, 'world': 71}, {'step': 71, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.18225762248039246, 'world': 72}, {'step': 72, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.1531723141670227, 'world': 73}, {'step': 73, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.12697726488113403, 'world': 74}, {'step': 74, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.10645398497581482, 'world': 75}, {'step': 75, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.09058570861816408, 'world': 76}, {'step': 76, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.07830554246902467, 'world': 77}, {'step': 77, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.06878583133220673, 'world': 78}, {'step': 78, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.061090946197509766, 'world': 79}, {'step': 79, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.05434955656528472, 'world': 80}, {'step': 80, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.048353403806686394, 'world': 81}, {'step': 81, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.04301910102367401, 'world': 82}, {'step': 82, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.03827379643917084, 'world': 83}], 'execution_assessment': {'status': 'completed', 'reason_code': '', 'failure_layer': 'NONE', 'available_recoveries': [], 'next_action': 'continue', 'requires_high_level_decision': False, 'current_execution_authorized': False, 'note': 'Completion is a historical result; every subsequent motion requires fresh checks.', 'recovery_arguments': {}}, 'effect_status': 'operation_completed;task_requires_verifier', 'actual_eef_displacement_m': 0.21199926637062438, 'local_recovery_exhausted': False}}"
+    },
+    {
+      "round": 8,
+      "directory": "round_008",
+      "previous_round": 7,
+      "incoming_feedback": "round 7: replan Executed base rotation and captured new view for search planning.; env_success=False; last attempt={'op': 'move_base', 'args': {'target_pose': [3.8465736481513706, -1.4865133094805687, 0.13772666454315186]}, 'state': 'holds', 'residual': 0.03354176878929138, 'eef_after': [4.296680797553632, -1.392569562962325, 1.2994323289933918], 'checks': {'latest_path_evidence': {'state': 'clear', 'reason': '', 'source': 'simulation_full_robot_collision_adapter', 'sample_spacing_rad_m': 0.04}, 'internal_replans': 0, 'internal_waits': 0, 'loop_trace': [{'step': 60, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.5, 'world': 61}, {'step': 61, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.47294777631759644, 'world': 62}, {'step': 62, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4438875913619995, 'world': 63}, {'step': 63, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4148322939872742, 'world': 64}, {'step': 64, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.38577765226364136, 'world': 65}, {'step': 65, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.35671859979629517, 'world': 66}, {'step': 66, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.32765361666679377, 'world': 67}, {'step': 67, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.29858252406120295, 'world': 68}, {'step': 68, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2695063054561615, 'world': 69}, {'step': 69, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2404256463050842, 'world': 70}, {'step': 70, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.21134227514266968, 'world': 71}, {'step': 71, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.18225762248039246, 'world': 72}, {'step': 72, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.1531723141670227, 'world': 73}, {'step': 73, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.12697726488113403, 'world': 74}, {'step': 74, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.10645398497581482, 'world': 75}, {'step': 75, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.09058570861816408, 'world': 76}, {'step': 76, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.07830554246902467, 'world': 77}, {'step': 77, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.06878583133220673, 'world': 78}, {'step': 78, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.061090946197509766, 'world': 79}, {'step': 79, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.05434955656528472, 'world': 80}, {'step': 80, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.048353403806686394, 'world': 81}, {'step': 81, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.04301910102367401, 'world': 82}, {'step': 82, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.03827379643917084, 'world': 83}], 'execution_assessment': {'status': 'completed', 'reason_code': '', 'failure_layer': 'NONE', 'available_recoveries': [], 'next_action': 'continue', 'requires_high_level_decision': False, 'current_execution_authorized': False, 'note': 'Completion is a historical result; every subsequent motion requires fresh checks.', 'recovery_arguments': {}}, 'effect_status': 'operation_completed;task_requires_verifier', 'actual_eef_displacement_m': 0.21199926637062438, 'local_recovery_exhausted': False}}",
+      "outcome_status": "replan",
+      "outcome_reason": "Executed base rotation and captured new view for search planning.",
+      "node_status": "needs_planning",
+      "reason_code": "search_views_ready",
+      "recovery_need": null,
+      "partial_effect": true,
+      "active_task_node": "locate_drawer",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 1,
+      "planner_attempts": 1,
+      "primitive_states": [
+        "holds"
+      ],
+      "new_recognition_results": 0,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        87,
+        117
+      ],
+      "world_events_added": 65,
+      "control_steps": [
+        84,
+        113
+      ],
+      "video_frames": 29,
+      "video_seconds": 1.45,
+      "elapsed_seconds": 171.009,
+      "outgoing_feedback": "round 8: replan Executed base rotation and captured new view for search planning.; env_success=False; last attempt={'op': 'move_base', 'args': {'target_pose': [3.846226559695419, -1.4859614213560233, -0.42873156666755674]}, 'state': 'holds', 'residual': 0.031330651044845566, 'eef_after': [4.276046068906187, -1.6492616656511732, 1.2994487524885279], 'checks': {'latest_path_evidence': {'state': 'clear', 'reason': '', 'source': 'simulation_full_robot_collision_adapter', 'sample_spacing_rad_m': 0.04}, 'internal_replans': 0, 'internal_waits': 0, 'loop_trace': [{'step': 85, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.6, 'world': 87}, {'step': 86, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.5729241281747818, 'world': 88}, {'step': 87, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.5438644424080848, 'world': 89}, {'step': 88, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.5148092344403267, 'world': 90}, {'step': 89, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4857546299695968, 'world': 91}, {'step': 90, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.4566956948488951, 'world': 92}, {'step': 91, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.42763065549079327, 'world': 93}, {'step': 92, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.39855955950915817, 'world': 94}, {'step': 93, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3694833353161811, 'world': 95}, {'step': 94, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3404026687145233, 'world': 96}, {'step': 95, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.3113192379474639, 'world': 97}, {'step': 96, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.28223458528518675, 'world': 98}, {'step': 97, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.2531492471694946, 'world': 99}, {'step': 98, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.22406329810619352, 'world': 100}, {'step': 99, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.19497725963592527, 'world': 101}, {'step': 100, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.16589141488075257, 'world': 102}, {'step': 101, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.1369710028171539, 'world': 103}, {'step': 102, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.11417770981788634, 'world': 104}, {'step': 103, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.09655860662460325, 'world': 105}, {'step': 104, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.08293277621269224, 'world': 106}, {'step': 105, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.07237750887870786, 'world': 107}, {'step': 106, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.06415373682975767, 'world': 108}, {'step': 107, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.05706009864807127, 'world': 109}, {'step': 108, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.05076462626457212, 'world': 110}, {'step': 109, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.04516417384147642, 'world': 111}, {'step': 110, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.04018206000328062, 'world': 112}, {'step': 111, 'event': 'base_servo', 'xy_residual': 0.0, 'yaw_residual': 0.03574997782707212, 'world': 113}], 'execution_assessment': {'status': 'completed', 'reason_code': '', 'failure_layer': 'NONE', 'available_recoveries': [], 'next_action': 'continue', 'requires_high_level_decision': False, 'current_execution_authorized': False, 'note': 'Completion is a historical result; every subsequent motion requires fresh checks.', 'recovery_arguments': {}}, 'effect_status': 'operation_completed;task_requires_verifier', 'actual_eef_displacement_m': 0.2575201504327517, 'local_recovery_exhausted': False}}"
+    }
+  ],
+  "supplied_plan": "Confirm the open left drawer containing aluminium foil; adjust precontact pose; establish contact and push it closed; verify actual task completion.",
+  "initial_task_nodes": [
+    {
+      "id": "locate_drawer",
+      "type": "locate",
+      "goal": "Identify the open left drawer containing aluminium foil; locate its visible front panel or its own handle as the interaction part for pushing it closed.",
+      "depends_on": [],
+      "inputs": {},
+      "outputs": [
+        "target_ref"
+      ],
+      "acceptance": {
+        "kind": "target_localized",
+        "require_3d": true
+      }
+    },
+    {
+      "id": "adjust_pose",
+      "type": "act",
+      "goal": "Reach a checked preapproach of the target and adjust the end-effector pose.",
+      "depends_on": [
+        "locate_drawer"
+      ],
+      "inputs": {
+        "target_ref": {
+          "node": "locate_drawer",
+          "field": "target_ref"
+        }
+      },
+      "outputs": [],
+      "acceptance": {
+        "kind": "preapproach"
+      }
+    },
+    {
+      "id": "close_drawer",
+      "type": "act",
+      "goal": "Establish contact, push the drawer closed, and verify actual drawer displacement.",
+      "depends_on": [
+        "adjust_pose"
+      ],
+      "inputs": {
+        "target_ref": {
+          "node": "locate_drawer",
+          "field": "target_ref"
+        }
+      },
+      "outputs": [],
+      "acceptance": {
+        "kind": "drawer_motion"
+      }
+    },
+    {
+      "id": "verify_task",
+      "type": "terminate",
+      "goal": "Verify the left drawer is closed using current evidence and check_success.",
+      "depends_on": [
+        "close_drawer"
+      ],
+      "inputs": {},
+      "outputs": [],
+      "acceptance": {
+        "kind": "task_complete"
+      }
+    }
+  ],
+  "episode_instruction": "Close the left drawer."
+}

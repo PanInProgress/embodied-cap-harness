@@ -17,6 +17,15 @@ def execution_links():
     return dict(_links.get() or {})
 
 
+@contextmanager
+def link_scope(links):
+    token = _links.set({**execution_links(), **links})
+    try:
+        yield
+    finally:
+        _links.reset(token)
+
+
 def policy_checkpoint():
     deadline = _budget.get()
     if deadline is not None and time.monotonic() >= deadline:

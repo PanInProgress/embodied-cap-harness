@@ -36,6 +36,8 @@ class PrimitiveResult:
     observation_ids: tuple = ()
     observation_step: int = -1
     partial_execution: bool = False
+    command_id: str | None = None
+    episode_id: str | None = None
 
     @property
     def assessment(self):

@@ -239,7 +239,7 @@ class PolicyAPI:
         return call
 
 
-def execute(source, api):
+def execute(source, api, *, isolated=False):
     """Bound computation separately from motion; persist policy identity first."""
     from uuid import uuid4
     from embodied_cap_harness.runtime.policy_budget import policy_scope, PolicyBudgetExceeded
@@ -256,7 +256,7 @@ def execute(source, api):
     motion_start = len(getattr(getattr(api, 'ctx', None), 'motion_events', []))
     try:
         with policy_scope(float(os.environ.get('HARNESS_POLICY_MAX_SECONDS', '300')), links):
-            result = _execute(source, api)
+            result = _execute(source, api, isolated=isolated)
     except PolicyBudgetExceeded as error:
         result = dict(status='replan', node_status='needs_planning',
             reason_code='policy_budget_exhausted', reason=str(error), outputs={}, evidence_ids=[],
@@ -270,7 +270,7 @@ def execute(source, api):
     return result
 
 
-def _execute(source, api):
+def _execute(source, api, *, isolated=False):
     validate(source)
     motion_start=len(getattr(getattr(api,'ctx',None),'motion_events',[]))
     search_start=len(getattr(api,'search_history',[]))
@@ -288,10 +288,14 @@ def _execute(source, api):
         return trace
     previous = sys.gettrace()
     try:
-        sys.settrace(trace)
-        exec(compile(source,'model_policy.py','exec'),namespace)
         facade=PolicyAPI(api)
-        result = namespace['run'](facade)
+        if isolated:
+            from embodied_cap_harness.runtime.isolated_policy import run_isolated
+            result = run_isolated(source, facade)
+        else:
+            sys.settrace(trace)
+            exec(compile(source,'model_policy.py','exec'),namespace)
+            result = namespace['run'](facade)
         if not isinstance(result,dict) or result.get('status') not in {'done','replan','abort','blocked','needs_recovery','needs_planning'}:
             raise ValueError('return done/blocked/needs_recovery/needs_planning/abort and reason')
         if result.get('reason_code')=='search_views_ready':

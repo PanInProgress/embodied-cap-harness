@@ -1,0 +1,2833 @@
+{
+  "scope": "real base-rotation primitive; not drawer-task success",
+  "mode": "local",
+  "outcome": {
+    "status": "done",
+    "reason": "",
+    "node_status": "done",
+    "reason_code": "completed",
+    "outputs": {},
+    "evidence_ids": [],
+    "partial_effect": true
+  },
+  "before": [
+    3.8480073759586735,
+    -1.4867453892960467,
+    1.5706450939178467
+  ],
+  "after": [
+    3.8488214003404218,
+    -1.4867314815009367,
+    2.585033416748047
+  ],
+  "yaw_delta_rad": 1.0143883228302002,
+  "axis_translation_m": 0.000814143182029717,
+  "steps": 44,
+  "task_success": false,
+  "commands": [
+    {
+      "cancel_requested": false,
+      "command_id": "dda4adc017d04be3b1e0439b1458dfba",
+      "ended": 12540483.140665265,
+      "episode_id": "CloseDrawer_seed3_20261207T130441Z_8b1d95",
+      "fingerprint": "{\"operation\": \"move_base\", \"parameters\": {\"arguments\": {\"target_pose\": [3.8480073759586735, -1.4867453892960467, 2.617842645114444]}, \"attempt\": 1, \"node_id\": \"python_1\"}, \"timeout_s\": null}",
+      "links": {
+        "model_request_id": null,
+        "policy_request_id": "97f32184970e4e829aa3ed879039593e",
+        "task_node_id": "rotation_acceptance",
+        "tool_call_id": null
+      },
+      "operation": "move_base",
+      "outcome_unknown": false,
+      "parameters": {
+        "arguments": {
+          "target_pose": [
+            3.8480073759586735,
+            -1.4867453892960467,
+            2.617842645114444
+          ]
+        },
+        "attempt": 1,
+        "node_id": "python_1"
+      },
+      "partial_execution": false,
+      "reason": "",
+      "result": {
+        "checks": {
+          "actual_eef_displacement_m": 0.44394175288158616,
+          "effect_status": "operation_completed;task_requires_verifier",
+          "execution_assessment": {
+            "available_recoveries": [],
+            "current_execution_authorized": false,
+            "failure_layer": "NONE",
+            "next_action": "continue",
+            "note": "Completion is a historical result; every subsequent motion requires fresh checks.",
+            "reason_code": "",
+            "recovery_arguments": {},
+            "requires_high_level_decision": false,
+            "status": "completed"
+          },
+          "internal_replans": 0,
+          "internal_waits": 0,
+          "latest_path_evidence": {
+            "reason": "",
+            "sample_spacing_rad_m": 0.04,
+            "source": "simulation_full_robot_collision_adapter",
+            "state": "clear"
+          },
+          "local_recovery_exhausted": false,
+          "loop_trace": [
+            {
+              "event": "base_servo",
+              "step": 1,
+              "world": 1,
+              "xy_residual": 0.0,
+              "yaw_residual": 1.0471975511965974
+            },
+            {
+              "event": "base_servo",
+              "step": 2,
+              "world": 2,
+              "xy_residual": 0.0,
+              "yaw_residual": 1.020119518703006
+            },
+            {
+              "event": "base_servo",
+              "step": 3,
+              "world": 3,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.9910714334902986
+            },
+            {
+              "event": "base_servo",
+              "step": 4,
+              "world": 4,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.9620245403704866
+            },
+            {
+              "event": "base_servo",
+              "step": 5,
+              "world": 5,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.9329766935763582
+            },
+            {
+              "event": "base_servo",
+              "step": 6,
+              "world": 6,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.9039233631549104
+            },
+            {
+              "event": "base_servo",
+              "step": 7,
+              "world": 7,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.8748615688739045
+            },
+            {
+              "event": "base_servo",
+              "step": 8,
+              "world": 8,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.8457923836169465
+            },
+            {
+              "event": "base_servo",
+              "step": 9,
+              "world": 9,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.816716165011905
+            },
+            {
+              "event": "base_servo",
+              "step": 10,
+              "world": 10,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.7876364893374665
+            },
+            {
+              "event": "base_servo",
+              "step": 11,
+              "world": 11,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.7585534758029207
+            },
+            {
+              "event": "base_servo",
+              "step": 12,
+              "world": 12,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.7294686741290314
+            },
+            {
+              "event": "base_servo",
+              "step": 13,
+              "world": 13,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.7003832764086946
+            },
+            {
+              "event": "base_servo",
+              "step": 14,
+              "world": 14,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.6712972826419099
+            },
+            {
+              "event": "base_servo",
+              "step": 15,
+              "world": 15,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.642210812037967
+            },
+            {
+              "event": "base_servo",
+              "step": 16,
+              "world": 16,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.6131245798526033
+            },
+            {
+              "event": "base_servo",
+              "step": 17,
+              "world": 17,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.5840379900393708
+            },
+            {
+              "event": "base_servo",
+              "step": 18,
+              "world": 18,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.5549516386447175
+            },
+            {
+              "event": "base_servo",
+              "step": 19,
+              "world": 19,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.5258652872500642
+            },
+            {
+              "event": "base_servo",
+              "step": 20,
+              "world": 20,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.4967789358554109
+            },
+            {
+              "event": "base_servo",
+              "step": 21,
+              "world": 21,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.4676930612979157
+            },
+            {
+              "event": "base_servo",
+              "step": 22,
+              "world": 22,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.4386067099032624
+            },
+            {
+              "event": "base_servo",
+              "step": 23,
+              "world": 23,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.40952059692718823
+            },
+            {
+              "event": "base_servo",
+              "step": 24,
+              "world": 24,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.38043448395111396
+            },
+            {
+              "event": "base_servo",
+              "step": 25,
+              "world": 25,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.3513483709750398
+            },
+            {
+              "event": "base_servo",
+              "step": 26,
+              "world": 26,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.3222627348361238
+            },
+            {
+              "event": "base_servo",
+              "step": 27,
+              "world": 27,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.29317662186004956
+            },
+            {
+              "event": "base_servo",
+              "step": 28,
+              "world": 28,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.2640905088839754
+            },
+            {
+              "event": "base_servo",
+              "step": 29,
+              "world": 29,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.23500487274505932
+            },
+            {
+              "event": "base_servo",
+              "step": 30,
+              "world": 30,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.2059187597689851
+            },
+            {
+              "event": "base_servo",
+              "step": 31,
+              "world": 31,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.17683288521149
+            },
+            {
+              "event": "base_servo",
+              "step": 32,
+              "world": 32,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.14774701065399487
+            },
+            {
+              "event": "base_servo",
+              "step": 33,
+              "world": 33,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.12271472877838452
+            },
+            {
+              "event": "base_servo",
+              "step": 34,
+              "world": 34,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.10316297478058178
+            },
+            {
+              "event": "base_servo",
+              "step": 35,
+              "world": 35,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.08804032272674878
+            },
+            {
+              "event": "base_servo",
+              "step": 36,
+              "world": 36,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.07633253998138745
+            },
+            {
+              "event": "base_servo",
+              "step": 37,
+              "world": 37,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.06725141472198803
+            },
+            {
+              "event": "base_servo",
+              "step": 38,
+              "world": 38,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.059755773013614004
+            },
+            {
+              "event": "base_servo",
+              "step": 39,
+              "world": 39,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.0531620687899812
+            },
+            {
+              "event": "base_servo",
+              "step": 40,
+              "world": 40,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.04729697174408276
+            },
+            {
+              "event": "base_servo",
+              "step": 41,
+              "world": 41,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.042079181140445066
+            },
+            {
+              "event": "base_servo",
+              "step": 42,
+              "world": 42,
+              "xy_residual": 0.0,
+              "yaw_residual": 0.037437409823916745
+            }
+          ]
+        },
+        "events_diff": [
+          {
+            "detail": "701",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 1,
+            "version": 2
+          },
+          {
+            "detail": "1139",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 2,
+            "version": 3
+          },
+          {
+            "detail": "1406",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 3,
+            "version": 4
+          },
+          {
+            "detail": "1635",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 4,
+            "version": 5
+          },
+          {
+            "detail": "1777",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              11
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              7,
+              8
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              3
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              5,
+              7
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              4,
+              6
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              2
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              3
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              6
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              4
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              13
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              14
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              10
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              1
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              8
+            ],
+            "step": 5,
+            "version": 6
+          },
+          {
+            "detail": "1807",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 6,
+            "version": 7
+          },
+          {
+            "detail": "1996",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 7,
+            "version": 8
+          },
+          {
+            "detail": "2067",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 8,
+            "version": 9
+          },
+          {
+            "detail": "2099",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 9,
+            "version": 10
+          },
+          {
+            "detail": "2309",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              4
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              3
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              5,
+              10,
+              13
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              3,
+              11
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              5,
+              7
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              4
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              11
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              4,
+              6
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              2
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              6
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              4
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              15
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              14
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              16
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              17
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              18
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              19
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              8
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              20
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              5
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              12
+            ],
+            "step": 10,
+            "version": 11
+          },
+          {
+            "detail": "2264",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 11,
+            "version": 12
+          },
+          {
+            "detail": "2551",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 12,
+            "version": 13
+          },
+          {
+            "detail": "2585",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 13,
+            "version": 14
+          },
+          {
+            "detail": "2758",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 14,
+            "version": 15
+          },
+          {
+            "detail": "2907",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              4,
+              17
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              8,
+              10,
+              13,
+              18
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              3
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              16,
+              19
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              2,
+              4
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              3
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              5,
+              15
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              4,
+              6
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              11
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              5,
+              6
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              2
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              4
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              15
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              1
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              20
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              18
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              12
+            ],
+            "step": 15,
+            "version": 16
+          },
+          {
+            "detail": "2908",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 16,
+            "version": 17
+          },
+          {
+            "detail": "3011",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 17,
+            "version": 18
+          },
+          {
+            "detail": "3177",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 18,
+            "version": 19
+          },
+          {
+            "detail": "3283",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 19,
+            "version": 20
+          },
+          {
+            "detail": "3424",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              4,
+              8,
+              10,
+              13,
+              17,
+              18
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              2,
+              19
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              3
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              5,
+              6
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              3
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              2,
+              19
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              4
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              18,
+              20
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              21
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              15
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              5
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              20
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              4
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              22
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              1
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              23
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              11
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              6
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              17
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              24
+            ],
+            "step": 20,
+            "version": 21
+          },
+          {
+            "detail": "3453",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 21,
+            "version": 22
+          },
+          {
+            "detail": "3477",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 22,
+            "version": 23
+          },
+          {
+            "detail": "3607",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 23,
+            "version": 24
+          },
+          {
+            "detail": "3813",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 24,
+            "version": 25
+          },
+          {
+            "detail": "3889",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              2,
+              5,
+              10,
+              11,
+              16,
+              20,
+              24
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              4,
+              6
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              5,
+              15
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              4,
+              21,
+              23
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              17,
+              24
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              18,
+              20
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              4,
+              5
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              11,
+              23
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              11,
+              23
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              1
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              4
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              5
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              21
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              20
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              10
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              11
+            ],
+            "step": 25,
+            "version": 26
+          },
+          {
+            "detail": "4105",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 26,
+            "version": 27
+          },
+          {
+            "detail": "4047",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 27,
+            "version": 28
+          },
+          {
+            "detail": "4258",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 28,
+            "version": 29
+          },
+          {
+            "detail": "4304",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 29,
+            "version": 30
+          },
+          {
+            "detail": "4566",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              2,
+              4,
+              20,
+              22
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              2,
+              21,
+              22,
+              23
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              10,
+              18
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              17,
+              24
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              18,
+              20
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              1
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              6
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              25
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              2
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              26
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              4
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              11
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              17
+            ],
+            "step": 30,
+            "version": 31
+          },
+          {
+            "detail": "4413",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 31,
+            "version": 32
+          },
+          {
+            "detail": "4700",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 32,
+            "version": 33
+          },
+          {
+            "detail": "4658",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 33,
+            "version": 34
+          },
+          {
+            "detail": "4655",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 34,
+            "version": 35
+          },
+          {
+            "detail": "4606",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              2,
+              17,
+              18,
+              20,
+              24
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              2,
+              4,
+              23
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              20,
+              26
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              21,
+              23
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              10,
+              18
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              11,
+              23
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              18,
+              20,
+              26
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              11,
+              23
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              1
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              23
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              25
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              5
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              27
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              11
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              12
+            ],
+            "step": 35,
+            "version": 36
+          },
+          {
+            "detail": "4454",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 36,
+            "version": 37
+          },
+          {
+            "detail": "4599",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 37,
+            "version": 38
+          },
+          {
+            "detail": "4599",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 38,
+            "version": 39
+          },
+          {
+            "detail": "4643",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 39,
+            "version": 40
+          },
+          {
+            "detail": "4636",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              2,
+              10,
+              20,
+              24,
+              27
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              21,
+              23
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              1,
+              2,
+              4,
+              21,
+              22,
+              23
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              10,
+              18,
+              20
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "",
+            "kind": "association_ambiguous",
+            "slot_ids": [
+              18,
+              20,
+              26
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              26
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              27
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              24
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "",
+            "kind": "appear",
+            "slot_ids": [
+              28
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              17
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "motion hypothesis, not verified rigid pose",
+            "kind": "geometry_changed",
+            "slot_ids": [
+              14
+            ],
+            "step": 40,
+            "version": 41
+          },
+          {
+            "detail": "4808",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 41,
+            "version": 42
+          },
+          {
+            "detail": "4741",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 42,
+            "version": 43
+          },
+          {
+            "detail": "4612",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 43,
+            "version": 44
+          },
+          {
+            "detail": "4689",
+            "kind": "geometry_cleared",
+            "slot_ids": [],
+            "step": 44,
+            "version": 45
+          },
+          {
+            "detail": "1",
+            "kind": "action_result",
+            "slot_ids": [],
+            "step": 44,
+            "version": 46
+          }
+        ],
+        "failure_layer": 0,
+        "fallback": "replan",
+        "final_state": {
+          "base_pose": [
+            3.8488214003404218,
+            -1.4867314815009367,
+            2.585033416748047
+          ],
+          "base_pose_reference": "yaw_joint_axis_world_xy_and_base_yaw",
+          "base_position": [
+            3.670515066337157,
+            -1.375795232896992,
+            0.700000092624692
+          ],
+          "contacts": [
+            [
+              353,
+              1709,
+              [
+                3.0543195000344454,
+                -0.6847392538872544,
+                0.9199997788793954
+              ],
+              0.0005011858544425873
+            ],
+            [
+              353,
+              1709,
+              [
+                3.0524253549158056,
+                -0.6844014458114077,
+                0.9199995160000551
+              ],
+              0.0005018150775535724
+            ],
+            [
+              353,
+              1709,
+              [
+                3.0504400587414304,
+                -0.6932752615382439,
+                0.9199995016576481
+              ],
+              0.0005022775328253217
+            ],
+            [
+              353,
+              1709,
+              [
+                3.057659981289752,
+                -0.6948010875389576,
+                0.9200005101822664
+              ],
+              0.0004998740334710603
+            ],
+            [
+              353,
+              1710,
+              [
+                3.038573481389998,
+                -0.770835947112396,
+                0.9200004864724622
+              ],
+              0.0007931797867408042
+            ],
+            [
+              353,
+              1710,
+              [
+                3.0392035135134012,
+                -0.7430268193915934,
+                0.9199997851383541
+              ],
+              0.0007935667169281458
+            ],
+            [
+              353,
+              1710,
+              [
+                3.0463045524879524,
+                -0.7446108415768753,
+                0.9200007795003032
+              ],
+              0.0007912010082149469
+            ],
+            [
+              353,
+              1710,
+              [
+                3.034835861479032,
+                -0.7625492109712573,
+                0.9199997523064817
+              ],
+              0.0007945841214493274
+            ],
+            [
+              353,
+              1711,
+              [
+                3.046889540229019,
+                -0.6924832493783782,
+                0.9199996791418645
+              ],
+              0.0010168626751187293
+            ],
+            [
+              353,
+              1711,
+              [
+                3.0437130649067856,
+                -0.7066813521860418,
+                0.9199996554592063
+              ],
+              0.0010176026082193575
+            ],
+            [
+              353,
+              1712,
+              [
+                3.0417277681213406,
+                -0.7155551676275003,
+                0.919999958653863
+              ],
+              0.0012603720690328366
+            ],
+            [
+              353,
+              1712,
+              [
+                3.0366120257667406,
+                -0.7050973297177845,
+                0.9199989797624912
+              ],
+              0.001262275334100402
+            ],
+            [
+              353,
+              1712,
+              [
+                3.0333166678503565,
+                -0.719353628613348,
+                0.9199989408432792
+              ],
+              0.0012630530670707514
+            ],
+            [
+              353,
+              1712,
+              [
+                3.0437130646839003,
+                -0.7066813521700313,
+                0.9199999740894134
+              ],
+              0.0012599096092356901
+            ],
+            [
+              353,
+              1713,
+              [
+                3.049645035452627,
+                -0.7546726725859655,
+                0.9200007894302528
+              ],
+              0.0002459634151099296
+            ],
+            [
+              353,
+              1713,
+              [
+                3.044319255558439,
+                -0.753484657018655,
+                0.9200000491633764
+              ],
+              0.0002477376896751015
+            ],
+            [
+              353,
+              1714,
+              [
+                3.032476519328376,
+                -0.756432911414888,
+                0.9199998371475742
+              ],
+              0.001231913449194388
+            ],
+            [
+              353,
+              1714,
+              [
+                3.0360270394025903,
+                -0.7572249236414554,
+                0.9200003340216298
+              ],
+              0.0012307305871814053
+            ],
+            [
+              353,
+              1714,
+              [
+                3.03920351356241,
+                -0.7430268187148892,
+                0.920000358972078
+              ],
+              0.0012299906520240149
+            ],
+            [
+              353,
+              1714,
+              [
+                3.0269637182727944,
+                -0.747749836083522,
+                0.9199988542589046
+              ],
+              0.0012339092049468581
+            ],
+            [
+              353,
+              1715,
+              [
+                3.0360270389541597,
+                -0.7572249235145541,
+                0.9199999106375417
+              ],
+              0.0009088364322658985
+            ],
+            [
+              353,
+              1715,
+              [
+                3.0334576613254622,
+                -0.7603784426023135,
+                0.9199996571775807
+              ],
+              0.0009096128429660769
+            ],
+            [
+              353,
+              1715,
+              [
+                3.0305823762275654,
+                -0.7560950998716338,
+                0.9199991514254995
+              ],
+              0.0009106485134019351
+            ],
+            [
+              353,
+              1715,
+              [
+                3.03523292073041,
+                -0.7607744484621868,
+                0.9199999047176864
+              ],
+              0.0009090214150719869
+            ],
+            [
+              353,
+              1717,
+              [
+                3.0321254896667442,
+                -0.7246779179017206,
+                0.9199988422036027
+              ],
+              0.0011942278364374202
+            ],
+            [
+              353,
+              1717,
+              [
+                3.0427770475218106,
+                -0.7270539513918288,
+                0.9200003332853576
+              ],
+              0.001190679253600057
+            ],
+            [
+              353,
+              1717,
+              [
+                3.043968226007423,
+                -0.7217296633268175,
+                0.9200003430115217
+              ],
+              0.001190401777850979
+            ],
+            [
+              353,
+              1717,
+              [
+                3.0333166681315156,
+                -0.7193536285111888,
+                0.919998850117558
+              ],
+              0.0011939503607235717
+            ],
+            [
+              353,
+              1718,
+              [
+                3.0392035135330135,
+                -0.7430268191659017,
+                0.9199999007234453
+              ],
+              0.0008817203922404552
+            ],
+            [
+              353,
+              1718,
+              [
+                3.042777047508704,
+                -0.7270539513878251,
+                0.9199999259726053
+              ],
+              0.0008808879693640659
+            ],
+            [
+              353,
+              1718,
+              [
+                3.039226528750066,
+                -0.7262619398596151,
+                0.9199994298083765
+              ],
+              0.0008820708247338646
+            ],
+            [
+              353,
+              1718,
+              [
+                3.0356529950021827,
+                -0.7422348073586591,
+                0.9199994026733395
+              ],
+              0.0008829032475414876
+            ],
+            [
+              353,
+              1719,
+              [
+                3.0285519564275836,
+                -0.7406507833210145,
+                0.9199986863202776
+              ],
+              0.0010970188375432097
+            ],
+            [
+              353,
+              1719,
+              [
+                3.0356529952348295,
+                -0.7422348072696113,
+                0.9199996811575176
+              ],
+              0.0010946531193148103
+            ],
+            [
+              353,
+              1719,
+              [
+                3.0392265287107003,
+                -0.7262619398869502,
+                0.9199997080786305
+              ],
+              0.0010938206941148128
+            ],
+            [
+              353,
+              1720,
+              [
+                3.044087110362516,
+                -0.7216714667257456,
+                0.9199999267644225
+              ],
+              0.0008630606116899004
+            ],
+            [
+              353,
+              1720,
+              [
+                3.049248881181316,
+                -0.698599548514282,
+                0.919999964834135
+              ],
+              0.0008618582234688973
+            ],
+            [
+              353,
+              1720,
+              [
+                3.04569836082683,
+                -0.6978075382921536,
+                0.9199994684679503
+              ],
+              0.0008630410790774435
+            ],
+            [
+              353,
+              1720,
+              [
+                3.0404177066721205,
+                -0.7209376514706638,
+                0.9199994148178265
+              ],
+              0.0008642812643231074
+            ],
+            [
+              353,
+              1721,
+              [
+                3.0650775973035325,
+                -0.707628345675511,
+                0.9200024888149267
+              ],
+              0.0009794897042138349
+            ],
+            [
+              353,
+              1721,
+              [
+                3.0456983605387213,
+                -0.6978075382098259,
+                0.9199996300243614
+              ],
+              0.0009860633062397375
+            ],
+            [
+              353,
+              1721,
+              [
+                3.0468895400983413,
+                -0.6924832497027444,
+                0.9199996384017297
+              ],
+              0.0009857858310271309
+            ],
+            [
+              353,
+              1721,
+              [
+                3.0472635845224767,
+                -0.7074733640979229,
+                0.9200001112616321
+              ],
+              0.0009853429064182507
+            ],
+            [
+              353,
+              1723,
+              [
+                3.0504400586701523,
+                -0.693275261375564,
+                0.9199999210781843
+              ],
+              0.0008211879517398516
+            ],
+            [
+              353,
+              1724,
+              [
+                3.030582376013923,
+                -0.7560950999356333,
+                0.9199994809237855
+              ],
+              0.0011611027253902546
+            ],
+            [
+              353,
+              1725,
+              [
+                3.0525442395707647,
+                -0.6843432478907091,
+                0.9199999353301027
+              ],
+              0.0008094706899893045
+            ],
+            [
+              353,
+              1725,
+              [
+                3.0528035911016853,
+                -0.6831541421105616,
+                0.9199999366547766
+              ],
+              0.0008094109141270387
+            ],
+            [
+              353,
+              1726,
+              [
+                3.0516303322268046,
+                -0.7457988591833731,
+                0.9200007406250011
+              ],
+              0.00019642407903058514
+            ],
+            [
+              353,
+              1731,
+              [
+                3.05436462303878,
+                -0.7090573871687506,
+                0.9200001210701427
+              ],
+              0.00023266550965018713
+            ],
+            [
+              353,
+              1731,
+              [
+                3.0443192553891345,
+                -0.7534846569712186,
+                0.9200000326538419
+              ],
+              0.00023501558080513878
+            ],
+            [
+              353,
+              1731,
+              [
+                3.0496450355424614,
+                -0.7546726725901859,
+                0.9200007725627598
+              ],
+              0.00023324130621472445
+            ],
+            [
+              353,
+              1731,
+              [
+                3.0529403959898866,
+                -0.7404163742608213,
+                0.9200008112096366
+              ],
+              0.00023246358088214593
+            ],
+            [
+              353,
+              1732,
+              [
+                3.0463045524086705,
+                -0.7446108418739223,
+                0.9200006828058291
+              ],
+              0.0007174752407066821
+            ],
+            [
+              353,
+              1732,
+              [
+                3.049202852619356,
+                -0.7321293053159947,
+                0.9200007175253575
+              ],
+              0.0007167900044103171
+            ],
+            [
+              353,
+              1732,
+              [
+                3.0543646228415997,
+                -0.7090573874667181,
+                0.9200007560431886
+              ],
+              0.0007155876183340134
+            ],
+            [
+              353,
+              1732,
+              [
+                3.0472635844533276,
+                -0.707473364508475,
+                0.9199997596066898
+              ],
+              0.0007179533249934726
+            ],
+            [
+              353,
+              1733,
+              [
+                3.032125489873366,
+                -0.7246779175382253,
+                0.9199991398649274
+              ],
+              0.0014206443352512226
+            ],
+            [
+              353,
+              1739,
+              [
+                3.051630332391146,
+                -0.745798858686209,
+                0.9200006601044208
+              ],
+              0.0001353780167433024
+            ],
+            [
+              353,
+              1739,
+              [
+                3.0552997368802166,
+                -0.7465326743376466,
+                0.9200011666766845
+              ],
+              0.00013415737014186606
+            ],
+            [
+              353,
+              1739,
+              [
+                3.0596904027272864,
+                -0.7102454043664008,
+                0.9200007333884677
+              ],
+              0.00013349040107416376
+            ],
+            [
+              497,
+              1707,
+              [
+                3.411067573614999,
+                -0.8742164798071405,
+                0.6989829924506261
+              ],
+              0.2625514248699991
+            ],
+            [
+              497,
+              1707,
+              [
+                3.149106378671917,
+                -1.0914138980937829,
+                0.6989829924506261
+              ],
+              0.26255142486999933
+            ],
+            [
+              497,
+              1707,
+              [
+                3.1835307255762517,
+                -1.132933006015653,
+                0.6989829924506261
+              ],
+              0.26255142487000016
+            ],
+            [
+              497,
+              1707,
+              [
+                3.4454919205193337,
+                -0.9157355877290106,
+                0.6989829924506261
+              ],
+              0.2625514248699999
+            ],
+            [
+              696,
+              732,
+              [
+                4.586126960625564,
+                -0.6172255011191627,
+                1.2721621837481447
+              ],
+              0.10275310440836008
+            ],
+            [
+              696,
+              732,
+              [
+                4.586111980848998,
+                -0.7161699677172155,
+                1.2721621837481447
+              ],
+              0.10275310440836004
+            ],
+            [
+              940,
+              949,
+              [
+                5.538812301185558,
+                -1.4231216487129092,
+                0.07999999999999996
+              ],
+              4.0729641303890877e-13
+            ],
+            [
+              940,
+              949,
+              [
+                5.538812301185558,
+                -1.4231216487129092,
+                0.608
+              ],
+              4.0729641303890877e-13
+            ],
+            [
+              940,
+              949,
+              [
+                5.53880767982187,
+                -1.4516215938461186,
+                0.07999999999999996
+              ],
+              4.068539583362257e-13
+            ],
+            [
+              940,
+              949,
+              [
+                5.53880767982187,
+                -1.4516215938461186,
+                0.608
+              ],
+              4.068539583362257e-13
+            ],
+            [
+              939,
+              958,
+              [
+                5.538650634223911,
+                -2.4201216356054838,
+                0.07999999999999996
+              ],
+              1.8258119051572322e-13
+            ],
+            [
+              939,
+              958,
+              [
+                5.538650634223911,
+                -2.4201216356054838,
+                0.608
+              ],
+              1.8258119051572322e-13
+            ],
+            [
+              939,
+              958,
+              [
+                5.5386552556052715,
+                -2.391621581488064,
+                0.07999999999999996
+              ],
+              1.8238286236551798e-13
+            ],
+            [
+              939,
+              958,
+              [
+                5.5386552556052715,
+                -2.391621581488064,
+                0.608
+              ],
+              1.8238286236551798e-13
+            ],
+            [
+              978,
+              991,
+              [
+                5.531137593933251,
+                -2.8550382749267498,
+                0.8195005253500363
+              ],
+              0.5546574433864737
+            ],
+            [
+              978,
+              991,
+              [
+                5.531180761271365,
+                -2.5888253449930243,
+                0.8195005253500363
+              ],
+              0.5546574433864737
+            ],
+            [
+              1653,
+              1666,
+              [
+                3.7516374979446865,
+                -2.5572383184322516,
+                0.608
+              ],
+              0.0
+            ],
+            [
+              1653,
+              1666,
+              [
+                3.7516374979446865,
+                -2.5572383184322516,
+                0.6365
+              ],
+              0.0
+            ],
+            [
+              1654,
+              1666,
+              [
+                3.7516374979446865,
+                -2.5572383184322516,
+                0.08
+              ],
+              0.0
+            ],
+            [
+              1654,
+              1666,
+              [
+                3.7516374979446865,
+                -2.5572383184322516,
+                0.05149999999999999
+              ],
+              0.0
+            ],
+            [
+              1657,
+              1666,
+              [
+                3.7516374979446865,
+                -2.5572383184322516,
+                0.07999999999999996
+              ],
+              5.069835422766433e-13
+            ],
+            [
+              1657,
+              1666,
+              [
+                3.7516374979446865,
+                -2.5572383184322516,
+                0.608
+              ],
+              5.069835422766433e-13
+            ],
+            [
+              1657,
+              1666,
+              [
+                3.723137560027507,
+                -2.5572338007197417,
+                0.07999999999999996
+              ],
+              4.996888874324187e-13
+            ],
+            [
+              1657,
+              1666,
+              [
+                3.723137560027507,
+                -2.5572338007197417,
+                0.608
+              ],
+              4.996888874324187e-13
+            ]
+          ],
+          "eef_position": [
+            3.452940092863798,
+            -1.2518005467503466,
+            1.299559535486597
+          ],
+          "eef_quaternion": [
+            0.5347301363945007,
+            -0.8340936303138733,
+            -0.10745275020599365,
+            0.08249353617429733
+          ],
+          "eef_speed_m_s": 0.021626880070681146,
+          "gripper_aperture": 0.0794681304132786,
+          "robot_source": "proprioception+simulation_contact",
+          "robot_step": 44,
+          "slot_count": 28,
+          "torso_position": 9.311744676965273e-08,
+          "world_step": 44,
+          "world_version": 46
+        },
+        "name": "move_base",
+        "observation_ids": [
+          "ob-44-robot0_agentview_left",
+          "ob-44-robot0_agentview_right",
+          "ob-44-robot0_eye_in_hand"
+        ],
+        "observation_step": 44,
+        "partial_execution": false,
+        "reason": "",
+        "residual": 0.032809228366397214,
+        "slot_id": null,
+        "state": "holds",
+        "steps": 44,
+        "world_after": 46,
+        "world_before": 1
+      },
+      "started": 12540393.36411864,
+      "state": "succeeded",
+      "steps": 44
+    }
+  ],
+  "accepted": true,
+  "elapsed_seconds": 101.7499328982085
+}

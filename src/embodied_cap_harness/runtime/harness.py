@@ -395,6 +395,8 @@ class HarnessApi:
             raise
         finally:
             from embodied_cap_harness.contracts.execution_contract import execution_assessment
+            result.command_id = command_id
+            result.episode_id = self.command_executor.episode_id
             available=[]
             candidate=self.candidates.get(args.get('candidate_id'))
             paths=[key for key,value in self.unknown_paths.items()
@@ -1206,6 +1208,10 @@ class Harness:
         return final
 
     def _run_rounds(self, final, path):
+        isolation = os.environ.get('HARNESS_POLICY_ISOLATION', 'process')
+        if isolation not in {'process', 'local'}:
+            raise ValueError('HARNESS_POLICY_ISOLATION must be process or local')
+        final['policy_isolation'] = isolation
         obs = self.env.reset()
         initial_step=0
         if hasattr(self,'bootstrap_state'):
@@ -1429,7 +1435,8 @@ class Harness:
                             api.recovery_reference=api.recovery_references.setdefault(active_node,prior)
                         if "policy_python" in plan:
                             from embodied_cap_harness.runtime.python_policy import execute
-                            outcome = execute(policy_src, api)
+                            outcome = execute(policy_src, api,
+                                isolated=isolation == 'process')
                         else:
                             outcome = ns["run"](api)
             except Exception as error:

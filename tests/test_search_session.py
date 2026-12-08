@@ -92,11 +92,12 @@ class SearchSessionTests(unittest.TestCase):
         g.recent=dict(status='needs_planning',reason_code='search_views_ready')
         mode,prompt=build('task','world','views ready',g,{},'',set(),set())
         self.assertEqual(mode,'node_policy')
-        self.assertIn('six turns',prompt)
+        self.assertIn('recognition obligation',prompt)
+        self.assertIn('Budgets persist',prompt)
         self.assertNotIn('e.g. set_eef_orientation(delta_rotvec=[0,0,0.1])',prompt)
         from embodied_cap_harness.planning.planner_prompts import RECOVER
         self.assertIn('Two alternatives',RECOVER)
-        self.assertIn('six turns',RECOVER)
+        self.assertIn('recognition obligation',RECOVER)
 
     def test_uncaptured_handoff_is_repairable_not_execution_error(self):
         api=SimpleNamespace(active_node_type='locate',active_node_id='find',search_session=SearchSession(),

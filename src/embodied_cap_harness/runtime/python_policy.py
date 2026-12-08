@@ -298,6 +298,8 @@ def _execute(source, api, *, isolated=False):
             result = namespace['run'](facade)
         if not isinstance(result,dict) or result.get('status') not in {'done','replan','abort','blocked','needs_recovery','needs_planning'}:
             raise ValueError('return done/blocked/needs_recovery/needs_planning/abort and reason')
+        if getattr(api, 'search_session', None) is not None and hasattr(api, 'advance_search'):
+            result = api.advance_search(result)
         if result.get('reason_code')=='search_views_ready':
             if getattr(api,'active_node_type',None) not in {'locate','recover'}:
                 raise PolicyContractError('only locate/recover can hand off visual search')

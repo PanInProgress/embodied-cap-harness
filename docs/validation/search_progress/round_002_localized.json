@@ -1,0 +1,79 @@
+{
+  "round": 2,
+  "directory": "round_002",
+  "previous_round": 1,
+  "incoming_feedback": "round 1: replan Recognition failed with status: geometry_insufficient; unused current cameras: robot0_agentview_right, robot0_eye_in_hand; checked view-change attempts: 0; last perception: parent_front_segmentation_unresolved . Complete bounded viewpoint search inside the SAME current node policy; no motion is authorized by this feedback.; env_success=False; last attempt={}",
+  "outcome_status": "done",
+  "outcome_reason": "Current identity and geometry validated by existing target contracts.",
+  "node_status": "done",
+  "reason_code": "target_localized",
+  "recovery_need": null,
+  "partial_effect": false,
+  "active_task_node": "locate_drawer",
+  "task_graph_changes": {
+    "added": [],
+    "removed": [],
+    "edited": []
+  },
+  "task_node_verified": true,
+  "env_success": false,
+  "n_primitives": 1,
+  "planner_attempts": 2,
+  "primitive_states": [
+    "holds"
+  ],
+  "new_recognition_results": 1,
+  "failure_layers": [],
+  "local_branch_recoveries": 0,
+  "world_versions": [
+    9,
+    9
+  ],
+  "world_events_added": 0,
+  "control_steps": [
+    9,
+    9
+  ],
+  "video_frames": 0,
+  "video_seconds": 0.0,
+  "elapsed_seconds": 34.644,
+  "outgoing_feedback": "round 2: done Current identity and geometry validated by existing target contracts.; env_success=False; last attempt={'op': 'resolve_target', 'args': {'query': 'open left drawer front panel containing aluminium foil'}, 'state': 'holds'}",
+  "search_progress": {
+    "phase": "ready",
+    "query": "open left drawer front panel containing aluminium foil",
+    "parent_id": null,
+    "recognition_calls": 2,
+    "recognition_limit": 18,
+    "viewpoint_moves": 0,
+    "motion_limit": 6,
+    "required_after_step": null,
+    "exhausted": false,
+    "no_progress_rounds": 0,
+    "no_progress_limit": 3,
+    "missing_evidence": "",
+    "attempts": [
+      {
+        "query": "open left drawer front panel containing aluminium foil",
+        "observation_id": "ob-9-robot0_agentview_left",
+        "camera_id": "robot0_agentview_left",
+        "step": 9,
+        "status": "geometry_insufficient",
+        "reason": "parent_front_segmentation_unresolved",
+        "view_need": null,
+        "visual_reason": null,
+        "target_ref": null
+      },
+      {
+        "query": "open left drawer front panel containing aluminium foil",
+        "observation_id": "ob-9-robot0_eye_in_hand",
+        "camera_id": "robot0_eye_in_hand",
+        "step": 9,
+        "status": "localized",
+        "reason": "",
+        "view_need": null,
+        "visual_reason": null,
+        "target_ref": "target-1"
+      }
+    ]
+  }
+}

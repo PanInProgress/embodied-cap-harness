@@ -65,6 +65,84 @@ class HarnessApi:
     def search_state(self):
         return self.search_session.readout(self.active_node_id)
 
+    def _search_progress(self):
+        session = getattr(self, 'search_session', None)
+        if session is None or getattr(self, 'active_node_type', None) not in {'locate', 'recover'}:
+            return None
+        p = session.progress
+        s = p.node(self.active_node_id)
+        goal = getattr(self, 'active_node_goal', '')
+        if s.get('goal') != goal:
+            s.update(goal=goal, query=None, last_result=None, pending_request_id=None)
+        if not s['query']:
+            record = getattr(self.world, 'target_measurements', {}).get(getattr(self, 'recovery_reference', None))
+            if record:
+                p.set_query(self.active_node_id, record.get('query', ''))
+        return p
+
+    def _search_query(self, query, parent_id=None):
+        p = self._search_progress()
+        if p:
+            p.set_query(self.active_node_id, query, parent_id)
+
+    def _search_result(self, query, observation_id, camera_id, result):
+        if not isinstance(query, str):
+            return
+        p = self._search_progress()
+        if p:
+            frame = next((f for f in self.world.snapshot().current if f.observation_id == observation_id), None)
+            p.outcome(self.active_node_id, query, observation_id, camera_id,
+                      frame.step if frame else None, result, current=frame is not None)
+
+    def advance_search(self, outcome):
+        """Finish the current-view recognition obligation before another planner turn."""
+        p = self._search_progress()
+        if p is None or outcome.get('status') == 'abort':
+            return outcome
+        s = p.node(self.active_node_id)
+        if s['required_after_step'] is not None and s['query']:
+            current = {f.observation_id: f for f in self.world.snapshot().current}
+            stored = self.search_session.select(self.active_node_id)
+            frame = next((current[e['observation_id']] for e in reversed(stored)
+                          if e['observation_id'] in current), None)
+            if frame is None:
+                frame = next((f for f in current.values() if f.camera_id == PERCEPT_CAM), None)
+            if frame is not None:
+                key = (s['query'].strip().casefold(), frame.observation_id, s['parent_id'])
+                rid = getattr(getattr(self, 'target_requests', None), 'keys', {}).get(key)
+                if rid:
+                    result = self.target_result(rid, timeout=60)
+                    s['pending_request_id'] = rid if result.get('status') == 'pending' else None
+                else:
+                    self.resolve_target(s['query'], camera_id=frame.camera_id,
+                        observation_id=frame.observation_id, parent_id=s['parent_id'])
+        last = s['last_result'] or {}
+        ref = last.get('target_ref')
+        if ref and self.target_state(ref).get('status') == 'localized':
+            s['phase'] = 'ready'
+            return dict(status='done', reason_code='target_localized',
+                reason='Current identity and geometry validated by existing target contracts.',
+                outputs={'target_ref': ref}, evidence_ids=[], search_progress=p.readout(self.active_node_id))
+        p.finish_policy(self.active_node_id)
+        if s['exhausted']:
+            return dict(status='blocked', reason_code='search_session_budget_exhausted',
+                reason='Persistent search-node budget exhausted; no new motion authorized.',
+                outputs={}, evidence_ids=[], search_progress=p.readout(self.active_node_id))
+        if last.get('status') == 'backend_error':
+            return dict(status='blocked', reason_code='search_backend_error', reason=last.get('reason', ''),
+                outputs={}, evidence_ids=[], search_progress=p.readout(self.active_node_id))
+        if s['required_after_step'] is not None:
+            return dict(status='needs_planning', reason_code='search_recognition_required',
+                reason=('Recognition is still pending; poll SAME request ' + s['pending_request_id']
+                    if s['pending_request_id'] else
+                    'Supply the exact target query and evaluate CURRENT evidence before another motion.'),
+                outputs={}, evidence_ids=[], search_progress=p.readout(self.active_node_id))
+        if outcome.get('reason_code') == 'search_views_ready' and last:
+            outcome = dict(outcome, status='needs_planning', reason_code='search_view_evaluated',
+                reason='Current view evaluated: ' + str(last.get('reason', last.get('status'))) +
+                    '; missing evidence: ' + str(last.get('view_need') or last.get('visual_reason') or 'choose a discriminating viewpoint'))
+        return dict(outcome, search_progress=p.readout(self.active_node_id))
+
     def capture_view(self,camera_id=PERCEPT_CAM,note=''):
         obs=self.ctx.observe_now(force=True)
         current=self.world.snapshot().current
@@ -102,6 +180,7 @@ class HarnessApi:
 
     def request_target(self,query,observation_id,parent_id=None):
         if not isinstance(query,str) or not 0<len(query.strip())<=120:raise ValueError('invalid_query')
+        self._search_query(query, parent_id)
         current=self.world.snapshot().current
         if observation_id in {f.camera_id for f in current}:
             return TargetResolution(status='invalid_input',reason='camera_id_is_not_observation_id',
@@ -113,7 +192,10 @@ class HarnessApi:
         if not hasattr(self,'target_contexts'):self.target_contexts={}
         self.target_contexts.setdefault(key,self._recognition_context(frame))
         if self.target_budget<=0 and key not in self.target_requests.keys:
-            return TargetResolution(status='backend_error',reason='recognition_budget_exhausted')
+            return TargetResolution(status='budget_exhausted',reason='policy_recognition_budget_exhausted')
+        progress = self._search_progress()
+        if progress and key not in self.target_requests.keys and not progress.charge(self.active_node_id, query, frame.observation_id, parent_id):
+            return TargetResolution(status='budget_exhausted', reason='search_session_recognition_budget')
         rid=self.target_requests.submit(query,frame,parent_id)
         if rid not in self._budgeted_requests:
             self.target_budget-=1;self._budgeted_requests.add(rid)
@@ -135,6 +217,7 @@ class HarnessApi:
         result.setdefault('world_revision',self.world.snapshot().version)
         if result.status!='pending' and request_id not in self._logged_requests:
             self._logged_requests.add(request_id)
+            self._search_result(result.get('query',''), result.get('observation_id'), result.get('camera_id'), result)
             self.search_history.append(dict(query=result.get('query',''),camera_id=result.get('camera_id'),
                 outcome=result.status,reason=result.reason,observation_id=result.get('observation_id')))
             if hasattr(self,'record_target'):
@@ -212,6 +295,7 @@ class HarnessApi:
         """Read verified bindings only. No camera refresh, inference or motion."""
         if not isinstance(query,str) or not query.strip():
             return TargetResolution(status='invalid_query',reason='invalid_query')
+        self._search_query(query, parent_id)
         name=query.strip().casefold().rstrip('.')
         from embodied_cap_harness.perception.target_measurements import resolve_measurement
         valid=[resolve_measurement(self.world,ref) for ref,r in self.world.target_measurements.items()
@@ -240,6 +324,8 @@ class HarnessApi:
                        fallback_box=None, observation_id=None):
         result = TargetResolution(self._resolve_target(
             query, camera_id, parent_id, fallback_box, observation_id))
+        if isinstance(query, str):
+            self._search_query(query, parent_id)
         snapshot = self.world.snapshot()
         result.setdefault("world_revision", snapshot.version)
         result["observations"] = [
@@ -255,6 +341,8 @@ class HarnessApi:
             'repair_backend_or_replan' if result['outcome']=='backend_error' else
             'supply_current_observation_id' if result.status=='stale_evidence' else
             'obtain_new_view' if result['search_can_continue'] else 'replan')
+        selected = next((f for f in snapshot.current if f.camera_id == camera_id), None)
+        self._search_result(query, observation_id or (selected.observation_id if selected else None), camera_id, result)
         self.search_history.append(dict(query=query,camera_id=camera_id,
             observation_ids=[x['observation_id'] for x in result['observations']],
             outcome=result['outcome'],reason=result.reason,world_revision=snapshot.version))
@@ -279,7 +367,10 @@ class HarnessApi:
                 return {'status':'stale_evidence','reason':'missing_or_unoffered_observation_id'}
         if key not in self.target_results or fallback_box is not None:
             if self.target_budget <= 0:
-                return {'status':'backend_error','reason':'recognition_budget_exhausted'}
+                return {'status':'budget_exhausted','reason':'policy_recognition_budget_exhausted'}
+            progress = self._search_progress()
+            if progress and not progress.charge(self.active_node_id, query, frame.observation_id, parent_id):
+                return {'status':'budget_exhausted','reason':'search_session_recognition_budget'}
             self.target_budget -= 1
             from embodied_cap_harness.perception.grounding_association import ground_part
             self.target_results[key] = ground_part(self.world,frame,query,
@@ -368,6 +459,13 @@ class HarnessApi:
         self.engaged_candidate = None
 
     def invoke(self, node_id, op, args, attempt, action):
+        progress = self._search_progress()
+        if progress and op in {'move_arm', 'set_eef_orientation', 'move_base', 'move_torso'}:
+            allowed, reason = progress.motion_allowed(self.active_node_id)
+            if not allowed:
+                # Keep rejected requests in the normal command/feedback audit path.
+                action = lambda: PrimitiveResult(op, VerdictState.UNKNOWN, reason=reason,
+                    failure_layer=FailureLayer.PERCEPTION if 'recognition_required' in reason else FailureLayer.PLANNING)
         # Preserve simulator thread affinity and the existing audit/validation path.
         if not hasattr(self, 'command_executor'):
             from embodied_cap_harness.runtime.command_executor import CommandExecutor
@@ -429,6 +527,9 @@ class HarnessApi:
             result.observation_ids = tuple(frame.observation_id for frame in after.current)
             result.observation_step = after.step
             result.partial_execution = not result.ok and result.steps > 0
+            progress = self._search_progress()
+            if progress and result.steps > 0 and op in {'move_arm', 'set_eef_orientation', 'move_base', 'move_torso'}:
+                progress.moved(self.active_node_id, self.ctx.step_count)
             result.checks['actual_eef_displacement_m']=float(np.linalg.norm(
                 self.ctx.eef_pos(observed)-np.asarray(eef_before)))
             result.checks['local_recovery_exhausted']=bool(not result.ok and
@@ -1492,6 +1593,8 @@ class Harness:
                        f"env_success={success}; last attempt="
                        f"{ {k: last[k] for k in ('op', 'args', 'state', 'residual', 'eef_after', 'checks') if k in last} }")
             round_summary["outgoing_feedback"] = failure
+            if active_node and api.active_node_type in {'locate', 'recover'}:
+                round_summary['search_progress'] = api.search_session.progress.readout(active_node)
             self._json(self.round_dir / "summary.json", round_summary)
             final["rounds"].append(round_summary)
             final["success"] = success

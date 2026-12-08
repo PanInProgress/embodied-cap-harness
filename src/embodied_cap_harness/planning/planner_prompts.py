@@ -69,6 +69,24 @@ until actual feedback justifies changing pending nodes.
 """
 
 VISUAL_SEARCH="""VISUAL SEARCH for BOTH locate and recover policies:
+Runtime SearchSession.progress is the authoritative phase and persistent budget.
+FIRST inspect current views and call find_target with the exact query; if a useful
+current view exists, prefer resolve_target BEFORE any motion. Preserve the task
+entity disambiguators and requested interaction part in a query <=120 characters.
+State the missing evidence, intended view change, and what it should disambiguate
+in decision_summary. A new observation ID or successful rotation is NOT localization.
+After ONE executed viewpoint motion, capture the useful current view and run
+resolve_target on that CURRENT observation before another motion. The runtime
+refuses a second motion while recognition is outstanding. If your policy ends
+early, it may complete that recognition using your remembered exact query.
+Read progress.missing_evidence and progress.attempts on resumption. Choose a view
+that addresses identity/occlusion/depth failure; do not keep rotating without
+testing the target. Negative recognition applies only to the evaluated view.
+Budgets persist across planner rounds for the same node. budget_exhausted is a
+search limit, NOT an inference backend failure. Do not rename nodes to reset it.
+The runtime may return target_localized with a verified TargetRef after grounding;
+do not replace it with copied coordinates or an unverified neighbouring part.
+Do NOT claim search_views_ready merely to show the same view again.
 FIRST use the task and images to decide where the TARGET ENTITY is, not merely
 which similar knob is visible. State the visual clue and intended observation
 direction in decision_summary, then write a COMPLETE stage policy.
@@ -78,8 +96,9 @@ Two alternatives, selected by YOU from the scene:
 A. Target region visible: choose a directed viewpoint adjustment to expose the
 actual task object's interaction part. If below frame, change viewing elevation
 or position; do not blindly yaw the wrist or select a neighbour's visible knob.
-B. No useful clue: explore using checked move_base motions, e.g. up to six turns
-of 1.0471975512 radians with current x/y. Read base_pose from observe() each time.
+B. No useful clue: choose ONE checked observation motion using current x/y and
+an evidence-directed angle. Read base_pose from observe() each time. Recognize
+before selecting another view; this is not a fixed six-turn recipe.
 After EACH successful motion call capture_view(camera_id=...,note=...). Capture
 the main view, not a wrist image unless the wrist is the intended search camera.
 Use camera_mounts ancestor chains to select the joint that ACTUALLY moves it.
@@ -98,8 +117,8 @@ if cap.ok:
             "outputs":{"observation_ids":[cap.observation_id]}}
 For refused motion, capture the actual CURRENT view if useful, or return
 needs_planning with that blocker. Never return search_views_ready with an empty list.
-You may hand off after ONE directed view, or after a panorama. Do not call semantic
-recognition on every panorama step; collect views first, then choose a direction.
+Use one directed observation/recognition cycle at a time. Do not execute a blind
+multi-turn panorama while a current-view recognition obligation is outstanding.
 On resumption, inspect historical search views, select a direction based on task
 evidence, move/observe, and recognize in CURRENT view IDs. Historical images guide
 search but cannot certify current contact geometry. Avoid previously searched

@@ -31,7 +31,7 @@ def plan_node(instruction, world, feedback, graph, images, candidates, routes, r
             error=last_error, response=previous_response)
         row = {"attempt":attempt, "model":MODEL, "image_count":len(images), "prompt":request,
                "image_labels":image_labels,
-               "prompt_version":"10", "prompt_mode":prompt_mode if not last_error else "repair"}
+               "prompt_version":"11-search-state", "prompt_mode":prompt_mode if not last_error else "repair"}
         start = time.monotonic()
         try:
             response = requests.post(API, headers={"Authorization":"Bearer " + key}, timeout=(8,40),

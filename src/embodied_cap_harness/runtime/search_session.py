@@ -7,6 +7,8 @@ from PIL import Image
 
 class SearchSession:
     def __init__(self, capacity=8):
+        from embodied_cap_harness.runtime.search_progress import SearchProgress
+        self.progress = SearchProgress()
         self.capacity=capacity
         self.nodes={}
         self.presented={}
@@ -35,6 +37,7 @@ class SearchSession:
         headings=[x['metadata']['heading_rad'] for x in entries]
         bins=sorted({int((angle%(2*math.pi))/(math.pi/3))%6 for angle in headings})
         return dict(ok=True,reason='',node_id=node_id,views=[dict(x['metadata']) for x in entries],
+            progress=self.progress.readout(node_id),
             sampled_heading_bins_60deg=bins,capacity=self.capacity,
             note='Heading bins are samples, not a proof of complete visible coverage.')
 

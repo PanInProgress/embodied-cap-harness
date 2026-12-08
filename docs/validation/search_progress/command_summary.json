@@ -1,0 +1,127 @@
+[
+  {
+    "command_id": "9d847a16642243b69f3629de98ca6d5d",
+    "episode_id": "CloseDrawer_seed3_20261208T073234Z_0d47c3",
+    "operation": "move_arm",
+    "links": {
+      "model_request_id": "round_003:attempt:1",
+      "policy_request_id": "430afcf595a44850be3ed111d9211afb",
+      "task_node_id": "adjust_pose",
+      "tool_call_id": null,
+      "transport_request_id": "94c05666821449a6b9831f8467971e96"
+    },
+    "state": "failed",
+    "reason": "visibility_not_recovered",
+    "steps": 135,
+    "partial_execution": true,
+    "outcome_unknown": false,
+    "result_state": "insufficient",
+    "result_reason": "visibility_not_recovered",
+    "failure_layer": 6,
+    "observation_ids": [
+      "ob-144-robot0_agentview_left",
+      "ob-144-robot0_agentview_right",
+      "ob-144-robot0_eye_in_hand"
+    ]
+  },
+  {
+    "command_id": "545df20c64674c4a8df22e7f37b343e6",
+    "episode_id": "CloseDrawer_seed3_20261208T073234Z_0d47c3",
+    "operation": "move_base",
+    "links": {
+      "model_request_id": "round_004:attempt:1",
+      "policy_request_id": "c69e7490de804d48af485de9769d487b",
+      "task_node_id": "recover_view",
+      "tool_call_id": null,
+      "transport_request_id": "58214aa5dd824e2bb5a7755773455388"
+    },
+    "state": "failed",
+    "reason": "base_path_evidence_insufficient",
+    "steps": 12,
+    "partial_execution": true,
+    "outcome_unknown": false,
+    "result_state": "violated",
+    "result_reason": "base_path_evidence_insufficient",
+    "failure_layer": 1,
+    "observation_ids": [
+      "ob-156-robot0_agentview_left",
+      "ob-156-robot0_agentview_right",
+      "ob-156-robot0_eye_in_hand"
+    ]
+  },
+  {
+    "command_id": "3db3cdc4a44f4340970b04facbc33f65",
+    "episode_id": "CloseDrawer_seed3_20261208T073234Z_0d47c3",
+    "operation": "move_base",
+    "links": {
+      "model_request_id": "round_005:attempt:1",
+      "policy_request_id": "391c8a3881d84a1eb68d748366ac8176",
+      "task_node_id": "recover_view",
+      "tool_call_id": null,
+      "transport_request_id": "3b420eaacb7648d18e143bc5ef2600a3"
+    },
+    "state": "failed",
+    "reason": "base_path_evidence_insufficient",
+    "steps": 12,
+    "partial_execution": true,
+    "outcome_unknown": false,
+    "result_state": "violated",
+    "result_reason": "base_path_evidence_insufficient",
+    "failure_layer": 1,
+    "observation_ids": [
+      "ob-168-robot0_agentview_left",
+      "ob-168-robot0_agentview_right",
+      "ob-168-robot0_eye_in_hand"
+    ]
+  },
+  {
+    "command_id": "b39aafc41cf94914b5a1747a638e51c2",
+    "episode_id": "CloseDrawer_seed3_20261208T073234Z_0d47c3",
+    "operation": "move_base",
+    "links": {
+      "model_request_id": "round_006:attempt:1",
+      "policy_request_id": "badbeae4cbc749dabfb1337ac15117dc",
+      "task_node_id": "recover_view",
+      "tool_call_id": null,
+      "transport_request_id": "5ee46e2698d54757b3ab67232d32391f"
+    },
+    "state": "failed",
+    "reason": "base_route_not_found",
+    "steps": 0,
+    "partial_execution": false,
+    "outcome_unknown": false,
+    "result_state": "violated",
+    "result_reason": "base_route_not_found",
+    "failure_layer": 6,
+    "observation_ids": [
+      "ob-168-robot0_agentview_left",
+      "ob-168-robot0_agentview_right",
+      "ob-168-robot0_eye_in_hand"
+    ]
+  },
+  {
+    "command_id": "8ba3f6785f4c47b58ca369ce2be2e0c7",
+    "episode_id": "CloseDrawer_seed3_20261208T073234Z_0d47c3",
+    "operation": "move_base",
+    "links": {
+      "model_request_id": "round_007:attempt:1",
+      "policy_request_id": "d39b54969bd14907ae85ea7aa43aea57",
+      "task_node_id": "recover_view",
+      "tool_call_id": null,
+      "transport_request_id": "592452647fb34e59973a10d6d834d3a0"
+    },
+    "state": "failed",
+    "reason": "base_route_not_found",
+    "steps": 0,
+    "partial_execution": false,
+    "outcome_unknown": false,
+    "result_state": "violated",
+    "result_reason": "base_route_not_found",
+    "failure_layer": 6,
+    "observation_ids": [
+      "ob-168-robot0_agentview_left",
+      "ob-168-robot0_agentview_right",
+      "ob-168-robot0_eye_in_hand"
+    ]
+  }
+]

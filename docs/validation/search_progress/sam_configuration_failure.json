@@ -1,0 +1,161 @@
+{
+  "task": "CloseDrawer",
+  "instruction": "Close the left drawer.",
+  "seed": 3,
+  "planner_model": "qwen3.8-flash",
+  "camera_resolution": [
+    640,
+    480
+  ],
+  "camera_order": [
+    "robot0_agentview_left",
+    "robot0_agentview_right",
+    "robot0_eye_in_hand"
+  ],
+  "fps": 20,
+  "max_rounds": 8,
+  "semantic_labeling": false,
+  "synthetic_depth_noise": true,
+  "map_mode": "multi",
+  "planner_vision": true,
+  "architecture": "revisable_task_graph",
+  "success": false,
+  "status": "completed",
+  "rounds": [
+    {
+      "round": 1,
+      "directory": "round_001",
+      "previous_round": null,
+      "incoming_feedback": "",
+      "outcome_status": "replan",
+      "outcome_reason": "sam_backend_failed",
+      "node_status": "blocked",
+      "reason_code": "search_backend_error",
+      "recovery_need": null,
+      "partial_effect": false,
+      "active_task_node": "locate_drawer",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 0,
+      "planner_attempts": 2,
+      "primitive_states": [],
+      "new_recognition_results": 1,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        9,
+        9
+      ],
+      "world_events_added": 0,
+      "control_steps": [
+        0,
+        9
+      ],
+      "video_frames": 9,
+      "video_seconds": 0.45,
+      "elapsed_seconds": 48.667,
+      "outgoing_feedback": "round 1: replan sam_backend_failed; env_success=False; last attempt={}",
+      "search_progress": {
+        "phase": "blocked",
+        "query": "open left drawer front panel containing aluminium foil",
+        "parent_id": null,
+        "recognition_calls": 1,
+        "recognition_limit": 18,
+        "viewpoint_moves": 0,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "no_progress_rounds": 0,
+        "no_progress_limit": 3,
+        "missing_evidence": "sam_backend_failed",
+        "attempts": [
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 9,
+            "status": "backend_error",
+            "reason": "sam_backend_failed",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          }
+        ]
+      }
+    }
+  ],
+  "policy_isolation": "process",
+  "supplied_plan": "Confirm the open left drawer containing aluminium foil; adjust precontact pose; establish contact and push it closed; verify actual task completion.",
+  "initial_task_nodes": [
+    {
+      "id": "locate_drawer",
+      "type": "locate",
+      "goal": "Identify the open left drawer containing aluminium foil; locate its visible front panel or its own handle as the interaction part for pushing it closed.",
+      "depends_on": [],
+      "inputs": {},
+      "outputs": [
+        "target_ref"
+      ],
+      "acceptance": {
+        "kind": "target_localized",
+        "require_3d": true
+      }
+    },
+    {
+      "id": "adjust_pose",
+      "type": "act",
+      "goal": "Reach a checked preapproach of the target and adjust the end-effector pose.",
+      "depends_on": [
+        "locate_drawer"
+      ],
+      "inputs": {
+        "target_ref": {
+          "node": "locate_drawer",
+          "field": "target_ref"
+        }
+      },
+      "outputs": [],
+      "acceptance": {
+        "kind": "preapproach"
+      }
+    },
+    {
+      "id": "close_drawer",
+      "type": "act",
+      "goal": "Establish contact, push the drawer closed, and verify actual drawer displacement.",
+      "depends_on": [
+        "adjust_pose"
+      ],
+      "inputs": {
+        "target_ref": {
+          "node": "locate_drawer",
+          "field": "target_ref"
+        }
+      },
+      "outputs": [],
+      "acceptance": {
+        "kind": "drawer_motion"
+      }
+    },
+    {
+      "id": "verify_task",
+      "type": "terminate",
+      "goal": "Verify the left drawer is closed using current evidence and check_success.",
+      "depends_on": [
+        "close_drawer"
+      ],
+      "inputs": {},
+      "outputs": [],
+      "acceptance": {
+        "kind": "task_complete"
+      }
+    }
+  ],
+  "episode_instruction": "Close the left drawer.",
+  "stop_reason": "recognition_backend_unavailable"
+}

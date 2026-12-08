@@ -1,5 +1,7 @@
 # 模块边界与运行方式
 
+2026-12-08 搜索增量：SearchProgress 按节点保存查询、当前证据义务、尝试、预算及缺失证据；policy 交接后由父进程补全必要识别。只有现有身份与几何验收通过才能发布目标。见 [实施与真实任务结果](search_progress_implementation.md)。
+
 HTTP/策略隔离增量：生成代码在独立子进程运行，通过受鉴权的 loopback HTTP 调用父进程的 PolicyAPI。
 HTTP 线程只入队与查询，环境所有者主线程 pump 执行原语。当前模型编排与执行仍同进程。
 详细边界、配置、真实旋转对照和限制见 [实施记录](http_policy_isolation.md)。

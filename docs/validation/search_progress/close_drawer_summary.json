@@ -1,0 +1,315 @@
+{
+  "task": "CloseDrawer",
+  "seed": 3,
+  "model": "qwen3.8-flash",
+  "success": false,
+  "status": "completed",
+  "policy_isolation": "process",
+  "source_run": "CloseDrawer_seed3_20261208T073234Z_0d47c3",
+  "rounds": [
+    {
+      "round": 1,
+      "active_task_node": "locate_drawer",
+      "outcome_status": "replan",
+      "node_status": "needs_planning",
+      "reason_code": "local_search_incomplete",
+      "env_success": false,
+      "control_steps": [
+        0,
+        9
+      ],
+      "search_progress": {
+        "phase": "choose_viewpoint",
+        "query": "open left drawer front panel containing aluminium foil",
+        "parent_id": null,
+        "recognition_calls": 1,
+        "recognition_limit": 18,
+        "viewpoint_moves": 0,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "no_progress_rounds": 0,
+        "no_progress_limit": 3,
+        "missing_evidence": "parent_front_segmentation_unresolved",
+        "attempts": [
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 9,
+            "status": "geometry_insufficient",
+            "reason": "parent_front_segmentation_unresolved",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "active_task_node": "locate_drawer",
+      "outcome_status": "done",
+      "node_status": "done",
+      "reason_code": "target_localized",
+      "env_success": false,
+      "control_steps": [
+        9,
+        9
+      ],
+      "search_progress": {
+        "phase": "ready",
+        "query": "open left drawer front panel containing aluminium foil",
+        "parent_id": null,
+        "recognition_calls": 2,
+        "recognition_limit": 18,
+        "viewpoint_moves": 0,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "no_progress_rounds": 0,
+        "no_progress_limit": 3,
+        "missing_evidence": "",
+        "attempts": [
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 9,
+            "status": "geometry_insufficient",
+            "reason": "parent_front_segmentation_unresolved",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          },
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-9-robot0_eye_in_hand",
+            "camera_id": "robot0_eye_in_hand",
+            "step": 9,
+            "status": "localized",
+            "reason": "",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": "target-1"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "active_task_node": "adjust_pose",
+      "outcome_status": "replan",
+      "node_status": "needs_recovery",
+      "reason_code": "target_requires_revalidation",
+      "env_success": false,
+      "control_steps": [
+        9,
+        144
+      ],
+      "search_progress": null
+    },
+    {
+      "round": 4,
+      "active_task_node": "recover_view",
+      "outcome_status": "replan",
+      "node_status": "needs_planning",
+      "reason_code": "search_view_evaluated",
+      "env_success": false,
+      "control_steps": [
+        144,
+        156
+      ],
+      "search_progress": {
+        "phase": "choose_viewpoint",
+        "query": "open left drawer front panel containing aluminium foil",
+        "parent_id": null,
+        "recognition_calls": 1,
+        "recognition_limit": 18,
+        "viewpoint_moves": 1,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "no_progress_rounds": 0,
+        "no_progress_limit": 3,
+        "missing_evidence": "target_measurement_uncertainty_exceeded",
+        "attempts": [
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-156-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 156,
+            "status": "geometry_insufficient",
+            "reason": "target_measurement_uncertainty_exceeded",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "active_task_node": "recover_view",
+      "outcome_status": "replan",
+      "node_status": "needs_planning",
+      "reason_code": "search_view_evaluated",
+      "env_success": false,
+      "control_steps": [
+        156,
+        168
+      ],
+      "search_progress": {
+        "phase": "choose_viewpoint",
+        "query": "open left drawer front panel containing aluminium foil",
+        "parent_id": null,
+        "recognition_calls": 2,
+        "recognition_limit": 18,
+        "viewpoint_moves": 2,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "no_progress_rounds": 0,
+        "no_progress_limit": 3,
+        "missing_evidence": "A viewpoint showing the exterior front face of the open drawer below the counter would be needed to identify and verify the correct 'drawer front panel' part.",
+        "attempts": [
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-156-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 156,
+            "status": "geometry_insufficient",
+            "reason": "target_measurement_uncertainty_exceeded",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          },
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-168-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 168,
+            "status": "ambiguous",
+            "reason": "task_entity_identity_unconfirmed",
+            "view_need": "A viewpoint showing the exterior front face of the open drawer below the counter would be needed to identify and verify the correct 'drawer front panel' part.",
+            "visual_reason": "The proposed parent (yellow box) is located on the open drawer containing the aluminium foil, which matches the task description. However, the proposed part (red box) is located on the aluminium foil object itself, not on the 'drawer front panel' as requested by the task. The spatial prior provided ([169, 422]) points to a location on the counter surface near the stove, which does not correspond to the red box's location on the foil or the drawer front.",
+            "target_ref": null
+          }
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "active_task_node": "recover_view",
+      "outcome_status": "replan",
+      "node_status": "needs_planning",
+      "reason_code": "motion_failed",
+      "env_success": false,
+      "control_steps": [
+        168,
+        168
+      ],
+      "search_progress": {
+        "phase": "choose_viewpoint",
+        "query": "open left drawer front panel containing aluminium foil",
+        "parent_id": null,
+        "recognition_calls": 2,
+        "recognition_limit": 18,
+        "viewpoint_moves": 2,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "no_progress_rounds": 1,
+        "no_progress_limit": 3,
+        "missing_evidence": "A viewpoint showing the exterior front face of the open drawer below the counter would be needed to identify and verify the correct 'drawer front panel' part.",
+        "attempts": [
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-156-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 156,
+            "status": "geometry_insufficient",
+            "reason": "target_measurement_uncertainty_exceeded",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          },
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-168-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 168,
+            "status": "ambiguous",
+            "reason": "task_entity_identity_unconfirmed",
+            "view_need": "A viewpoint showing the exterior front face of the open drawer below the counter would be needed to identify and verify the correct 'drawer front panel' part.",
+            "visual_reason": "The proposed parent (yellow box) is located on the open drawer containing the aluminium foil, which matches the task description. However, the proposed part (red box) is located on the aluminium foil object itself, not on the 'drawer front panel' as requested by the task. The spatial prior provided ([169, 422]) points to a location on the counter surface near the stove, which does not correspond to the red box's location on the foil or the drawer front.",
+            "target_ref": null
+          }
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "active_task_node": "recover_view",
+      "outcome_status": "replan",
+      "node_status": "needs_planning",
+      "reason_code": "motion_failed",
+      "env_success": false,
+      "control_steps": [
+        168,
+        168
+      ],
+      "search_progress": {
+        "phase": "choose_viewpoint",
+        "query": "open left drawer front panel containing aluminium foil",
+        "parent_id": null,
+        "recognition_calls": 2,
+        "recognition_limit": 18,
+        "viewpoint_moves": 2,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "no_progress_rounds": 2,
+        "no_progress_limit": 3,
+        "missing_evidence": "A viewpoint showing the exterior front face of the open drawer below the counter would be needed to identify and verify the correct 'drawer front panel' part.",
+        "attempts": [
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-156-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 156,
+            "status": "geometry_insufficient",
+            "reason": "target_measurement_uncertainty_exceeded",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          },
+          {
+            "query": "open left drawer front panel containing aluminium foil",
+            "observation_id": "ob-168-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 168,
+            "status": "ambiguous",
+            "reason": "task_entity_identity_unconfirmed",
+            "view_need": "A viewpoint showing the exterior front face of the open drawer below the counter would be needed to identify and verify the correct 'drawer front panel' part.",
+            "visual_reason": "The proposed parent (yellow box) is located on the open drawer containing the aluminium foil, which matches the task description. However, the proposed part (red box) is located on the aluminium foil object itself, not on the 'drawer front panel' as requested by the task. The spatial prior provided ([169, 422]) points to a location on the counter surface near the stove, which does not correspond to the red box's location on the foil or the drawer front.",
+            "target_ref": null
+          }
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "active_task_node": null,
+      "outcome_status": "planner_error",
+      "node_status": "planner_error",
+      "reason_code": null,
+      "env_success": false,
+      "control_steps": [
+        168,
+        168
+      ],
+      "search_progress": null
+    }
+  ]
+}

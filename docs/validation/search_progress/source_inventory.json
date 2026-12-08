@@ -1,0 +1,674 @@
+{
+  "schema": 1,
+  "python": "3.11.18",
+  "base_commit": "900e09f8139185266152a3dc75d7753ba7ef2b44",
+  "dependencies": {
+    "numpy": "2.2.5",
+    "mujoco": "3.3.1",
+    "robosuite": "1.5.2",
+    "scipy": "1.15.3",
+    "imageio": "2.38.2"
+  },
+  "source_sha256": {
+    "src/embodied_cap_harness/__init__.py": "f09601e1f371ec8a156965465ff247c9df5b8790eac3025701f5301827cb1405",
+    "src/embodied_cap_harness/backends/__init__.py": "937488941deb7881c1fe28e910891e0d0413a6755901a7c4d25b84f3d83ae0d9",
+    "src/embodied_cap_harness/backends/robocasa.py": "66fe9941eea1c87fdf618b69b38e0bbb4e0bed4396b024b9c8bea0b7496bd5b8",
+    "src/embodied_cap_harness/contracts/__init__.py": "c4a4132105db10c571345d0b9b8596289ee42370edc92e937ffc73325c64e09f",
+    "src/embodied_cap_harness/contracts/api_contract.py": "93ab7489a5b34ba91b3afcdc9d2f65fb4878792deef4250322f07ed530cac51e",
+    "src/embodied_cap_harness/contracts/contracts.py": "1152a3c15034c5333c0bbbb879d8c3948c43c490058c7889352f2e648a45998e",
+    "src/embodied_cap_harness/contracts/execution_contract.py": "a39179c91c6df620a0e7855f5bc60570d6907009ae21c3f1d146aa2c0493a27a",
+    "src/embodied_cap_harness/contracts/types.py": "4e02da44671879e41619680a2f8b8296eb4f698ac17b670b1b1f17d12ff4f92a",
+    "src/embodied_cap_harness/motion/__init__.py": "9bd12a09582f18c86c5666d0332a60f9333980cb12b85e7f5162dcad35a6eb2c",
+    "src/embodied_cap_harness/motion/active_view.py": "e1676fca3917bb74d9c2a80af2dcdede704e9fe0fbd135d9519bc3e04283f6b6",
+    "src/embodied_cap_harness/motion/contact_contract.py": "85393359c07672357d30906b1c9d112cf714b9f261ef430b2e20ef2e5bb9b997",
+    "src/embodied_cap_harness/motion/motion_loop.py": "a2b4e7ed969dd4e0118049993e3825858f44c41fa8bc5ce99a4efbfad08e6200",
+    "src/embodied_cap_harness/motion/observation_path.py": "2c9377acb6239d1caf1dfbb740578b3a5ab0d41301cfaa79905fc65572cec955",
+    "src/embodied_cap_harness/motion/preposition.py": "fc6b7c4d7e6261ac9efbd981c737506ba5efb8ddfc45ff834ea1a59418131b70",
+    "src/embodied_cap_harness/motion/primitives.py": "9bce9bd119dfd1794fd3a3680c3d7c9e396abf85a1c22f27575af62bdc153e7c",
+    "src/embodied_cap_harness/motion/reachability.py": "f9bb8b11e232c471cc3483f61e7789e86e4cf97535c81dde5e0f6d8f2b2760fc",
+    "src/embodied_cap_harness/motion/resume_validation.py": "29fc8be06f19b4e09505296825ce84814dd3b9a9bf58564c8988e90a3c370f57",
+    "src/embodied_cap_harness/motion/servo_cadence.py": "22233659d675778c45335a6be8d85d2a6c86f5cefc30b98e84c345010ecac96c",
+    "src/embodied_cap_harness/motion/servo_state.py": "fe8ca9251418348995c7a48d7f94b95271a670d28bbeb3b7e26acee7e220d001",
+    "src/embodied_cap_harness/perception/__init__.py": "93794e77b3007d61c17f172ee0596f5cfc0f6c39c029ddd1f365193e294f4a24",
+    "src/embodied_cap_harness/perception/camera.py": "4d0d2ade5922d9a0a0cce498fc240410de1d87400b80cb1936c390f769a774b7",
+    "src/embodied_cap_harness/perception/cluster.py": "9dd9b93563768aca8bf86d1d19f47a527c7a04dab897d80613ef7e274ea18a00",
+    "src/embodied_cap_harness/perception/grounding_association.py": "9d834b9109d5aa6f2e8a05af0b434b6e5d87321eeb294decc933ec60c0f0ca9e",
+    "src/embodied_cap_harness/perception/mapping_resolution.py": "da3c6d6f409888c6332c7a98f3a2a9a33fd9e49e0d59c6ab5422e24c08d7b6a5",
+    "src/embodied_cap_harness/perception/noise.py": "b6a0fdbabecdeee2c44235dcf1659e37f654324095ebbb2cc31dc637e8783063",
+    "src/embodied_cap_harness/perception/robot_visibility.py": "58d002a3d68f5367ae07e3896a501e86ecb1f557495735b3b5242f51638a8442",
+    "src/embodied_cap_harness/perception/segment.py": "0e2221119fc805b72f11f9504051da34572b0701dfe1dac89e8800049c5c2752",
+    "src/embodied_cap_harness/perception/target_identity.py": "e4779bfedb140662b62f451c12878f9bb28e7447b127ca2237e645d47b5bb076",
+    "src/embodied_cap_harness/perception/target_measurements.py": "289ae1731f8b5a8b93ff3b1328495471ba4383f504efb420e0c1520f47df4ba8",
+    "src/embodied_cap_harness/perception/visual_fallback.py": "e6a8d90e62fabaf4a632c16e9130d3fb697f0d88b99b5b5b2f8aab8820c937d7",
+    "src/embodied_cap_harness/planning/__init__.py": "e13a8d72dbece510c539877aaa0cad7f529abc9486f63ef3541e1d4406c77757",
+    "src/embodied_cap_harness/planning/llm_planner.py": "c06b975124e901bee5f18ea8c77c03f64e007dbe13df46ff86b79305d778795f",
+    "src/embodied_cap_harness/planning/node_planner.py": "c7685868c9c6a5c28d541cb9767a953bd0f8c46f4089b515d54aaee3b066decc",
+    "src/embodied_cap_harness/planning/planner_prompts.py": "2f3b2e7daf841ac6cc97cb1d8deec79a409ce047d8fbd85962274258960fad41",
+    "src/embodied_cap_harness/planning/task_graph.py": "54dd0dbcc4faddbf2e646206c48e67e785848dfb5a37d6619205c68b5d538443",
+    "src/embodied_cap_harness/runtime/__init__.py": "c0f86312ab7b05db31516986453e729fe488e2bdeba326f3f4b8041018032800",
+    "src/embodied_cap_harness/runtime/command_executor.py": "b74f0982ab807f75fb71b8240143ad7c6d8872adae1b42b38da20ecd36be48db",
+    "src/embodied_cap_harness/runtime/execution_journal.py": "65280d43d48228a9e7f826c44a3366727defa1849fa1a7b5344147cea53c9f29",
+    "src/embodied_cap_harness/runtime/gpu_client.py": "ee4897d7a5888f03098d3682e6402e8d1ed76e58594082f6524721d0a23aa8fc",
+    "src/embodied_cap_harness/runtime/harness.py": "60112cd229cea7b46254d465e0bb78a63b78121983c1f39fae9f57c48d137d86",
+    "src/embodied_cap_harness/runtime/http_service.py": "6e7119b37e51e54b875137413bbba13677bf87c3fdaff074effca5793d0acaea",
+    "src/embodied_cap_harness/runtime/isolated_policy.py": "7b294ca6e7b9da5c08f7ed79692e31847e60c8ebc32f2efc9adbfb7bf1789002",
+    "src/embodied_cap_harness/runtime/policy_budget.py": "ac4d55b4e467ef8b377cde4484a763ab9f9ac5fc6628ce61f56eab5a8d516de5",
+    "src/embodied_cap_harness/runtime/policy_worker.py": "f11f764dc7d0978571f73570bd735085639cc273e775a426fcdfbad5d318fef9",
+    "src/embodied_cap_harness/runtime/python_policy.py": "ba6c35251c65dc87aeb8acec47189389e661d8c1d0c6d107eceb8c0b748a4ba3",
+    "src/embodied_cap_harness/runtime/robot_client.py": "c92fc60864f31f926681ada892f1ec7461cef576e1eed0a07351779e52ff968c",
+    "src/embodied_cap_harness/runtime/search_progress.py": "bbb057c4525f1da086791c30bd9e9669b0217ecefcce0f3a96b59c589f4a0486",
+    "src/embodied_cap_harness/runtime/search_session.py": "bce4be9b3ea964a1a92a49dd4dec9da6b6cecb3f49f9c3c1c192c0ba920ec7c5",
+    "src/embodied_cap_harness/runtime/target_requests.py": "2ad4cb0fc34b97b63d088cecccc2eea1506a19f7fb6a53d51d4cfb2a884f53f2",
+    "src/embodied_cap_harness/workers/__init__.py": "ef59e74b1a54b64239090650649e2378053656b5efae5c1e9ba9e745e57943e1",
+    "src/embodied_cap_harness/workers/gpu_depth_labels.py": "3f294732a08a3346b81c40a8146672bf51d0263c0c406e2a77ee7d17706fdf49",
+    "src/embodied_cap_harness/workers/gpu_geometry_service.py": "0f9e331f128d2ff610dc63102bb088cea3df5e287d123120b39e492f118d4371",
+    "src/embodied_cap_harness/workers/sam3_box_infer.py": "f644869c3fa612e176280c1f7861483c0522499bc309693c4582006f71e0381b",
+    "src/embodied_cap_harness/world/__init__.py": "3b1a6f9d5a4810fb1cdec0fe06447e3b625b9ffc0ad5f0810503cb5d61de4fa5",
+    "src/embodied_cap_harness/world/evidence_archive.py": "60891b07309167198bc95e71bdd9e8c33b205de761d500831d05a40a6dc60c2f",
+    "src/embodied_cap_harness/world/grid_surfaces.py": "4ebbcbf307d0ba3030580a2f05ec76da62eb8a594a6948f53af5cddb7c20ed5f",
+    "src/embodied_cap_harness/world/world_input.py": "57831af8ffcde129fcaab1e249d8514298fe6d5e2554541464b2310b6b74e7b4",
+    "src/embodied_cap_harness/world/world_memory.py": "6aa30122bb2a9a424d483b03b36a6cfb35c33d650686cf795eb8bf9a722f8c6c",
+    "src/embodied_cap_harness/world/world_model.py": "a43a395e9c766eb21bd8d97acf9177b52705f8276214d2fee0d6f7c5b0b9a351",
+    "src/embodied_cap_harness/world/world_parts.py": "6e91b3ad54a76737d49674f966a522d80acfe4a288808437592e53439d7bc8d2",
+    "src/embodied_cap_harness/world/world_queries.py": "509e7af2b1a9915d7fadd20d1491a1dcbe2d289b2b6ee0a5300532f2f289f676",
+    "src/embodied_cap_harness/world/world_types.py": "143a85799d266b791d1ceeaf2689ca828fc73d64708fca70b0df2b29441518d2"
+  },
+  "matches": [
+    {
+      "path": "src/embodied_cap_harness/motion/active_view.py",
+      "line": 35,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/active_view.py",
+      "line": 51,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/active_view.py",
+      "line": 53,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/active_view.py",
+      "line": 105,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/active_view.py",
+      "line": 106,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/active_view.py",
+      "line": 107,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/active_view.py",
+      "line": 113,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/active_view.py",
+      "line": 116,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/contact_contract.py",
+      "line": 27,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/contact_contract.py",
+      "line": 28,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/contact_contract.py",
+      "line": 29,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/contact_contract.py",
+      "line": 31,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/contact_contract.py",
+      "line": 32,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/motion_loop.py",
+      "line": 235,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/motion_loop.py",
+      "line": 236,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/motion_loop.py",
+      "line": 238,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/motion_loop.py",
+      "line": 239,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/motion_loop.py",
+      "line": 240,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/motion_loop.py",
+      "line": 253,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/motion_loop.py",
+      "line": 373,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/observation_path.py",
+      "line": 12,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/preposition.py",
+      "line": 20,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/preposition.py",
+      "line": 22,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/preposition.py",
+      "line": 23,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/preposition.py",
+      "line": 25,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/preposition.py",
+      "line": 73,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/preposition.py",
+      "line": 74,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/preposition.py",
+      "line": 75,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/preposition.py",
+      "line": 77,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/preposition.py",
+      "line": 201,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 129,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 135,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 137,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 176,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 177,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 329,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 361,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 449,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 462,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 464,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 576,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 577,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 578,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 579,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 580,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/primitives.py",
+      "line": 651,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 7,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 8,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 40,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 65,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 66,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 79,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 80,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 85,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 91,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 130,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 197,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 198,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 199,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/reachability.py",
+      "line": 200,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/resume_validation.py",
+      "line": 36,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/resume_validation.py",
+      "line": 37,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/resume_validation.py",
+      "line": 38,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/servo_cadence.py",
+      "line": 35,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/motion/servo_state.py",
+      "line": 34,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/perception/grounding_association.py",
+      "line": 27,
+      "category": "world_mutation"
+    },
+    {
+      "path": "src/embodied_cap_harness/perception/grounding_association.py",
+      "line": 53,
+      "category": "world_mutation"
+    },
+    {
+      "path": "src/embodied_cap_harness/perception/robot_visibility.py",
+      "line": 13,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/perception/robot_visibility.py",
+      "line": 15,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 488,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 512,
+      "category": "world_mutation"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 517,
+      "category": "world_mutation"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 522,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 551,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 578,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 609,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 627,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 630,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 664,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 720,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 730,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 736,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 794,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 816,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 909,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 915,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 916,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 939,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 946,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 954,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 964,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 981,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1045,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1079,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1108,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1205,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1221,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1338,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1361,
+      "category": "task_graph_mutation"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1502,
+      "category": "task_graph_mutation"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1516,
+      "category": "generated_python"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1555,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1572,
+      "category": "task_graph_mutation"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1575,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1721,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1726,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1728,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1736,
+      "category": "world_mutation"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/harness.py",
+      "line": 1757,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/policy_worker.py",
+      "line": 90,
+      "category": "generated_python"
+    },
+    {
+      "path": "src/embodied_cap_harness/runtime/python_policy.py",
+      "line": 297,
+      "category": "generated_python"
+    },
+    {
+      "path": "src/embodied_cap_harness/world/world_input.py",
+      "line": 36,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/world/world_input.py",
+      "line": 39,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/world/world_input.py",
+      "line": 41,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/world/world_input.py",
+      "line": 46,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/world/world_input.py",
+      "line": 53,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/world/world_input.py",
+      "line": 56,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/world/world_input.py",
+      "line": 79,
+      "category": "environment_state"
+    },
+    {
+      "path": "src/embodied_cap_harness/world/world_input.py",
+      "line": 80,
+      "category": "world_mutation"
+    }
+  ],
+  "note": "Text inventory, not a proof of complete dependency isolation; no task success measured."
+}

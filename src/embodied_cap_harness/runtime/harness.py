@@ -33,6 +33,7 @@ from embodied_cap_harness.motion.primitives import (FailureLayer, PrimitiveConte
 from embodied_cap_harness.contracts.types import Lifecycle, VerdictState
 from embodied_cap_harness.contracts.contracts import ProposalAssessment, ObservationNeed
 from embodied_cap_harness.perception.camera import calibrated_world_to_pixel
+from embodied_cap_harness.runtime.context_search import ContextSearch
 
 CAMERAS = ["robot0_agentview_left", "robot0_agentview_right",
            "robot0_eye_in_hand"]
@@ -59,7 +60,7 @@ class TargetResolution(dict):
     request_id = property(lambda self:self.get('request_id'))
 
 
-class HarnessApi:
+class HarnessApi(ContextSearch):
     """code policy 可调用的原语 API（世界记录查询 + 运动原语）。"""
 
     def search_state(self):
@@ -94,31 +95,18 @@ class HarnessApi:
             p.outcome(self.active_node_id, query, observation_id, camera_id,
                       frame.step if frame else None, result, current=frame is not None)
 
-    def advance_search(self, outcome):
+    def _legacy_advance_search(self, outcome):
         """Finish the current-view recognition obligation before another planner turn."""
         p = self._search_progress()
         if p is None or outcome.get('status') == 'abort':
             return outcome
         s = p.node(self.active_node_id)
-        if s['required_after_step'] is not None and s['query']:
-            current = {f.observation_id: f for f in self.world.snapshot().current}
-            stored = self.search_session.select(self.active_node_id)
-            frame = next((current[e['observation_id']] for e in reversed(stored)
-                          if e['observation_id'] in current), None)
-            if frame is None:
-                frame = next((f for f in current.values() if f.camera_id == PERCEPT_CAM), None)
-            if frame is not None:
-                key = (s['query'].strip().casefold(), frame.observation_id, s['parent_id'])
-                rid = getattr(getattr(self, 'target_requests', None), 'keys', {}).get(key)
-                if rid:
-                    result = self.target_result(rid, timeout=60)
-                    s['pending_request_id'] = rid if result.get('status') == 'pending' else None
-                else:
-                    self.resolve_target(s['query'], camera_id=frame.camera_id,
-                        observation_id=frame.observation_id, parent_id=s['parent_id'])
+        # A changed view must return to contextual decision making. Never infer
+        # automatically with an old query or a preselected camera here.
         last = s['last_result'] or {}
         ref = last.get('target_ref')
-        if ref and self.target_state(ref).get('status') == 'localized':
+        current_target = self.target_state(ref) if ref else {}
+        if current_target.get('status') == 'localized' and current_target.get('interaction_ready') is True:
             s['phase'] = 'ready'
             return dict(status='done', reason_code='target_localized',
                 reason='Current identity and geometry validated by existing target contracts.',
@@ -173,12 +161,12 @@ class HarnessApi:
 
     def ground_part(self, observation, query, *, parent_id=None):
         """Run on-demand grounding outside the motion servo."""
-        from embodied_cap_harness.perception.grounding_association import ground_part
+        from embodied_cap_harness.perception.task_grounding import ground_task_target
         key=(query.strip().casefold(),observation.observation_id,parent_id)
         context=getattr(self,'target_contexts',{}).get(key,self._recognition_context(observation))
-        return ground_part(self.world,observation,query,parent_id=parent_id,target_context=context)
+        return ground_task_target(self.world,observation,query,target_context=context)
 
-    def request_target(self,query,observation_id,parent_id=None):
+    def _legacy_request_target(self,query,observation_id,parent_id=None):
         if not isinstance(query,str) or not 0<len(query.strip())<=120:raise ValueError('invalid_query')
         self._search_query(query, parent_id)
         current=self.world.snapshot().current
@@ -201,7 +189,7 @@ class HarnessApi:
             self.target_budget-=1;self._budgeted_requests.add(rid)
         return TargetResolution(status='pending',ok=True,accepted=True,request_id=rid,observation_id=observation_id)
 
-    def target_result(self,request_id,timeout=0):
+    def _legacy_target_result(self,request_id,timeout=0):
         if isinstance(request_id,dict):
             if not request_id.get('request_id'):return TargetResolution(request_id)
             request_id=request_id['request_id']
@@ -244,6 +232,8 @@ class HarnessApi:
         self.ctx.observe_now(force=True)
         from embodied_cap_harness.perception.target_measurements import promote_measurement,resolve_measurement
         current=resolve_measurement(self.world,target_ref)
+        if not current.get('interaction_ready'):
+            return self._perception_fail(operation,'task_identity_and_part_not_verified')
         if operation=='move_arm' and current.get('status')=='localized' and not current.get('normal_valid'):
             if kwargs:return self._perception_fail(operation,'target_ref_cannot_override_translation')
             direction=np.asarray(current['camera_position'])-np.asarray(current['position'])
@@ -268,6 +258,8 @@ class HarnessApi:
     def verify_recovery(self,target_ref,condition='target_evidence'):
         from embodied_cap_harness.perception.target_measurements import resolve_measurement
         result=resolve_measurement(self.world,target_ref);ok=result['status']=='localized'
+        if ok and not result.get('interaction_ready'):
+            ok=False; result=dict(result,status='ambiguous',reason='task_identity_and_part_not_verified')
         if condition not in {'target_evidence','approach_path'}:raise ValueError('unknown recovery condition')
         previous=getattr(self,'recovery_reference',None)
         if ok and previous:
@@ -291,7 +283,7 @@ class HarnessApi:
             self.record(dict(node_id='verify_recovery',op='verify_recovery',args={'condition':condition},state='holds' if ok else 'unknown',result=result,failure_layer=0))
         return TargetResolution(result)
 
-    def find_target(self, query, parent_id=None):
+    def _legacy_find_target(self, query, parent_id=None):
         """Read verified bindings only. No camera refresh, inference or motion."""
         if not isinstance(query,str) or not query.strip():
             return TargetResolution(status='invalid_query',reason='invalid_query')
@@ -301,7 +293,7 @@ class HarnessApi:
         valid=[resolve_measurement(self.world,ref) for ref,r in self.world.target_measurements.items()
             if r['query'].strip().casefold().rstrip('.')==name and
             (parent_id is None or r['association'].get('entity_id')==parent_id)]
-        valid=[r for r in valid if r['status']=='localized']
+        valid=[r for r in valid if r['status']=='localized' and r.get('interaction_ready')]
         if valid:
             result=TargetResolution(valid[-1])
             if hasattr(self,'record'):self.record(dict(node_id='find_target',op='resolve_target',args={},state='holds',result=result,failure_layer=0))
@@ -320,7 +312,7 @@ class HarnessApi:
             reason='multiple_valid_bindings' if matches else 'no_valid_record',
             candidate_ids=sorted(matches),source='world_record',inference_performed=False)
 
-    def resolve_target(self, query, camera_id="robot0_eye_in_hand", parent_id=None,
+    def _legacy_resolve_target(self, query, camera_id="robot0_eye_in_hand", parent_id=None,
                        fallback_box=None, observation_id=None):
         result = TargetResolution(self._resolve_target(
             query, camera_id, parent_id, fallback_box, observation_id))
@@ -328,6 +320,7 @@ class HarnessApi:
             self._search_query(query, parent_id)
         snapshot = self.world.snapshot()
         result.setdefault("world_revision", snapshot.version)
+        camera_id = result.get('camera_id', camera_id)
         result["observations"] = [
             dict(camera_id=frame.camera_id, observation_id=frame.observation_id, step=frame.step)
             for frame in snapshot.current if frame.camera_id == camera_id]
@@ -342,7 +335,7 @@ class HarnessApi:
             'supply_current_observation_id' if result.status=='stale_evidence' else
             'obtain_new_view' if result['search_can_continue'] else 'replan')
         selected = next((f for f in snapshot.current if f.camera_id == camera_id), None)
-        self._search_result(query, observation_id or (selected.observation_id if selected else None), camera_id, result)
+        self._search_result(query, result.get('observation_id') or observation_id or (selected.observation_id if selected else None), camera_id, result)
         self.search_history.append(dict(query=query,camera_id=camera_id,
             observation_ids=[x['observation_id'] for x in result['observations']],
             outcome=result['outcome'],reason=result.reason,world_revision=snapshot.version))
@@ -365,6 +358,7 @@ class HarnessApi:
         if fallback_box is not None:
             if observation_id != frame.observation_id or observation_id not in self.planner_observation_ids:
                 return {'status':'stale_evidence','reason':'missing_or_unoffered_observation_id'}
+            return {'status':'ambiguous','reason':'manual_box_requires_staged_object_and_part_verification'}
         if key not in self.target_results or fallback_box is not None:
             if self.target_budget <= 0:
                 return {'status':'budget_exhausted','reason':'policy_recognition_budget_exhausted'}
@@ -372,10 +366,7 @@ class HarnessApi:
             if progress and not progress.charge(self.active_node_id, query, frame.observation_id, parent_id):
                 return {'status':'budget_exhausted','reason':'search_session_recognition_budget'}
             self.target_budget -= 1
-            from embodied_cap_harness.perception.grounding_association import ground_part
-            self.target_results[key] = ground_part(self.world,frame,query,
-                parent_id=parent_id,proposed_box=fallback_box,
-                target_context=self._recognition_context(frame))
+            self.target_results[key] = self.ground_part(frame,query,parent_id=parent_id)
             while len(self.target_results)>128:self.target_results.pop(next(iter(self.target_results)))
         result = dict(self.target_results[key])
         if result.get('target_ref'):
@@ -442,9 +433,12 @@ class HarnessApi:
         self.target_results = {}
         self.search_history = []
         from embodied_cap_harness.runtime.target_requests import TargetRequests
-        self.target_requests=TargetRequests(lambda query,frame,parent:dict(
-            self.ground_part(frame,query,parent_id=parent),query=query,
-            camera_id=frame.camera_id,observation_id=frame.observation_id))
+        def recognize(query, frame, parent):
+            result = dict(self.ground_part(frame,query,parent_id=parent),query=query)
+            result.setdefault('camera_id',frame.camera_id)
+            result.setdefault('observation_id',frame.observation_id)
+            return result
+        self.target_requests=TargetRequests(recognize)
         self._budgeted_requests=set();self._logged_requests=set()
         self.bound_targets = {}
         self.active_target_refs={}
@@ -461,7 +455,8 @@ class HarnessApi:
     def invoke(self, node_id, op, args, attempt, action):
         progress = self._search_progress()
         if progress and op in {'move_arm', 'set_eef_orientation', 'move_base', 'move_torso'}:
-            allowed, reason = progress.motion_allowed(self.active_node_id)
+            allowed, reason = (self.context_motion_allowed(op,args) if getattr(self,'context_search_enabled',False)
+                               else progress.motion_allowed(self.active_node_id))
             if not allowed:
                 # Keep rejected requests in the normal command/feedback audit path.
                 action = lambda: PrimitiveResult(op, VerdictState.UNKNOWN, reason=reason,
@@ -476,9 +471,13 @@ class HarnessApi:
                 journal=getattr(self, 'execution_journal', None))
             self.robot_client = RobotClient(self.command_executor)
         command_id = uuid4().hex
-        return self.robot_client.call(op, dict(node_id=node_id, arguments=args, attempt=attempt),
+        result = self.robot_client.call(op, dict(node_id=node_id, arguments=args, attempt=attempt),
             lambda: self._invoke_recorded(node_id, op, args, attempt, action, command_id),
             command_id=command_id)
+        if progress and getattr(self,'context_search_enabled',False) and op in {'move_arm','set_eef_orientation','move_base','move_torso'}:
+            progress.node(self.active_node_id)['observation_results'].append(dict(operation=op,arguments=args,
+                ok=result.ok,reason=result.reason,steps=result.steps,step=self.ctx.step_count))
+        return result
 
     def _invoke_recorded(self, node_id, op, args, attempt, action, command_id):
         start = self.ctx.step_count
@@ -997,7 +996,8 @@ class Harness:
     def __init__(self, task: str, instruction: str, seed: int = 3,
                  max_rounds: int = 3, img: int = 640, out_root="outputs/runs",
                  semantic_labeler=None, max_slots_semantic=6, planner="dashscope",
-                 inject_synthetic_depth_noise=True, planner_vision=True, map_mode="multi", node_harness=True):
+                 inject_synthetic_depth_noise=True, planner_vision=True, map_mode="multi", node_harness=True,
+                 localization_only=False):
         import robocasa  # noqa: F401
         import robosuite
         self.task = task
@@ -1006,6 +1006,7 @@ class Harness:
         self.planner_vision = planner_vision
         self.map_mode = map_mode
         self.node_harness = node_harness
+        self.localization_only = localization_only
         self.instruction = instruction
         self.max_rounds = max_rounds
         self.img = img
@@ -1287,6 +1288,7 @@ class Harness:
                  "map_mode": self.map_mode, "planner_vision": self.planner_vision,
                  "architecture": "revisable_task_graph" if self.node_harness else "flat_cfg",
                  "success": False, "status": "running", "rounds": []}
+        final['scope']='localization_only' if self.localization_only else 'full_task'
         path = Path(self.run_dir)
         self._json(path / "run.json", final)
         if self.semantic_labeler is not None and self.max_slots_semantic:
@@ -1325,6 +1327,7 @@ class Harness:
                                visibility_map=self.local_map,
                                fast_motion_check=self._fast_motion_check)
         api = HarnessApi(ctx, self.world)
+        api.localization_only=self.localization_only
         self.target_api=api
         from embodied_cap_harness.runtime.execution_journal import ExecutionJournal
         api.execution_episode_id = path.name
@@ -1352,7 +1355,7 @@ class Harness:
         api.frame_count = lambda: self.frame_count
         failure = ""
         previous_plan = None
-        graph = TaskGraph() if self.node_harness else None
+        graph = TaskGraph(localization_only=self.localization_only) if self.node_harness else None
         if graph is not None and getattr(self,'initial_task_nodes',None):
             nodes=self.initial_task_nodes
             graph.validate(dict(task_nodes=nodes,active_node=nodes[0]['id'],
@@ -1429,7 +1432,7 @@ class Harness:
                     api.planner_observation_ids = {frame.observation_id for frame in planner_views}
                     ready_node=next((uid for uid,n in graph.nodes.items() if uid not in graph.completed
                         and all(d in graph.completed for d in n['depends_on'])),None) if graph else None
-                    search_entries=api.search_session.select(ready_node) if ready_node else []
+                    search_entries=api.search_session.select(ready_node)[-4:] if ready_node else []
                     self._dump_world(world_before,"world_before.json")
                     catalog = {key: dict(slot_id=value["slot_id"],
                                          position=value["position"].round(4).tolist(),
@@ -1474,6 +1477,9 @@ class Harness:
                         def record_attempt(row):
                             nonlocal attempt_count
                             attempt_count += 1
+                            owner=row.get('active_node') or ready_node or '__initial_planner__'
+                            if not api.search_session.progress.charge_model(owner):
+                                raise RuntimeError('persistent_search_model_budget_exhausted')
                             api.model_request_id = self.round_dir.name + ':attempt:' + str(attempt_count)
                             api.execution_journal.event('model_attempt_recorded', dict(
                                 model_request_id=api.model_request_id,
@@ -1490,7 +1496,12 @@ class Harness:
                                               api.candidates, api.unknown_paths)
                         else:
                             images = self._planner_images(obs, world_before, {})
+                            mask_feedback=api.search_feedback(ready_node) if ready_node else []
+                            history_room=max(0,20-len(images)-len(mask_feedback))
+                            search_entries=search_entries[-history_room:] if history_room else []
                             images += [entry['image'] for entry in search_entries]
+                            images += [data for data,label in mask_feedback]
+                            graph.search_goals={node:s['current_goal'] for node,s in api.search_session.progress.nodes.items() if s['current_goal']}
                             api.search_session.mark_presented(ready_node,search_entries)
                             graph.previous_policy=(previous_plan or {}).get('policy_python')
                             reply, nodes, plan = plan_node(
@@ -1498,12 +1509,14 @@ class Harness:
                                 summary, feedback, graph, images,
                                 set(api.candidates), set(api.unknown_paths), record_attempt,
                                 image_labels=[dict(kind='CURRENT',camera_id=f.camera_id,observation_id=f.observation_id,step=f.step)
-                                    for f in planner_views]+[dict(entry['metadata'],kind='HISTORICAL_SEARCH') for entry in search_entries])
+                                    for f in planner_views]+[dict(entry['metadata'],kind='HISTORICAL_SEARCH') for entry in search_entries]
+                                    +[label for data,label in mask_feedback])
                             graph_changes = graph.apply(nodes)
                             active_node = reply["active_node"]
                             self._json(self.round_dir / "decision.json", {
                                 "active_node": active_node, "decision_summary": reply["decision_summary"],
                                 "revision_summary": reply["revision_summary"], "changes": graph_changes,
+                                "search_decision":reply.get('search_decision'),
                                 "deferred": reply.get("deferred", False)})
                     previous_plan = plan
                     self._json(self.round_dir / "plan.json", plan)
@@ -1535,6 +1548,8 @@ class Harness:
                                 prior=(previous_execution.get('args') or {}).get('target_ref') or (getattr(api,'last_target_feedback',{}) or {}).get('target_ref')
                             api.recovery_reference=api.recovery_references.setdefault(active_node,prior)
                         if "policy_python" in plan:
+                            if api.active_node_type in {'locate','recover'}:
+                                api.apply_search_decision(plan['search_decision'])
                             from embodied_cap_harness.runtime.python_policy import execute
                             outcome = execute(policy_src, api,
                                 isolated=isolation == 'process')
@@ -1564,7 +1579,7 @@ class Harness:
                         contract=graph.nodes[active_node]['acceptance']
                         require_identity=isinstance(contract,dict) and contract.get('require_identity',False)
                         require_normal=isinstance(contract,dict) and contract.get('require_normal',False)
-                        if (validity['status'] not in {'localized','ambiguous'} or
+                        if (validity['status'] != 'localized' or not validity.get('interaction_ready') or
                             (require_identity and validity.get('association',{}).get('status')!='bound') or
                             (require_normal and not validity.get('normal_valid'))):
                             outcome.update(status='replan',node_status='blocked',reason_code='target_requires_revalidation',
@@ -1572,7 +1587,9 @@ class Harness:
                     graph.record(active_node, outcome, rows, rnd)
                 self._json(self.round_dir / "task_graph_after.json", graph.snapshot())
                 self._json(path / "task_graph.json", graph.snapshot())
-            success = bool(self.env._check_success())
+            success = bool(self.env._check_success()) if not self.localization_only else False
+            if self.localization_only:
+                final['localization_passed']=bool(graph and graph.nodes and len(graph.completed)==len(graph.nodes))
             last = rows[-1] if rows else {}
             round_summary.update(
                 outcome_status=outcome["status"], outcome_reason=outcome["reason"],

@@ -58,7 +58,7 @@ class SearchHandoff(unittest.TestCase):
             return api.ground_part(view,query,parent_id=parent)
         api.target_requests=TargetRequests(worker)
         try:
-            with patch('embodied_cap_harness.perception.grounding_association.ground_part',return_value={'status':'not_found'}) as ground:
+            with patch('embodied_cap_harness.perception.task_grounding.ground_task_target',return_value={'status':'not_found'}) as ground:
                 request=api.request_target('left drawer',f.observation_id)
                 self.assertTrue(request.ok)
                 self.assertTrue(request['accepted'])

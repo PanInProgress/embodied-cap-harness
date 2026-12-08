@@ -1,0 +1,849 @@
+{
+  "task": "CloseDrawer",
+  "instruction": "Use the episode instruction to identify the current interaction target.",
+  "seed": 3,
+  "planner_model": "qwen3.8-flash",
+  "camera_resolution": [
+    640,
+    480
+  ],
+  "camera_order": [
+    "robot0_agentview_left",
+    "robot0_agentview_right",
+    "robot0_eye_in_hand"
+  ],
+  "fps": 20,
+  "max_rounds": 6,
+  "semantic_labeling": false,
+  "synthetic_depth_noise": true,
+  "map_mode": "multi",
+  "planner_vision": true,
+  "architecture": "revisable_task_graph",
+  "success": false,
+  "status": "completed",
+  "rounds": [
+    {
+      "round": 1,
+      "directory": "round_001",
+      "previous_round": null,
+      "incoming_feedback": "",
+      "outcome_status": "replan",
+      "outcome_reason": "Return new observations/masks and actual receipts to the contextual planner.",
+      "node_status": "needs_planning",
+      "reason_code": "search_mask_feedback",
+      "recovery_need": null,
+      "partial_effect": false,
+      "active_task_node": "locate_target",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 0,
+      "planner_attempts": 2,
+      "primitive_states": [],
+      "new_recognition_results": 1,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        9,
+        9
+      ],
+      "world_events_added": 0,
+      "control_steps": [
+        0,
+        9
+      ],
+      "video_frames": 9,
+      "video_seconds": 0.45,
+      "elapsed_seconds": 65.434,
+      "outgoing_feedback": "round 1: replan Return new observations/masks and actual receipts to the contextual planner.; env_success=False; last attempt={}",
+      "search_progress": {
+        "phase": "review_masks",
+        "query": null,
+        "parent_id": null,
+        "current_goal": {
+          "id": "left_drawer_front_panel",
+          "revision": 1,
+          "object": "left drawer",
+          "part": "front panel",
+          "purpose": "close",
+          "object_category": "drawer",
+          "part_category": "panel"
+        },
+        "decision": {
+          "current_goal": {
+            "id": "left_drawer_front_panel",
+            "revision": 1,
+            "object": "left drawer",
+            "part": "front panel",
+            "purpose": "close",
+            "object_category": "drawer",
+            "part_category": "panel"
+          },
+          "situation": "visible",
+          "reason": "The open left drawer's front panel is clearly visible in ob-9-robot0_agentview_left and ob-9-robot0_eye_in_hand. It is the correct target part for closing the drawer.",
+          "evidence_ids": [
+            "ob-9-robot0_agentview_left",
+            "ob-9-robot0_eye_in_hand"
+          ],
+          "evaluated_observation_ids": [
+            "ob-9-robot0_agentview_left",
+            "ob-9-robot0_agentview_right",
+            "ob-9-robot0_eye_in_hand"
+          ],
+          "groundings": [
+            {
+              "observation_id": "ob-9-robot0_agentview_left",
+              "object_box": [
+                60,
+                720,
+                500,
+                1000
+              ],
+              "part_box": [
+                60,
+                720,
+                480,
+                980
+              ],
+              "evidence": "Open drawer with aluminum foil box inside; front panel visible below counter edge."
+            },
+            {
+              "observation_id": "ob-9-robot0_eye_in_hand",
+              "object_box": [
+                0,
+                560,
+                380,
+                800
+              ],
+              "part_box": [
+                0,
+                560,
+                360,
+                780
+              ],
+              "evidence": "Close-up view of open drawer interior and front panel edge."
+            }
+          ],
+          "direction_hypothesis": null,
+          "observation_need": null,
+          "mask_review": null
+        },
+        "observation_attempts": 0,
+        "model_requests": 2,
+        "model_request_limit": 24,
+        "observation_results": [],
+        "grounding_feedback": {
+          "candidate_id": "candidate-9c3bd7ca7a",
+          "goal_id": "left_drawer_front_panel",
+          "goal_revision": 1,
+          "observation_ids": [
+            "ob-9-robot0_agentview_left",
+            "ob-9-robot0_agentview_right",
+            "ob-9-robot0_eye_in_hand"
+          ],
+          "views": [
+            {
+              "observation_id": "ob-9-robot0_agentview_left",
+              "camera_id": "robot0_agentview_left",
+              "step": 9,
+              "artifact_dir": "outputs/contextual_localization/CloseDrawer_seed3_20261208T084553Z_baa4a6/world/localization/47def0133ec1/0",
+              "proposal": {
+                "observation_id": "ob-9-robot0_agentview_left",
+                "object_box": [
+                  60,
+                  720,
+                  500,
+                  1000
+                ],
+                "part_box": [
+                  60,
+                  720,
+                  480,
+                  980
+                ],
+                "evidence": "Open drawer with aluminum foil box inside; front panel visible below counter edge."
+              },
+              "measurements": [
+                {
+                  "mask_index": 0,
+                  "candidate_ref": "target-1",
+                  "quality": {
+                    "valid": false,
+                    "uncertainty_m": 0.041138894372037944,
+                    "max_uncertainty_m": 0.02,
+                    "reason": "target_measurement_uncertainty_exceeded"
+                  },
+                  "position": [
+                    3.220292898368405,
+                    -0.973893238529868,
+                    0.7009838413600975
+                  ],
+                  "normal_valid": true
+                },
+                {
+                  "mask_index": 1,
+                  "candidate_ref": "target-2",
+                  "quality": {
+                    "valid": true,
+                    "uncertainty_m": 0.00902302532023402,
+                    "max_uncertainty_m": 0.02,
+                    "reason": ""
+                  },
+                  "position": [
+                    3.399279239961201,
+                    -1.2340853283340465,
+                    0.8695465972954163
+                  ],
+                  "normal_valid": true
+                }
+              ],
+              "part_mask_count": 2,
+              "object_mask_count": 1,
+              "status": "candidate"
+            },
+            {
+              "observation_id": "ob-9-robot0_eye_in_hand",
+              "camera_id": "robot0_eye_in_hand",
+              "step": 9,
+              "artifact_dir": "outputs/contextual_localization/CloseDrawer_seed3_20261208T084553Z_baa4a6/world/localization/47def0133ec1/1",
+              "proposal": {
+                "observation_id": "ob-9-robot0_eye_in_hand",
+                "object_box": [
+                  0,
+                  560,
+                  380,
+                  800
+                ],
+                "part_box": [
+                  0,
+                  560,
+                  360,
+                  780
+                ],
+                "evidence": "Close-up view of open drawer interior and front panel edge."
+              },
+              "measurements": [
+                {
+                  "mask_index": 0,
+                  "candidate_ref": "target-3",
+                  "quality": {
+                    "valid": false,
+                    "uncertainty_m": 0.03808070216509248,
+                    "max_uncertainty_m": 0.02,
+                    "reason": "target_measurement_uncertainty_exceeded"
+                  },
+                  "position": [
+                    3.2939448470313684,
+                    -1.0425778555615097,
+                    0.7568691244101082
+                  ],
+                  "normal_valid": false
+                }
+              ],
+              "part_mask_count": 1,
+              "object_mask_count": 1,
+              "status": "candidate"
+            }
+          ],
+          "cross_view_distances": [
+            {
+              "first": "ob-9-robot0_agentview_left",
+              "second": "ob-9-robot0_eye_in_hand",
+              "distance_m": 0.11517530560070104
+            },
+            {
+              "first": "ob-9-robot0_agentview_left",
+              "second": "ob-9-robot0_eye_in_hand",
+              "distance_m": 0.24589969369122777
+            }
+          ],
+          "status": "candidate",
+          "reason": "contextual_mask_review_required"
+        },
+        "recognition_calls": 1,
+        "recognition_limit": 18,
+        "viewpoint_moves": 0,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "pending_request_id": null,
+        "no_progress_rounds": 0,
+        "no_progress_limit": 3,
+        "missing_evidence": "contextual_mask_review_required",
+        "attempts": [
+          {
+            "query": "left drawer",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 9,
+            "status": "candidate",
+            "reason": "contextual_mask_review_required",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "directory": "round_002",
+      "previous_round": 1,
+      "incoming_feedback": "round 1: replan Return new observations/masks and actual receipts to the contextual planner.; env_success=False; last attempt={}",
+      "outcome_status": "replan",
+      "outcome_reason": "Return new observations/masks and actual receipts to the contextual planner.",
+      "node_status": "needs_planning",
+      "reason_code": "search_mask_feedback",
+      "recovery_need": null,
+      "partial_effect": false,
+      "active_task_node": "locate_target",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 0,
+      "planner_attempts": 1,
+      "primitive_states": [],
+      "new_recognition_results": 0,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        9,
+        9
+      ],
+      "world_events_added": 0,
+      "control_steps": [
+        9,
+        9
+      ],
+      "video_frames": 0,
+      "video_seconds": 0.0,
+      "elapsed_seconds": 15.343,
+      "outgoing_feedback": "round 2: replan Return new observations/masks and actual receipts to the contextual planner.; env_success=False; last attempt={}",
+      "search_progress": {
+        "phase": "ground_current",
+        "query": null,
+        "parent_id": null,
+        "current_goal": {
+          "id": "left_drawer_front_panel",
+          "revision": 1,
+          "object": "left drawer",
+          "part": "front panel",
+          "purpose": "close",
+          "object_category": "drawer",
+          "part_category": "panel"
+        },
+        "decision": {
+          "current_goal": {
+            "id": "left_drawer_front_panel",
+            "revision": 1,
+            "object": "left drawer",
+            "part": "front panel",
+            "purpose": "close",
+            "object_category": "drawer",
+            "part_category": "panel"
+          },
+          "situation": "visible",
+          "reason": "The open left drawer's front panel is clearly visible in ob-9-robot0_agentview_left and ob-9-robot0_eye_in_hand. It is the correct target part for closing the drawer.",
+          "evidence_ids": [
+            "ob-9-robot0_agentview_left",
+            "ob-9-robot0_eye_in_hand"
+          ],
+          "evaluated_observation_ids": [
+            "ob-9-robot0_agentview_left",
+            "ob-9-robot0_agentview_right",
+            "ob-9-robot0_eye_in_hand"
+          ],
+          "groundings": [
+            {
+              "observation_id": "ob-9-robot0_agentview_left",
+              "object_box": [
+                60,
+                720,
+                500,
+                1000
+              ],
+              "part_box": [
+                60,
+                720,
+                480,
+                980
+              ],
+              "evidence": "Open drawer with aluminum foil box inside; front panel visible below counter edge."
+            },
+            {
+              "observation_id": "ob-9-robot0_eye_in_hand",
+              "object_box": [
+                0,
+                560,
+                380,
+                800
+              ],
+              "part_box": [
+                0,
+                560,
+                360,
+                780
+              ],
+              "evidence": "Close-up view of open drawer interior and front panel edge."
+            }
+          ],
+          "direction_hypothesis": null,
+          "observation_need": null,
+          "mask_review": null
+        },
+        "observation_attempts": 0,
+        "model_requests": 3,
+        "model_request_limit": 24,
+        "observation_results": [],
+        "grounding_feedback": {
+          "candidate_id": "candidate-9c3bd7ca7a",
+          "goal_id": "left_drawer_front_panel",
+          "goal_revision": 1,
+          "observation_ids": [
+            "ob-9-robot0_agentview_left",
+            "ob-9-robot0_agentview_right",
+            "ob-9-robot0_eye_in_hand"
+          ],
+          "views": [
+            {
+              "observation_id": "ob-9-robot0_agentview_left",
+              "camera_id": "robot0_agentview_left",
+              "step": 9,
+              "artifact_dir": "outputs/contextual_localization/CloseDrawer_seed3_20261208T084553Z_baa4a6/world/localization/47def0133ec1/0",
+              "proposal": {
+                "observation_id": "ob-9-robot0_agentview_left",
+                "object_box": [
+                  60,
+                  720,
+                  500,
+                  1000
+                ],
+                "part_box": [
+                  60,
+                  720,
+                  480,
+                  980
+                ],
+                "evidence": "Open drawer with aluminum foil box inside; front panel visible below counter edge."
+              },
+              "measurements": [
+                {
+                  "mask_index": 0,
+                  "candidate_ref": "target-1",
+                  "quality": {
+                    "valid": false,
+                    "uncertainty_m": 0.041138894372037944,
+                    "max_uncertainty_m": 0.02,
+                    "reason": "target_measurement_uncertainty_exceeded"
+                  },
+                  "position": [
+                    3.220292898368405,
+                    -0.973893238529868,
+                    0.7009838413600975
+                  ],
+                  "normal_valid": true
+                },
+                {
+                  "mask_index": 1,
+                  "candidate_ref": "target-2",
+                  "quality": {
+                    "valid": true,
+                    "uncertainty_m": 0.00902302532023402,
+                    "max_uncertainty_m": 0.02,
+                    "reason": ""
+                  },
+                  "position": [
+                    3.399279239961201,
+                    -1.2340853283340465,
+                    0.8695465972954163
+                  ],
+                  "normal_valid": true
+                }
+              ],
+              "part_mask_count": 2,
+              "object_mask_count": 1,
+              "status": "candidate"
+            },
+            {
+              "observation_id": "ob-9-robot0_eye_in_hand",
+              "camera_id": "robot0_eye_in_hand",
+              "step": 9,
+              "artifact_dir": "outputs/contextual_localization/CloseDrawer_seed3_20261208T084553Z_baa4a6/world/localization/47def0133ec1/1",
+              "proposal": {
+                "observation_id": "ob-9-robot0_eye_in_hand",
+                "object_box": [
+                  0,
+                  560,
+                  380,
+                  800
+                ],
+                "part_box": [
+                  0,
+                  560,
+                  360,
+                  780
+                ],
+                "evidence": "Close-up view of open drawer interior and front panel edge."
+              },
+              "measurements": [
+                {
+                  "mask_index": 0,
+                  "candidate_ref": "target-3",
+                  "quality": {
+                    "valid": false,
+                    "uncertainty_m": 0.03808070216509248,
+                    "max_uncertainty_m": 0.02,
+                    "reason": "target_measurement_uncertainty_exceeded"
+                  },
+                  "position": [
+                    3.2939448470313684,
+                    -1.0425778555615097,
+                    0.7568691244101082
+                  ],
+                  "normal_valid": false
+                }
+              ],
+              "part_mask_count": 1,
+              "object_mask_count": 1,
+              "status": "candidate"
+            }
+          ],
+          "cross_view_distances": [
+            {
+              "first": "ob-9-robot0_agentview_left",
+              "second": "ob-9-robot0_eye_in_hand",
+              "distance_m": 0.11517530560070104
+            },
+            {
+              "first": "ob-9-robot0_agentview_left",
+              "second": "ob-9-robot0_eye_in_hand",
+              "distance_m": 0.24589969369122777
+            }
+          ],
+          "status": "candidate",
+          "reason": "contextual_mask_review_required"
+        },
+        "recognition_calls": 1,
+        "recognition_limit": 18,
+        "viewpoint_moves": 0,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "pending_request_id": null,
+        "no_progress_rounds": 1,
+        "no_progress_limit": 3,
+        "missing_evidence": "contextual_mask_review_required",
+        "attempts": [
+          {
+            "query": "left drawer",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 9,
+            "status": "candidate",
+            "reason": "contextual_mask_review_required",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "directory": "round_003",
+      "previous_round": 2,
+      "incoming_feedback": "round 2: replan Return new observations/masks and actual receipts to the contextual planner.; env_success=False; last attempt={}",
+      "outcome_status": "replan",
+      "outcome_reason": "Return new observations/masks and actual receipts to the contextual planner.",
+      "node_status": "needs_planning",
+      "reason_code": "search_mask_feedback",
+      "recovery_need": null,
+      "partial_effect": false,
+      "active_task_node": "locate_target",
+      "task_graph_changes": {
+        "added": [],
+        "removed": [],
+        "edited": []
+      },
+      "task_node_verified": false,
+      "env_success": false,
+      "n_primitives": 0,
+      "planner_attempts": 1,
+      "primitive_states": [],
+      "new_recognition_results": 0,
+      "failure_layers": [],
+      "local_branch_recoveries": 0,
+      "world_versions": [
+        9,
+        9
+      ],
+      "world_events_added": 0,
+      "control_steps": [
+        9,
+        9
+      ],
+      "video_frames": 0,
+      "video_seconds": 0.0,
+      "elapsed_seconds": 19.055,
+      "outgoing_feedback": "round 3: replan Return new observations/masks and actual receipts to the contextual planner.; env_success=False; last attempt={}",
+      "search_progress": {
+        "phase": "ground_current",
+        "query": null,
+        "parent_id": null,
+        "current_goal": {
+          "id": "left_drawer_front_panel",
+          "object": "left drawer",
+          "part": "front panel",
+          "purpose": "close",
+          "object_category": "drawer",
+          "part_category": "panel",
+          "revision": 1
+        },
+        "decision": {
+          "current_goal": {
+            "id": "left_drawer_front_panel",
+            "object": "left drawer",
+            "part": "front panel",
+            "purpose": "close",
+            "object_category": "drawer",
+            "part_category": "panel",
+            "revision": 1
+          },
+          "direction_hypothesis": null,
+          "evaluated_observation_ids": [
+            "ob-9-robot0_agentview_left",
+            "ob-9-robot0_agentview_right",
+            "ob-9-robot0_eye_in_hand"
+          ],
+          "evidence_ids": [
+            "ob-9-robot0_agentview_left",
+            "ob-9-robot0_eye_in_hand"
+          ],
+          "groundings": [
+            {
+              "evidence": "Open drawer with aluminum foil box inside; front panel visible below counter edge.",
+              "object_box": [
+                60,
+                720,
+                500,
+                1000
+              ],
+              "observation_id": "ob-9-robot0_agentview_left",
+              "part_box": [
+                60,
+                720,
+                480,
+                980
+              ]
+            },
+            {
+              "evidence": "Close-up view of open drawer interior and front panel edge.",
+              "object_box": [
+                0,
+                560,
+                380,
+                800
+              ],
+              "observation_id": "ob-9-robot0_eye_in_hand",
+              "part_box": [
+                0,
+                560,
+                360,
+                780
+              ]
+            }
+          ],
+          "mask_review": null,
+          "observation_need": null,
+          "reason": "The open left drawer's front panel is clearly visible in ob-9-robot0_agentview_left and ob-9-robot0_eye_in_hand. It is the correct target part for closing the drawer.",
+          "situation": "visible"
+        },
+        "observation_attempts": 0,
+        "model_requests": 4,
+        "model_request_limit": 24,
+        "observation_results": [],
+        "grounding_feedback": {
+          "candidate_id": "candidate-9c3bd7ca7a",
+          "goal_id": "left_drawer_front_panel",
+          "goal_revision": 1,
+          "observation_ids": [
+            "ob-9-robot0_agentview_left",
+            "ob-9-robot0_agentview_right",
+            "ob-9-robot0_eye_in_hand"
+          ],
+          "views": [
+            {
+              "observation_id": "ob-9-robot0_agentview_left",
+              "camera_id": "robot0_agentview_left",
+              "step": 9,
+              "artifact_dir": "outputs/contextual_localization/CloseDrawer_seed3_20261208T084553Z_baa4a6/world/localization/47def0133ec1/0",
+              "proposal": {
+                "observation_id": "ob-9-robot0_agentview_left",
+                "object_box": [
+                  60,
+                  720,
+                  500,
+                  1000
+                ],
+                "part_box": [
+                  60,
+                  720,
+                  480,
+                  980
+                ],
+                "evidence": "Open drawer with aluminum foil box inside; front panel visible below counter edge."
+              },
+              "measurements": [
+                {
+                  "mask_index": 0,
+                  "candidate_ref": "target-1",
+                  "quality": {
+                    "valid": false,
+                    "uncertainty_m": 0.041138894372037944,
+                    "max_uncertainty_m": 0.02,
+                    "reason": "target_measurement_uncertainty_exceeded"
+                  },
+                  "position": [
+                    3.220292898368405,
+                    -0.973893238529868,
+                    0.7009838413600975
+                  ],
+                  "normal_valid": true
+                },
+                {
+                  "mask_index": 1,
+                  "candidate_ref": "target-2",
+                  "quality": {
+                    "valid": true,
+                    "uncertainty_m": 0.00902302532023402,
+                    "max_uncertainty_m": 0.02,
+                    "reason": ""
+                  },
+                  "position": [
+                    3.399279239961201,
+                    -1.2340853283340465,
+                    0.8695465972954163
+                  ],
+                  "normal_valid": true
+                }
+              ],
+              "part_mask_count": 2,
+              "object_mask_count": 1,
+              "status": "candidate"
+            },
+            {
+              "observation_id": "ob-9-robot0_eye_in_hand",
+              "camera_id": "robot0_eye_in_hand",
+              "step": 9,
+              "artifact_dir": "outputs/contextual_localization/CloseDrawer_seed3_20261208T084553Z_baa4a6/world/localization/47def0133ec1/1",
+              "proposal": {
+                "observation_id": "ob-9-robot0_eye_in_hand",
+                "object_box": [
+                  0,
+                  560,
+                  380,
+                  800
+                ],
+                "part_box": [
+                  0,
+                  560,
+                  360,
+                  780
+                ],
+                "evidence": "Close-up view of open drawer interior and front panel edge."
+              },
+              "measurements": [
+                {
+                  "mask_index": 0,
+                  "candidate_ref": "target-3",
+                  "quality": {
+                    "valid": false,
+                    "uncertainty_m": 0.03808070216509248,
+                    "max_uncertainty_m": 0.02,
+                    "reason": "target_measurement_uncertainty_exceeded"
+                  },
+                  "position": [
+                    3.2939448470313684,
+                    -1.0425778555615097,
+                    0.7568691244101082
+                  ],
+                  "normal_valid": false
+                }
+              ],
+              "part_mask_count": 1,
+              "object_mask_count": 1,
+              "status": "candidate"
+            }
+          ],
+          "cross_view_distances": [
+            {
+              "first": "ob-9-robot0_agentview_left",
+              "second": "ob-9-robot0_eye_in_hand",
+              "distance_m": 0.11517530560070104
+            },
+            {
+              "first": "ob-9-robot0_agentview_left",
+              "second": "ob-9-robot0_eye_in_hand",
+              "distance_m": 0.24589969369122777
+            }
+          ],
+          "status": "candidate",
+          "reason": "contextual_mask_review_required"
+        },
+        "recognition_calls": 1,
+        "recognition_limit": 18,
+        "viewpoint_moves": 0,
+        "motion_limit": 6,
+        "required_after_step": null,
+        "exhausted": false,
+        "pending_request_id": null,
+        "no_progress_rounds": 2,
+        "no_progress_limit": 3,
+        "missing_evidence": "contextual_mask_review_required",
+        "attempts": [
+          {
+            "query": "left drawer",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "camera_id": "robot0_agentview_left",
+            "step": 9,
+            "status": "candidate",
+            "reason": "contextual_mask_review_required",
+            "view_need": null,
+            "visual_reason": null,
+            "target_ref": null
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "localization_only",
+  "policy_isolation": "process",
+  "supplied_plan": "Contextual three-state search only; stop before approach or manipulation.",
+  "initial_task_nodes": [
+    {
+      "id": "locate_target",
+      "type": "locate",
+      "goal": "Use the episode instruction and observations to identify and localize the currently needed object and interaction part.",
+      "depends_on": [],
+      "inputs": {},
+      "outputs": [
+        "target_ref"
+      ],
+      "acceptance": {
+        "kind": "target_localized",
+        "require_3d": true
+      }
+    }
+  ],
+  "episode_instruction": "Close the left drawer.",
+  "localization_passed": false,
+  "stop_reason": "repeated_blocker_without_new_action"
+}

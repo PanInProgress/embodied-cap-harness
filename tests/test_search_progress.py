@@ -62,7 +62,7 @@ class RuntimeSearchTests(unittest.TestCase):
         api._search_query('drawer front')
         return api
 
-    def test_runtime_grounds_current_view_after_motion(self):
+    def test_runtime_requires_context_after_motion_without_automatic_grounding(self):
         api = self.api()
         p = api.search_session.progress
         p.moved('n', 10)
@@ -74,10 +74,9 @@ class RuntimeSearchTests(unittest.TestCase):
             return result
         api.resolve_target = resolve
         result = api.advance_search({'status':'needs_planning','reason_code':'search_views_ready'})
-        self.assertEqual(calls, [('drawer front', 'current')])
-        self.assertEqual(result['reason_code'], 'search_view_evaluated')
-        self.assertEqual(result['search_progress']['missing_evidence'], 'show contents')
-        self.assertTrue(p.motion_allowed('n')[0])
+        self.assertEqual(calls, [])
+        self.assertEqual(result['reason_code'], 'search_recognition_required')
+        self.assertFalse(p.motion_allowed('n')[0])
 
     def test_only_current_valid_target_can_finish_search(self):
         api = self.api()
@@ -85,11 +84,11 @@ class RuntimeSearchTests(unittest.TestCase):
             {'status':'localized','target_ref':'target-1'})
         api.target_state = lambda ref: {'status':'ambiguous'}
         self.assertNotEqual(api.advance_search({'status':'needs_planning'})['status'], 'done')
-        api.target_state = lambda ref: {'status':'localized'}
+        api.target_state = lambda ref: {'status':'localized', 'interaction_ready':True}
         result = api.advance_search({'status':'needs_planning'})
         self.assertEqual(result['outputs'], {'target_ref':'target-1'})
 
-    def test_automatic_grounding_reuses_pending_async_request(self):
+    def test_pending_async_is_not_automatically_consumed_after_a_motion(self):
         api = self.api()
         api.search_session.progress.moved('n', 10)
         api.target_requests = SimpleNamespace(keys={('drawer front','current',None):'request-pinned'})
@@ -97,8 +96,7 @@ class RuntimeSearchTests(unittest.TestCase):
         api.target_result = lambda rid, timeout: calls.append((rid,timeout)) or {'status':'pending'}
         api.resolve_target = lambda *args, **kwargs: self.fail('duplicated in-flight inference')
         result = api.advance_search({'status':'needs_planning'})
-        self.assertEqual(calls, [('request-pinned',60)])
-        self.assertEqual(result['search_progress']['pending_request_id'], 'request-pinned')
+        self.assertEqual(calls, [])
         self.assertFalse(api.search_session.progress.motion_allowed('n')[0])
 
     def test_goal_revision_drops_old_query_without_resetting_budget(self):
@@ -146,11 +144,11 @@ class RuntimeSearchTests(unittest.TestCase):
             api._search_result(query, kwargs['observation_id'], kwargs['camera_id'], result)
             return result
         api.resolve_target = resolve
-        api.target_state = lambda ref: {'status':'localized'}
+        api.target_state = lambda ref: {'status':'localized', 'interaction_ready':True}
         source = ('def run(api):\n    api.find_target("drawer front")\n'
                   '    api.move_base([0,0,0.5])\n'
                   '    return {"status":"needs_planning", "reason_code":"search_views_ready"}')
         result = execute(source, api)
-        self.assertEqual(inferred, ['current'])
-        self.assertEqual(result['outputs'], {'target_ref':'target-verified'})
-        self.assertEqual(result['status'], 'done')
+        self.assertEqual(inferred, [])
+        self.assertEqual(result['outputs'], {})
+        self.assertEqual(result['node_status'], 'needs_planning')

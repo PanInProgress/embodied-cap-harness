@@ -34,6 +34,7 @@ def matches(row, acceptance):
 
 @dataclass
 class TaskGraph:
+    localization_only: bool = False
     nodes: dict = field(default_factory=dict)
     completed: dict = field(default_factory=dict)
     revision: int = 0
@@ -87,7 +88,10 @@ class TaskGraph:
                 if 'outputs' in upstream and spec['field'] not in upstream['outputs']:
                     raise ValueError('input references undeclared upstream output')
             nodes[uid] = node
-        if acceptance_name(incoming[-1]) != 'task':
+        if self.localization_only and any(node_type(n) not in {'locate','recover'} or
+                acceptance_name(n) not in {'target','recovery_resolved'} for n in incoming):
+            raise ValueError('localization-only scope permits locate/recover evidence nodes, no task actions')
+        if not self.localization_only and acceptance_name(incoming[-1]) != 'task':
             raise ValueError("include a final RoboCasa task check in the task graph")
         ancestors = set()
         def visit(uid):
@@ -96,7 +100,7 @@ class TaskGraph:
                     ancestors.add(dep)
                     visit(dep)
         visit(incoming[-1]['id'])
-        if set(nodes)-{incoming[-1]['id']} != ancestors:
+        if not self.localization_only and set(nodes)-{incoming[-1]['id']} != ancestors:
             raise ValueError('final task verifier must depend on all subgoal branches')
         for uid in self.completed:
             if nodes.get(uid) != self.nodes[uid]:

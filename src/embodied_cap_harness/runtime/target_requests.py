@@ -8,12 +8,15 @@ class TargetRequests:
         self.requests={};self.keys={};self.lock=threading.Lock();self.counter=0
     def submit(self,query,frame,parent_id=None):
         key=(query.strip().casefold(),frame.observation_id,parent_id)
+        return self.submit_job(key,lambda:self.worker(query,frame,parent_id))
+
+    def submit_job(self,key,work):
         with self.lock:
             if key in self.keys:return self.keys[key]
             if sum(not future.done() for future in self.requests.values())>=self.capacity:
                 raise RuntimeError('target_request_queue_full')
             self.counter+=1;rid='request-'+str(self.counter)
-            self.requests[rid]=self.executor.submit(self.worker,query,frame,parent_id)
+            self.requests[rid]=self.executor.submit(work)
             self.keys[key]=rid
             if len(self.requests)>128:
                 for old in list(self.requests):

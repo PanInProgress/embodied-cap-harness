@@ -20,17 +20,18 @@ Positions are WORLD metres, angles radians, quaternions xyzw.
 The runtime owns every primitive servo loop and revalidates current geometry.
 Do not access simulator, filesystem, network, imports, or private attributes.
 Image labels carry observation IDs. Never reuse an old literal ID after movement.
-VLM+SAM localization uses a PINNED observation. resolve_target blocks for its
+VLM+SAM localization uses a PINNED complete current observation bundle. resolve_target blocks for its
 result; request_target + wait_target is the optional asynchronous path.
 localized means a 3-D measurement exists; association may still be unassociated
 or ambiguous. Do not invent part_id or discard valid measurement merely because
-persistent association failed. Pass target_ref to motion; do not copy coordinates.
+persistent association failed. Only interaction_ready authorizes using a target_ref;
+a geometry-only localized record is insufficient. Do not copy coordinates.
 Target refs expire or become unsupported; obtain fresh evidence then replan remaining motion.
 Do not infer attachment from gripper closure or task completion from EEF position.
 A backend error is not object absence. Stop/replan on unavailable backend.
-Each node policy is a complete bounded stage, not a single primitive wrapper.
+Each search policy executes one contextual observation/localization cycle.
 At most 24 primitive calls and 6 recognition requests per policy. Exploration may
-use up to six checked 60-degree base rotations, stopping on any refused motion.
+choose one evidence-directed checked observation action per contextual decision.
 Use wait_target(request_id,timeout=...) rather than busy loops or duplicate requests.
 Do not issue conflicting motions while a measurement needed for that motion is pending.
 Return policy_python defining run(api), with optional helpers and bounded loops.
@@ -68,116 +69,78 @@ Legacy supplied graphs may use acceptance strings: preserve supplied nodes exact
 until actual feedback justifies changing pending nodes.
 """
 
-VISUAL_SEARCH="""VISUAL SEARCH for BOTH locate and recover policies:
-Runtime SearchSession.progress is the authoritative phase and persistent budget.
-FIRST inspect current views and call find_target with the exact query; if a useful
-current view exists, prefer resolve_target BEFORE any motion. Preserve the task
-entity disambiguators and requested interaction part in a query <=120 characters.
-State the missing evidence, intended view change, and what it should disambiguate
-in decision_summary. A new observation ID or successful rotation is NOT localization.
-After ONE executed viewpoint motion, capture the useful current view and run
-resolve_target on that CURRENT observation before another motion. The runtime
-refuses a second motion while recognition is outstanding. If your policy ends
-early, it may complete that recognition using your remembered exact query.
-Read progress.missing_evidence and progress.attempts on resumption. Choose a view
-that addresses identity/occlusion/depth failure; do not keep rotating without
-testing the target. Negative recognition applies only to the evaluated view.
-Budgets persist across planner rounds for the same node. budget_exhausted is a
-search limit, NOT an inference backend failure. Do not rename nodes to reset it.
-The runtime may return target_localized with a verified TargetRef after grounding;
-do not replace it with copied coordinates or an unverified neighbouring part.
-Do NOT claim search_views_ready merely to show the same view again.
-FIRST use the task and images to decide where the TARGET ENTITY is, not merely
-which similar knob is visible. State the visual clue and intended observation
-direction in decision_summary, then write a COMPLETE stage policy.
-Never confuse base xyz height with yaw. Read observe().base_pose=[x,y,yaw_rad].
-For relative rotation copy the actual current x/y and add the chosen angle to yaw.
-Two alternatives, selected by YOU from the scene:
-A. Target region visible: choose a directed viewpoint adjustment to expose the
-actual task object's interaction part. If below frame, change viewing elevation
-or position; do not blindly yaw the wrist or select a neighbour's visible knob.
-B. No useful clue: choose ONE checked observation motion using current x/y and
-an evidence-directed angle. Read base_pose from observe() each time. Recognize
-before selecting another view; this is not a fixed six-turn recipe.
-After EACH successful motion call capture_view(camera_id=...,note=...). Capture
-the main view, not a wrist image unless the wrist is the intended search camera.
-Use camera_mounts ancestor chains to select the joint that ACTUALLY moves it.
-Do not silently assume the command achieved its intended heading; capture_view
-records actual calibration, pose and optical axis. Stop a refused sweep and report
-its actual blocker rather than repeating the same action or inventing views.
-After acquiring useful views, return needs_planning, reason_code=search_views_ready,
-outputs={"observation_ids":[captured IDs]}. This resumes THIS node with those images
-and search_state(), not a new recovery node and not a completed locate node.
-IMPORTANT: only IDs returned by successful capture_view() may be handed off.
-An ID from observe()/request_target() alone is NOT a stored search view. Example:
-cap=api.capture_view(camera_id="robot0_agentview_left",note="why this view matters")
-if cap.ok:
-    return {"status":"needs_planning","reason_code":"search_views_ready",
-            "reason":"Choose direction using this captured view",
-            "outputs":{"observation_ids":[cap.observation_id]}}
-For refused motion, capture the actual CURRENT view if useful, or return
-needs_planning with that blocker. Never return search_views_ready with an empty list.
-Use one directed observation/recognition cycle at a time. Do not execute a blind
-multi-turn panorama while a current-view recognition obligation is outstanding.
-On resumption, inspect historical search views, select a direction based on task
-evidence, move/observe, and recognize in CURRENT view IDs. Historical images guide
-search but cannot certify current contact geometry. Avoid previously searched
-directions unless a measured change or new viewpoint justifies revisiting them.
-If search_state already contains views, DO NOT just recapture the same camera
-and repeat recognition on identical observation IDs. Use the images to SELECT and
-EXECUTE a bounded checked observation motion, or explain the actual refused motion
-or missing capability. Capturing an unchanged image does not explore anything.
+VISUAL_SEARCH="""CONTEXTUAL THREE-STATE SEARCH (locate and recover):
+You alone choose/maintain current_goal using the task, current ALL-camera images,
+prior observations, execution receipts, search memory and grounding feedback.
+Do not let a visible similar object silently replace the task object/part.
+Return top-level search_decision with:
+current_goal={id,revision,object,part,purpose,object_category,part_category};
+situation=visible|inferred_direction|unknown; reason; evidence_ids;
+evaluated_observation_ids=[ALL CURRENT image IDs]; groundings=[];
+direction_hypothesis=null; observation_need=null; mask_review=null.
+Use stable goal ID within this node and positive revision. Keep semantics/revision
+unchanged while searching. A semantic correction requires revision+1 AND explicit
+goal_change_reason. Category names describe task semantics, never simulator IDs.
+
+1 visible: The requested object AND needed PART are visible, not just contents.
+Supply groundings=[{observation_id,object_box,part_box,evidence},...] for each
+supported CURRENT view. Box coordinates are [xmin,ymin,xmax,ymax] in 0..1000
+on BOTH axes. Do not choose one camera before reasoning; evaluate all current
+views and ground the SAME target wherever supported. Do not invent hidden parts.
+The policy calls api.resolve_target(goal_id,goal_revision,observation_ids) with
+the COMPLETE evaluated bundle. SAM returns candidate, NOT success. Return
+needs_planning/search_mask_feedback so actual masks go back to THIS contextual
+planner. Never claim success from a box, SAM mask, low residual or geometry alone.
+No observation motion in this visible decision; unresolved localization returns
+feedback before choosing a different branch.
+If actual mask/depth feedback is insufficient despite a visible target, retain
+situation=visible, supply mask_review.verdict=insufficient, groundings=[], and
+one observation_need to improve the evidence. Do not pretend the target vanished.
+
+2 inferred_direction: The needed target/part is NOT visible, but scene/history
+supports a direction hypothesis. No groundings. Supply direction_hypothesis=
+{direction,basis,evidence_ids:[known IDs]} and observation_need={expected_evidence,
+rationale,action:{operation,arguments}}. It is a hypothesis, never a target pose.
+
+3 unknown: No visible target and no defensible direction. No groundings and
+no direction_hypothesis. Supply observation_need with one exploration action,
+its expected information and a reason based on unobserved areas/search history.
+Do not repeat a refused or uninformative action without new evidence.
+
+For 2/3 issue EXACTLY the declared checked observation action through existing
+move_base/move_torso/move_arm/set_eef_orientation. No target_ref/candidate_id or
+contact. After ONE attempt, return needs_planning/search_observation_complete.
+The runtime returns actual receipts and new ALL-camera images before another
+motion. A recognition obligation is satisfied by fresh contextual evaluation,
+NOT by automatically rerunning an old query on a selected camera.
+Camera mounts describe which joints move each camera. Use actual observed
+base_pose=[x,y,yaw_rad] for base motion; xyz height is not yaw. A refused action
+must be reported. Never infer the intended view was reached from a command alone.
+Budgets persist across rounds and goal revisions. Observe() does not move.
+Historical images guide search; only current evidence certifies current geometry.
+
+When GROUNDING_FEEDBACK images are provided, inspect the actual SAM masks with
+raw context and close-ups. If accepting, supply mask_review={candidate_id,
+verdict:"accepted",observation_id,mask_index,object_matches_task:true,
+part_belongs_to_object:true,mask_matches_part:true,evidence:"observed facts"}.
+Select only an actual mask from the labelled candidate measurements in context.
+For rejected/insufficient masks give that verdict and evidence, then supply a
+new three-state decision. A package inside a drawer is not its front panel;
+a toaster oven is not a microwave; a faucet spout is not its water-control lever.
+This contextual judgement is model evidence, NOT ground truth. Current geometric
+support is checked separately; do not force acceptance merely to advance.
 """
 LOCATE=VISUAL_SEARCH+"""LOCATE policy:
-The query must preserve the exact object/PART and disambiguators in the node goal.
-For a handle/knob goal, do not shorten the query to the whole drawer or cabinet.
-If declared node inputs contain a target_ref from a verified recovery, validate it
-with target_state and reuse that evidence rather than recognizing the same target again.
-1 find_target(query); if valid, return its target_ref and measurement evidence.
-Use result.ok or result.status=="localized" to check lookup success before reading
-target_ref. Error explanations are in result.reason, not result.message.
-2 observe(), choose a current observation. For a stage requiring a result before
-movement, prefer result=api.resolve_target(query,camera_id=view.camera_id,
-observation_id=view.observation_id). This waits for VLM+SAM completion.
-3 Only use request_target + wait_target for intentional background recognition;
-pending is UNFINISHED, never not_found. Poll the SAME ID with bounded waits until
-complete. Do not lose a potentially successful localization by moving on after
-a short 15-second wait; SAM cold start can take longer than that.
-4 not_found only concerns that view: choose another current camera or checked small
-rotation/translation, obtain NEW observation IDs, and recognize again.
-Choose cameras and viewpoint changes according to the scene; this is NOT a fixed
-try-all-cameras or fixed wrist-turn recipe. After an unhelpful result, capture a
-new informative view and hand off for a directional search decision when needed.
-Check action.ok; do not repeat a refused motion.
-observe() alone does NOT move the robot or change viewpoint; waiting/round warmup
-does not constitute a new-view recovery. stale_evidence requires reobservation,
-not a retry of the same cached request. Backend errors stop this search immediately.
-5 localized: return outputs={"target_ref": result.target_ref}; part_id is optional.
-6 backend_error: blocked with diagnostic reason. ambiguous, geometry_insufficient,
-and stale_evidence are view/evidence outcomes: try the other current cameras and
-bounded checked viewpoint motions, just as for not_found. Do not label them a
-backend error or stop after a single view while unused cameras remain.
-Not finding an unverified target is NORMAL SEARCH, not a new recover node.
-Continue inside this locate policy, using bounded checked viewpoint changes.
-After the local budget is exhausted, request a revised search policy with
-needs_planning. Use visual_reason, parent_box and view_limitation as clues for
-choosing a viewpoint; they are not motion permissions. Do not always turn yaw
-when the described part is below the image boundary.
-Do not use raw guessed boxes, default image-centre targets, or force a semantic label.
-Example success return (MANDATORY status even on success):
-return {"status":"done","reason_code":"target_localized","reason":"Current 3-D measurement obtained",
-        "outputs":{"target_ref":result.target_ref},"evidence_ids":[result.observation_id]}
-Camera names are NOT observation IDs. Never call request_target(query,camera_name).
-Use the exact IDs returned by observe(), for example:
-for view in api.observe().observations:
-    request=api.request_target(query,observation_id=view.observation_id)
-Process every non-pending request result, including invalid_input/stale_evidence;
-never treat a refused request as a completed recognition or object absence.
-Request example: request=api.request_target(query,observation_id);
-check request.status=="pending" before using request.request_id.
-result=api.wait_target(request.request_id,timeout=60). If pending, wait on the SAME ID again.
+Read progress.current_goal and progress.decision from api.search_state().
+For visible: r=api.resolve_target(goal_id=goal.id,goal_revision=goal.revision,
+observation_ids=decision.evaluated_observation_ids). A candidate requires another
+contextual decision with displayed masks; return needs_planning, not done.
+Only localized AND interaction_ready can complete this node with target_ref.
+Optional request_target uses the SAME three arguments; wait on the SAME request.
+Pending is unfinished, not absence. Invisible branches must not call grounding.
+Backend failure stops the attempt with diagnostic feedback, never an absence claim.
+No default image-centre box, task-name-to-part mapping or guessed coordinates.
 """
-
 ACT="""ACT policy:
 If an operation reports identity_invalid/identity_revision_changed, or its
 target_reference.status is ambiguous/stale_evidence, request typed recovery of
@@ -197,22 +160,11 @@ not terminal blocked. If a previous orientation adjustment hid the target, do
 not repeat that adjustment blindly; consider checked approach before alignment.
 """
 RECOVER=VISUAL_SEARCH+"""RECOVER policy:
-Address the measured blocker stated in graph.last_result. Use bounded reobservation,
-retreat or relocalization; do not substitute another object without semantic approval.
-verify_recovery also checks consistency with the prior target. A fresh 3-D point
-far from the old part is NOT a recovered identity. On geometry mismatch, inspect
-the continuity fields, try another view of the SAME part, or return needs_planning
-for an explicit semantic correction/new locate node. Never silently replace the target.
-For new_view, inspect unused current cameras or perform a checked motion and obtain
-its NEW observation IDs; observe()/waiting alone cannot claim viewpoint recovery.
-If all current views fail, complete bounded checked viewpoint search INSIDE THIS
-recover node, just as in locate. Do not return needs_recovery to replay the same
-cached observations or insert another identical recovery node. Preserve the
-original identity reference. If no checked motion can help, return needs_planning
-with the refused action, concrete missing capability or exhausted search evidence.
-End with verify_recovery(target_ref=...) for target evidence, or the acceptance's
-actual effect verifier. Its evidence must follow the last motion. Output fresh target_ref.
-Unsupported recovery capability: needs_planning; do not hide the blocker.
+Use the same three-state loop to reacquire evidence for the SAME prior object/part.
+Preserve the prior target reference in recovery context. A different semantic
+identity requires an explicit goal revision and reason, never silent substitution.
+End with verify_recovery(target_ref,condition) matching the acceptance contract;
+a current target alone does not prove an approach path is executable.
 """
 TERMINATE="""TERMINATE policy:
 Gather final effect evidence and call check_success AFTER the final action.
@@ -221,11 +173,12 @@ No motion merely to manufacture a success result.
 """
 
 def build(task,world,feedback,graph,effects,api,candidates,routes):
+    from embodied_cap_harness.contracts.search_decision import CONTINUATIONS
     snapshot=graph.snapshot()
     ready=[n for n in snapshot['nodes'] if n['id'] not in graph.completed
            and all(d in graph.completed for d in n['depends_on'])]
     recent=snapshot.get('last_result',{})
-    revision=bool(feedback and recent.get('reason_code') not in {'search_views_ready','local_search_incomplete','target_search_continuation','policy_api_contract_error'} and (recent.get('status') in {'needs_planning','needs_recovery'}
+    revision=bool(feedback and recent.get('reason_code') not in CONTINUATIONS and (recent.get('status') in {'needs_planning','needs_recovery'}
                               or not ready))
     mode='plan' if not graph.nodes else 'revise' if revision else 'node_policy'
     instruction=(
@@ -236,7 +189,10 @@ def build(task,world,feedback,graph,effects,api,candidates,routes):
     from embodied_cap_harness.planning.task_graph import node_type
     templates={'locate':LOCATE,'act':ACT,'recover':RECOVER,'terminate':TERMINATE}
     policy_rules=templates[node_type(ready[0])] if mode=='node_policy' and ready else '\n'.join(templates.values())
-    prompt=(COMMON+'\n'+NODE_SCHEMA+'\n'+instruction+
+    scope=('LOCALIZATION-ONLY SCOPE: preserve the supplied locate/recover graph. No act/terminate '
+           'nodes, approach, contact, gripper control or full-task checks. Stop at supported target localization.\n'
+           if getattr(graph,'localization_only',False) else '')
+    prompt=(COMMON+'\n'+NODE_SCHEMA+'\n'+scope+instruction+
         '\nTask: '+task+'\nCurrent world:\n'+world+
         '\nTask graph: '+json.dumps(snapshot,ensure_ascii=False)+
         ('\nVALID active_node choices for this unchanged graph: '+json.dumps([n['id'] for n in ready])
@@ -244,6 +200,6 @@ def build(task,world,feedback,graph,effects,api,candidates,routes):
         '\nFeedback: '+feedback+'\nRuntime API contract:\n'+render()+
         '\n'+policy_rules+
         '\nReturn ONE strict JSON OBJECT with task_nodes, active_node, policy_python, '
-        'decision_summary, revision_summary, deferred=false. Never return a list. '
+        'decision_summary, revision_summary, deferred=false; locate/recover also requires search_decision. Never return a list. '
         'Summaries are brief public explanations, not hidden reasoning.')
     return mode,prompt

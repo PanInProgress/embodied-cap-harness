@@ -7,7 +7,9 @@
 2026-12-07：新增 loopback HTTP 执行接口与独立 policy 子进程，保留父进程的世界与环境所有权。
 189 项云端回归通过；真实底盘旋转的进程内/HTTP 对照均为 44 步，实测转角一致。完整 CloseDrawer 验收已执行，结果为失败，尚未进入接触阶段。完整边界与证据见 [HTTP 与策略隔离](docs/http_policy_isolation.md)。
 
-2026-12-08：新增持久搜索状态、换视角后的当前证据识别义务、跨轮预算与停滞退出。200 项回归通过；CloseDrawer seed3 第 2 轮定位成功，完整任务仍因接近、恢复及任务图错误失败。见 [搜索闭环实施与验收](docs/search_progress_implementation.md)。
+2026-12-08：新增持久搜索状态、换视角后的当前证据识别义务、跨轮预算与停滞退出。200 项回归通过；CloseDrawer seed3 第 2 轮曾通过旧定位检查，但后续看图发现目标误认，撤回定位成功结论；完整任务失败。见 [搜索闭环实施与验收](docs/search_progress_implementation.md)。
+
+2026-12-08 后续改造：上下文规划器维护当前目标及 visible/inferred_direction/unknown 三种状态；SAM 只返回候选，实际掩码必须回到规划器复核，再独立检查当前几何。新增定位专用运行范围。见 [三状态搜索实施](docs/contextual_search.md)。
 
 ## 三层链路
 

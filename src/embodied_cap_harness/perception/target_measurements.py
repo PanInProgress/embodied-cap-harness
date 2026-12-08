@@ -4,6 +4,9 @@ import numpy as np
 MAX_TARGET_UNCERTAINTY_M=.02
 
 def measurement_quality(record):
+    if record.get('cross_view_valid') is False:
+        return dict(valid=False,uncertainty_m=record.get('uncertainty_m'),max_uncertainty_m=MAX_TARGET_UNCERTAINTY_M,
+                    reason='cross_view_mask_or_depth_conflict')
     sigma=record.get('uncertainty_m',float('inf'))
     valid=isinstance(sigma,(int,float,np.floating)) and np.isfinite(sigma) and 0<=sigma<=MAX_TARGET_UNCERTAINTY_M
     return dict(valid=bool(valid),uncertainty_m=sigma,max_uncertainty_m=MAX_TARGET_UNCERTAINTY_M,
@@ -96,7 +99,10 @@ def resolve_measurement(world,target_ref):
         if association.get('status')=='bound':
             result=world.resolve_part(association['part_id'])
             if result['verdict']!='supported':return dict(record,status='stale_evidence',reason=result['reason'])
-        return dict(record,status='localized',reason='',position=list(position),normal=list(normal) if normal is not None else None,
+        from embodied_cap_harness.perception.task_grounding import semantics_supported
+        ready=semantics_supported(record)
+        return dict(record,status='localized',reason='',interaction_ready=bool(ready),
+            position=list(position),normal=list(normal) if normal is not None else None,
             world_revision=snap.version)
 
 def promote_measurement(world,target_ref):
@@ -104,6 +110,8 @@ def promote_measurement(world,target_ref):
     from embodied_cap_harness.world.world_types import Surface
     result=resolve_measurement(world,target_ref)
     if result['status']!='localized':return result
+    if not result.get('interaction_ready'):
+        return dict(result,status='ambiguous',reason='task_identity_and_part_not_verified')
     association=result['association']
     if association.get('part_id') is not None:return dict(result,part_id=association['part_id'])
     if not result.get('normal_valid'):return dict(result,reason='target_normal_unconfirmed')

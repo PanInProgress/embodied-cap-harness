@@ -70,7 +70,8 @@ class TypedHarnessTests(unittest.TestCase):
         self.assertEqual(target['association']['status'],'unassociated')
         self.assertEqual(resolve_measurement(world,target['target_ref'])['status'],'localized')
         promoted=promote_measurement(world,target['target_ref'])
-        self.assertIsNotNone(promoted.get('part_id'))
+        self.assertIsNone(promoted.get('part_id'))
+        self.assertEqual(promoted['reason'],'task_identity_and_part_not_verified')
         with tempfile.TemporaryDirectory() as directory:
             world.save(directory);loaded=WorldService.load(directory)
             self.assertIn(target['target_ref'],loaded.target_measurements);loaded.close()

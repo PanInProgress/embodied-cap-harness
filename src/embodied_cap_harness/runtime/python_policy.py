@@ -153,6 +153,8 @@ class PolicyAPI:
 
     def __getattr__(self, name):
         kind=getattr(self._api,'active_node_type',None)
+        if getattr(self._api,'localization_only',False) and name in {'set_gripper','compliant_contact','verify_effect','check_success'}:
+            raise CapabilityUnavailable('localization-only scope prohibits manipulation and full-task checks')
         if kind=='terminate' and name not in {'observe','node_output','node_inputs','find_target','target_state','verify_effect','check_success'}:
             raise CapabilityUnavailable('terminate nodes cannot issue motion or start recognition')
         if kind=='locate' and name in {'compliant_contact','set_gripper'}:
@@ -323,6 +325,7 @@ def _execute(source, api, *, isolated=False):
         if result['status']=='needs_recovery' and isinstance(result.get('recovery_need'),dict) and (reference or {}).get('target_ref'):
             result['recovery_need'].setdefault('target_ref',reference['target_ref'])
         if (result['status'] in {'blocked','needs_recovery'} and getattr(api,'active_node_type',None) in {'locate','recover'}
+                and not getattr(api,'context_search_enabled',False)
                 and history and history[-1].get('outcome') in {'not_found','not_found_in_view','ambiguous','geometry_insufficient','stale_evidence'}
                 and getattr(api,'target_budget',0)>0):
             current=api.world.snapshot().current

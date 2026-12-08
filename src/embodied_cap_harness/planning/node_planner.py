@@ -31,7 +31,7 @@ def plan_node(instruction, world, feedback, graph, images, candidates, routes, r
             error=last_error, response=previous_response)
         row = {"attempt":attempt, "model":MODEL, "image_count":len(images), "prompt":request,
                "image_labels":image_labels,
-               "prompt_version":"11-search-state", "prompt_mode":prompt_mode if not last_error else "repair"}
+               "prompt_version":"12-contextual-three-state", "prompt_mode":prompt_mode if not last_error else "repair"}
         start = time.monotonic()
         try:
             response = requests.post(API, headers={"Authorization":"Bearer " + key}, timeout=(8,40),
@@ -63,7 +63,19 @@ def plan_node(instruction, world, feedback, graph, images, candidates, routes, r
             nodes, _ = graph.validate(reply,candidates,routes)
             if prompt_mode=='node_policy' and getattr(graph,'nodes',None) is not None and nodes!=graph.nodes:
                 raise ValueError('Same-node policy continuation must preserve ALL task nodes exactly. Change only policy_python; semantic graph changes require explicit revision mode.')
+            from embodied_cap_harness.planning.task_graph import node_type
+            active=reply.get('active_node')
             cfg = {"policy_python":source}
+            if active in nodes and node_type(nodes[active]) in {'locate','recover'}:
+                from embodied_cap_harness.contracts.search_decision import validate_decision
+                labels=image_labels or []
+                current_ids=[label['observation_id'] for label in labels if label.get('kind')=='CURRENT']
+                history_ids=[label['observation_id'] for label in labels if label.get('kind')=='HISTORICAL_SEARCH']
+                shown={label['candidate_id'] for label in labels if label.get('kind')=='GROUNDING_FEEDBACK'}
+                decision=validate_decision(reply.get('search_decision'),current_ids,
+                    previous=getattr(graph,'search_goals',{}).get(active),historical_ids=history_ids,candidates=shown)
+                cfg['search_decision']=reply['search_decision']=decision
+            row['active_node']=active
             row["accepted"] = True
         except requests.RequestException as exc:
             # Network failures carry no new model response. Retrying them

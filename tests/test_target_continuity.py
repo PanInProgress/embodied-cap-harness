@@ -15,6 +15,10 @@ class TargetContinuity(unittest.TestCase):
         for start in [7,new_start]:
             mask=np.zeros((24,24),bool);mask[start:start+3,start:start+3]=True
             refs.append(measure_mask(world,f,mask,'same handle')['target_ref'])
+            world.target_measurements[refs[-1]]['semantic_evidence']=dict(source='contextual_mask_review',
+                goal_id='same-handle',goal_revision=1,observation_id=f.observation_id,
+                review=dict(verdict='accepted',evidence='Fixture: same handle identity supported',
+                    object_matches_task=True,part_belongs_to_object=True,mask_matches_part=True))
         api=object.__new__(HarnessApi);api.world=world;api.recovery_reference=refs[0]
         api.ctx=SimpleNamespace(observe_now=Mock(return_value={}))
         api.records=[];api.record=api.records.append

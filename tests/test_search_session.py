@@ -96,7 +96,7 @@ class SearchSessionTests(unittest.TestCase):
         self.assertIn('Budgets persist',prompt)
         self.assertNotIn('e.g. set_eef_orientation(delta_rotvec=[0,0,0.1])',prompt)
         from embodied_cap_harness.planning.planner_prompts import RECOVER
-        self.assertIn('Two alternatives',RECOVER)
+        self.assertIn('visible|inferred_direction|unknown',RECOVER)
         self.assertIn('recognition obligation',RECOVER)
 
     def test_uncaptured_handoff_is_repairable_not_execution_error(self):
@@ -135,7 +135,7 @@ class SearchSessionTests(unittest.TestCase):
         api.target_results={};api.target_budget=6;api.active_node_goal='Find drawer front'
         try:
             self.assertEqual(api._resolve_target('',f.camera_id,None,None,f.observation_id)['status'],'invalid_input')
-            with patch('embodied_cap_harness.perception.grounding_association.ground_part',return_value={'status':'not_found','reason':'no_visual_match'}) as infer:
+            with patch('embodied_cap_harness.perception.task_grounding.ground_task_target',return_value={'status':'not_found','reason':'no_visual_match'}) as infer:
                 api._resolve_target('drawer front',f.camera_id,None,None,f.observation_id)
                 api._resolve_target('drawer front',f.camera_id,None,None,f.observation_id)
             self.assertEqual(infer.call_count,1)

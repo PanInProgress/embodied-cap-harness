@@ -12,7 +12,25 @@ class SearchProgress:
         return self.nodes.setdefault(node_id, dict(phase='inspect_current', query=None, parent_id=None,
             recognition_calls=0, viewpoint_moves=0, required_after_step=None, attempts=[],
             charged=set(), recorded=set(), last_result=None, exhausted=False,
-            last_policy_signature=None, no_progress_rounds=0, pending_request_id=None))
+            last_policy_signature=None, no_progress_rounds=0, pending_request_id=None,
+            current_goal=None, decision=None, candidates={}, observation_attempts=0,
+            model_requests=0, model_request_limit=24, observation_results=[]))
+
+    def apply_decision(self, node_id, decision):
+        s=self.node(node_id)
+        old=s['current_goal']
+        if old and old!=decision['current_goal']:
+            s.update(last_result=None,pending_request_id=None,candidates={})
+        s.update(current_goal=deepcopy(decision['current_goal']),decision=deepcopy(decision),
+                 required_after_step=None,phase='ground_current' if decision['situation']=='visible' else 'observe')
+
+    def charge_model(self, node_id):
+        s=self.node(node_id)
+        if s['model_requests']>=s['model_request_limit']:
+            s.update(exhausted=True,phase='blocked')
+            return False
+        s['model_requests']+=1
+        return True
 
     def set_query(self, node_id, query, parent_id=None):
         s = self.node(node_id)
@@ -25,7 +43,7 @@ class SearchProgress:
     def charge(self, node_id, query, observation_id, parent_id=None):
         s = self.node(node_id)
         key = (query.strip().casefold().rstrip('.'), observation_id, parent_id)
-        if s['recognition_calls'] >= self.recognition_limit:
+        if s['recognition_calls'] >= self.recognition_limit or s['exhausted']:
             s.update(phase='blocked', exhausted=True)
             return False
         s['charged'].add(key)
@@ -63,7 +81,7 @@ class SearchProgress:
             s['attempts'] = s['attempts'][-32:]
         fresh = current and step is not None and (
             s['required_after_step'] is None or step >= s['required_after_step'])
-        if fresh and result.get('status') in {'localized', 'bound', 'not_found', 'ambiguous', 'geometry_insufficient', 'not_target'}:
+        if fresh and result.get('status') in {'localized', 'candidate', 'bound', 'not_found', 'ambiguous', 'geometry_insufficient', 'not_target'}:
             s['required_after_step'] = None
         if s['required_after_step'] is not None:
             s['phase'] = 'ground_current'
@@ -76,7 +94,7 @@ class SearchProgress:
 
     def finish_policy(self, node_id):
         s = self.node(node_id)
-        signature = (s['recognition_calls'], s['viewpoint_moves'], len(s['attempts']))
+        signature = (s['recognition_calls'], s['viewpoint_moves'], len(s['attempts']),s['observation_attempts'])
         s['no_progress_rounds'] = s['no_progress_rounds'] + 1 if signature == s['last_policy_signature'] else 0
         s['last_policy_signature'] = signature
         if s['no_progress_rounds'] >= self.no_progress_limit:
@@ -86,6 +104,11 @@ class SearchProgress:
         s = self.node(node_id)
         last = s['last_result'] or {}
         return dict(phase=s['phase'], query=s['query'], parent_id=s['parent_id'],
+            current_goal=deepcopy(s['current_goal']),decision=deepcopy(s['decision']),
+            observation_attempts=s['observation_attempts'],model_requests=s['model_requests'],
+            model_request_limit=s['model_request_limit'],observation_results=deepcopy(s['observation_results'][-16:]),
+            grounding_feedback={k:deepcopy(last[k]) for k in ('candidate_id','goal_id','goal_revision','observation_ids','views',
+                                'cross_view_distances','status','reason') if k in last},
             recognition_calls=s['recognition_calls'], recognition_limit=self.recognition_limit,
             viewpoint_moves=s['viewpoint_moves'], motion_limit=self.motion_limit,
             required_after_step=s['required_after_step'], exhausted=s['exhausted'],

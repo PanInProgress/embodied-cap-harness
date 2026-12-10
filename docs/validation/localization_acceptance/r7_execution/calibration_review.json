@@ -1,0 +1,30 @@
+{
+  "source_snapshot": "r7_dev_20261211_04",
+  "config_sha256": "e594e32cc3e7e2c8679c26febd8717a33444a2a998002521eb976bcbb51c6daf",
+  "reviews": [
+    {
+      "scene": "drawer",
+      "image": "calibration/drawer.png",
+      "image_sha256": "69af3c0bee365068351ecfb9df7ffc3649a7047fbd5edc37b2b85facb0f8067c",
+      "mapping_verdict": "pass",
+      "reason": "Blue reference covers exterior drawer front at bottom of image; drawer interior and foil box excluded.",
+      "scope": "reference mapping calibration only, not Agent localization"
+    },
+    {
+      "scene": "microwave",
+      "image": "calibration/microwave.png",
+      "image_sha256": "fff0ce9767a5db4daa45dd3ef45b90248e3ecfa99e20b5363e4469fa2be8222c",
+      "mapping_verdict": "pass",
+      "reason": "Blue reference follows vertical pull handle beside numeric keypad of wall microwave; door glass excluded.",
+      "scope": "reference mapping calibration only, not Agent localization"
+    },
+    {
+      "scene": "faucet",
+      "image": "calibration/faucet.png",
+      "image_sha256": "4fa1570f25424fa463756e300b2764e79e7cf09638cd30977ff95a6097bbb98e",
+      "mapping_verdict": "pass",
+      "reason": "Blue reference selects separate lever to right of spout at upper image edge; tabletop and spout excluded.",
+      "scope": "reference mapping calibration only, not Agent localization"
+    }
+  ]
+}

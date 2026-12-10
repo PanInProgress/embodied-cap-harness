@@ -14,6 +14,45 @@ from embodied_cap_harness.world.world_types import Observation
 
 
 class ClosureTests(unittest.TestCase):
+    def test_wire_rgb_is_usable_as_numpy_pixels_without_mutating_source(self):
+        from embodied_cap_harness.runtime.coding_session import CodingSession
+        from embodied_cap_harness.runtime.workbench import image_payload
+        rgb=np.arange(18,dtype=np.uint8).reshape(2,3,3);payload=image_payload(rgb)
+        session=CodingSession(lambda *a:{'rgb':payload,'observation_id':'a'})
+        try:
+            result=session.execute("obs=world.observation(observation_id='a'); rgb=np.array(obs['rgb']).astype(np.uint8); print(rgb.shape, int(rgb.sum())); display(Image.fromarray(rgb)); rgb[0,0]=255; print(int(np.asarray(obs['rgb']).sum()))")
+            self.assertTrue(result['ok'],result.get('error'))
+            self.assertIn('(2, 3, 3) 153',result['stdout'])
+            self.assertTrue(result['stdout'].rstrip().endswith('153'))
+            self.assertEqual(result['displays'][0]['type'],'image')
+        finally:session.close()
+    def test_agent_can_exit_for_missing_evidence_without_fake_localization_or_success(self):
+        world=WorldService();world.ingest([Observation('a','camera',0,0.,np.ones((8,8)),np.eye(4),
+            np.zeros((8,8),bool),np.zeros((8,8),bool),np.zeros((8,8,3),np.uint8))])
+        with tempfile.TemporaryDirectory() as root:
+            harness=SimpleNamespace(world=world,instruction='locate',max_rounds=5,localization_only=True,frame_count=0,
+                _camera_mounts=lambda:{},_round_observation=lambda *a:None,_json=lambda *a:None,
+                coding_model_client=lambda messages:dict(code='',summary='identity unresolved',stop_reason='No view confirms the required part.'))
+            ctx=SimpleNamespace(observe_now=lambda **kw:{},perception_frame=lambda obs:{'robot_step':0})
+            final=dict(scope='localization_only',rounds=[],success=False)
+            run_coding(harness,SimpleNamespace(world=world,ctx=ctx),final,Path(root))
+            self.assertEqual(final['status'],'agent_stopped_unverified')
+            self.assertEqual(len(final['rounds']),1)
+            self.assertFalse(final['success'])
+            self.assertTrue(final['unresolved_requirements'])
+            self.assertNotIn('independent_localization_passed',final)
+    def test_query_shape_error_explains_list_and_can_recover_in_same_python_session(self):
+        from embodied_cap_harness.runtime.coding_session import CodingSession
+        session=CodingSession(lambda *a:[{'id':3,'payload':{'label':'candidate'}}])
+        try:
+            bad=session.execute("rows=world.query(kind='ObjectHypothesis',record_id=3); print(rows['payload'])")
+            self.assertFalse(bad['ok'])
+            self.assertEqual(bad['diagnostic']['failure_code'],'record_list_indexed_as_record')
+            self.assertIn('rows[0]',bad['diagnostic']['recovery'])
+            recovered=session.execute("print(rows[0]['payload']['label'])")
+            self.assertTrue(recovered['ok'])
+            self.assertIn('candidate',recovered['stdout'])
+        finally:session.close()
     def test_structured_diagnostic_survives_http_and_worker_feedback(self):
         from embodied_cap_harness.runtime.coding_session import CodingSession
         from embodied_cap_harness.perception.diagnostics import EvidenceDiagnostic

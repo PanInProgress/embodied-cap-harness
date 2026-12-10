@@ -79,9 +79,13 @@ def project_messages(archive):
                 try:ids=json.loads(content[0].get('text','{}')).get('displayed_region_ids',[])
                 except (ValueError,TypeError):ids=[]
                 if ids:region_feedback.append(i);regions[i]=ids
-    selected=sorted(set(region_feedback[-2:]+image_feedback[-1:]))
+    # The latest visual-review cell defines the active candidate working set.
+    # Multiple candidates displayed together stay together. Older candidates
+    # require explicit redisplay before binding, enforced by presented_regions.
+    selected=sorted(set(region_feedback[-1:]+image_feedback[-1:]))
     def feedback_message(message):
         copy=deepcopy(message)
+        if not isinstance(copy.get('content'),list):return copy
         for part in copy.get('content',[]):
             if part.get('type')!='text':continue
             text=part['text']
@@ -129,18 +133,39 @@ def project_messages(archive):
     omitted_galleries=0
     if estimate['estimated_tokens']>30000:
         # Omit only optional prior code/output; pinned visual evidence remains.
-        keep=[keep[0],keep[1]]+[feedback_message(archive[i]) for i in selected]+[keep[-1]]
+        feedback_indices=sorted(set(selected+[current-1])) if current>2 else selected
+        keep=[keep[0],keep[1]]+[feedback_message(archive[i]) for i in feedback_indices]+[keep[-1]]
         current_payload=json.loads(keep[-1]['content'][0]['text'])
         cells=current_payload.get('recent_python_cells',[])
         for cell in cells:
             cell.pop('code',None);cell.pop('stdout',None)
+            cell['summary']=cell.get('summary','')[:200]
+            cell['error']=(cell.get('error') or '').splitlines()[-1:]
             cell['full_cell_query']={'round_number':cell['round'],'method':'world.execution'}
-        current_payload['projection_omissions']='Older cell source/stdout omitted; status, intent and evidence progress retained. Query world.execution.'
+        # Old per-camera numeric detail and duplicate coordinate transforms are
+        # queryable, unlike the current diagnostic, raw cameras and selected masks.
+        for row in current_payload.get('measurements',[])[:-2]:
+            quality=row.get('payload',{}).get('quality',{})
+            if isinstance(quality,dict) and isinstance(quality.get('crossview_support'),list):
+                quality['crossview_support']=[{k:v for k,v in check.items() if k in {
+                    'observation_id','camera_id','classification','is_source','residual_m',
+                    'time_offset_s','camera_baseline_m','independent_view'}} for check in quality['crossview_support']]
+                quality['detail_access']=row.get('full_record_query')
+        for row in current_payload.get('target_hypotheses',[]):
+            p=row.get('payload',{})
+            transform=p.get('coordinate_transform')
+            if isinstance(transform,dict):
+                p['coordinate_transform']={k:v for k,v in transform.items() if k in {
+                    'box','coordinate_space','source_coordinate_space','image_size','observation_id'}}
+            if isinstance(p.get('description'),str) and len(p['description'])>200:
+                p['description']=p['description'][:200]+' [full description: world.query]'
+        current_payload['projection_omissions']='Older cell source/stdout, repeated transforms and older cross-view numeric detail omitted; identities, uncertainties, invalidation, view classifications, current diagnostic and visual evidence retained. Query world.execution/world.query.'
         keep[-1]['content'][0]['text']=json.dumps(current_payload)
         # Alternative galleries are queryable analysis detail. Selected actual
         # masks and parent context remain pinned and unchanged.
         for message in keep[2:-1]:
             parts=message.get('content',[]);filtered=[];skip_gallery=False
+            if not isinstance(parts,list):continue
             for part in parts:
                 if part.get('type')=='text':
                     try:meta=json.loads(part['text'])
@@ -164,6 +189,9 @@ def project_messages(archive):
         historical.update(r['id'] for key in ('execution_history','measurements','target_hypotheses','search_memory','stage_plans') for r in old.get(key,[]))
     return keep,dict(rebuilt=True,archive_messages=len(archive),projected_messages=len(keep),**estimate,
         optional_candidate_galleries_omitted=omitted_galleries,
+        inactive_region_ids=list(dict.fromkeys(r for i in region_feedback if i not in selected for r in regions.get(i,[])
+            if r not in {uid for j in selected for uid in regions.get(j,[])})),
+        active_region_rule='latest visual-review cell; display multiple candidates together for comparison; redisplay older candidates before binding',
         pinned_feedback_indices=selected,visible_region_ids=[r for i in selected for r in regions.get(i,[])],retained_context_index=current,text_characters=chars,
         retained_record_ids=sorted(retained),omitted_archived_record_ids=sorted(historical-retained),
         omission_reason='replaced repeated snapshots with current source-linked summaries; full archive unchanged',

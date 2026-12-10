@@ -79,6 +79,16 @@ def main():
     from embodied_cap_harness.runtime.policy_worker import RemoteAPI
     from embodied_cap_harness.planning.episode_plan import EpisodePlan, Subgoal
     from embodied_cap_harness.runtime.python_policy import PublicRecord
+    class ImagePayload(PublicRecord):
+        """Preserve the wire image and expose its clean pixels to Python/NumPy."""
+        def __array__(self,dtype=None,copy=None):
+            with Image.open(io.BytesIO(base64.b64decode(self['data']))) as image:
+                array=np.asarray(image.convert('RGB'),dtype=dtype)
+            if copy is True:return array.copy()
+            array.setflags(write=False)
+            return array
+        def __repr__(self):
+            return repr({k:v for k,v in self.items() if k!='data'})+' [image pixels: np.asarray(value)]'
     class ImageResult(PublicRecord):
         def __repr__(self):
             summary={k:v for k,v in self.items() if k not in {'rgb','depth','overlay','detail','candidate_gallery','data','points'}}
@@ -93,6 +103,15 @@ def main():
             if key not in self:
                 print('Unknown measurement field '+repr(key)+'; available fields: '+', '.join(sorted(self)))
             return super().get(key,default)
+    class RecordList(list):
+        def __getitem__(self,key):
+            if isinstance(key,str):
+                error=TypeError('world.query/get_hypothesis returns a LIST, even with record_id. Use rows[0]["payload"] after checking rows; do not use rows["payload"].')
+                error.diagnostic={'failure_code':'record_list_indexed_as_record',
+                    'actual_type':'list','record_count':len(self),'requested_field':key,
+                    'recovery':'rows = world.query(...); record = rows[0] if rows else None; then inspect record["payload"]'}
+                raise error
+            return super().__getitem__(key)
     from embodied_cap_harness.runtime.workbench import Workbench
     api = RemoteAPI(sys.argv[1], sys.argv[2],public_operations=Workbench.MOTION_METHODS|{'workbench'})
     class EvidenceAPI:
@@ -104,6 +123,13 @@ def main():
                 raise AttributeError('unsupported '+self.domain+'.'+method+'; available: '+', '.join(Workbench.METHODS[self.domain]))
             def call(**kwargs):
                 value=api.workbench(domain=self.domain, method=method, **kwargs)
+                if isinstance(value,dict):
+                    for field in ('rgb','overlay','detail','candidate_gallery'):
+                        if isinstance(value.get(field),dict) and value[field].get('type')=='image':
+                            value[field]=ImagePayload(value[field])
+                    if value.get('type')=='image':return ImagePayload(value)
+                if self.domain=='world' and method in {'query','get_hypothesis'} and isinstance(value,list):
+                    return RecordList(value)
                 if self.domain=='perception' and method in {'measure','triangulate','intersect_plane'}:
                     return MeasurementResult(value)
                 if isinstance(value,dict) and (value.get('type')=='image' or 'overlay' in value or 'rgb' in value):

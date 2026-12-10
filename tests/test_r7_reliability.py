@@ -109,6 +109,38 @@ class ContextTests(unittest.TestCase):
         self.assertLess(code,feedback)
         self.assertEqual(projected[-1]['content'][0]['text'],'{"task":"current"}')
 
+    def test_latest_review_defines_active_set_and_comparisons_keep_both_masks(self):
+        def review(ids):return dict(role='user',content=[dict(type='text',text=json.dumps({'displayed_region_ids':ids}))]+[
+            dict(type='image_url',image_url={'url':uid}) for uid in ids])
+        a=[dict(role='system',content='rules'),dict(role='user',content='task'),review(['old']),
+            dict(role='assistant',content='display both'),review(['new-a','new-b']),
+            dict(role='user',content=[dict(type='text',text='{"task":"current"}')])]
+        out,trace=project_messages(a)
+        self.assertEqual(trace['visible_region_ids'],['new-a','new-b'])
+        self.assertEqual(trace['inactive_region_ids'],['old'])
+        self.assertNotIn('old',[p['image_url']['url'] for m in out if isinstance(m['content'],list)
+            for p in m['content'] if p['type']=='image_url'])
+
+    def test_budget_fallback_preserves_latest_nonvisual_failure_and_semantic_counterevidence(self):
+        def img(url):return dict(type='image_url',image_url={'url':url})
+        hypotheses=[dict(id=i,payload={'description':'d'*1500,'counterevidence':['not yet identified'],
+            'uncertainties':['part unknown']}) for i in range(6)]
+        context={'task':'current','target_hypotheses':hypotheses}
+        archive=[dict(role='system',content='s'*19000),dict(role='user',content='task'),
+            dict(role='user',content=[dict(type='text',text='{"ok":true,"displayed_region_ids":["r"]}'),img('mask'),img('parent')]),
+            dict(role='assistant',content='failed code'),
+            dict(role='user',content=[dict(type='text',text=json.dumps({'ok':False,'diagnostic':{'failure_code':'outside_mask'},'error':'point unsupported'}))]),
+            dict(role='user',content=[dict(type='text',text=json.dumps(context)),img('camera')])]
+        result,trace=project_messages(archive)
+        text=json.dumps(result)
+        self.assertIn('outside_mask',text)
+        self.assertIn('point unsupported',text)
+        latest=json.loads(result[-1]['content'][0]['text'])
+        self.assertEqual(latest['target_hypotheses'][0]['payload']['counterevidence'],['not yet identified'])
+        self.assertEqual(latest['target_hypotheses'][0]['payload']['uncertainties'],['part unknown'])
+        self.assertLess(trace['estimated_tokens'],30000)
+        self.assertEqual(len(hypotheses[0]['payload']['description']),1500)
+
 
 class RetryTests(unittest.TestCase):
     def test_transport_classification_separates_dns_connection_and_read(self):

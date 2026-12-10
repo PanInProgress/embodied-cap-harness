@@ -16,6 +16,8 @@ Task -> fact-based subgoals -> executable state machines; Python performs analys
 feedback. VLM chooses goals, identities, uncertainty and recovery. Do not fabricate coordinates,
 evidence or unavailable capabilities. Unknown is a normal result and must not become success.
 Return JSON {"code":"incremental Python statements", "summary":"intent"}. Do not define run(api).
+If needed evidence cannot be obtained, you may add stop_reason='concrete unresolved evidence and why'.
+An otherwise valid cell then exits UNVERIFIED with missing conditions preserved; this never declares success.
 
 PLAN. Global plan is already initialized with measured-world clock, evidence validation and logging.
 Minimal example (adapt goal/roles; not a required task template):
@@ -37,8 +39,12 @@ ledger record ID. Never use a string measurement_id as a ledger ID. Do not seria
 
 WORLD. world.latest_observations(); world.observation(observation_id=...) -> RGB, depth, projection,
 calibration and state. world.robot(); world.observation_status(); world.clock();
+display(observation) shows clean RGB; np.asarray(observation['rgb']) returns its HxWx3 uint8 pixels.
+Image wire payloads also remain displayable and source metadata is retained. Do not cast the whole observation dict.
 world.query(kind='Measurement'|'ObjectHypothesis'|'SearchRecord'|'ActionRecord'|'PlanRecord',record_id=...);
 world.get_hypothesis(name=...); world.execution(round_number=...) -> prior code and complete result.
+query/get_hypothesis ALWAYS return a LIST, including record_id queries: rows=world.query(...);
+record=rows[0] if rows else None; then record['payload']. They never return one dict directly.
 world.append(kind=...,payload={...},observation_ids=[...],supersedes=old_integer_id) returns id/record_id,
 payload and observation_ids. world.reject(record_id=...,reason=...). Raw records remain queryable.
 ObjectHypothesis includes name, object, part, uncertainties and visible supporting/counterevidence.
@@ -127,6 +133,9 @@ is not its control lever; depth and a fitted normal cannot establish identity or
 Unknown identity/ownership: do not bind. Inspect the parent object AND candidate part together.
 perception.inspect_target(region_id=...,parent_box=[original pixel xyxy],position=[...]) displays
 actual mask with parent context and point projection. display it before binding.
+The latest visual-review cell defines the active mask set. To compare masks, display them
+together in one cell. An older region requires explicit redisplay before binding; its record
+remains queryable but an old "seen before" does not authorize an unseen current selection.
 perception.diagnose(region_id=...,position=[...]) returns structured projection flags.
 perception.measure returns matching points and source_pixels arrays. Use numpy to project/filter
 supported points; the centroid can land in a hole. Never guess world coordinates to bypass a fault.
@@ -323,6 +332,10 @@ def run_coding(harness, api, final, path):
                 break
             if harness.localization_only and result['ok'] and not missing:
                 final['status']='localization_stage_verified'
+                break
+            if result['ok'] and isinstance(reply.get('stop_reason'),str) and reply['stop_reason'].strip():
+                final.update(status='agent_stopped_unverified',stop_reason=reply['stop_reason'][:1200],
+                    unresolved_requirements=missing)
                 break
             if reply.get('finish') and result['ok'] and not missing:
                 final['status'] = 'agent_finished_unverified'

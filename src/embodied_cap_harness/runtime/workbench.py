@@ -672,7 +672,7 @@ class Workbench:
                         thumb=Image.fromarray(preview);thumb.thumbnail((296,200))
                         x,y=(i%4)*300,(i//4)*230
                         sheet.paste(thumb,(x,y+25));draw.text((x+3,y+3),f'candidate {i}; score={float(score):.3f}',fill='white')
-                    result['candidate_gallery']=image_payload(sheet)
+                    result['candidate_gallery']=dict(image_payload(sheet),kind='candidate_gallery')
                 self.cache[key] = result
                 return result
             if method == 'measure':

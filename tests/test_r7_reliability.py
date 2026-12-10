@@ -81,8 +81,42 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(trace['visible_region_ids'],['r'])
         self.assertEqual(feedback['stdout'],'dense numeric output '*900)
 
+    def test_budget_fallback_omits_alternatives_but_keeps_selected_mask_and_parent(self):
+        def img(url):return dict(type='image_url',image_url={'url':url})
+        archive=[dict(role='system',content='s'*20000),dict(role='user',content='task'),
+            dict(role='user',content=[dict(type='text',text=json.dumps({'ok':True,'displayed_region_ids':['r']})),
+                img('selected-mask'),img('parent-context'),
+                dict(type='text',text=json.dumps({'image_evidence_kind':'candidate_gallery'})),img('alternatives')]),
+            dict(role='user',content=[dict(type='text',text='{"task":"current"}'),img('current-camera')])]
+        projected,trace=project_messages(archive)
+        urls=[p['image_url']['url'] for m in projected if isinstance(m['content'],list) for p in m['content'] if p['type']=='image_url']
+        self.assertEqual(set(urls),{'selected-mask','parent-context','current-camera'})
+        self.assertEqual(trace['optional_candidate_galleries_omitted'],1)
+        self.assertEqual(trace['visible_region_ids'],['r'])
+        self.assertLess(trace['estimated_tokens'],30000)
+        self.assertEqual(archive[2]['content'][-1]['image_url']['url'],'alternatives')
+
+    def test_latest_code_precedes_its_pinned_execution_feedback_on_actual_projection(self):
+        archive=[dict(role='system',content='rules'),dict(role='user',content='task'),
+            dict(role='user',content=[dict(type='text',text='{"task":"old"}')]),
+            dict(role='assistant',content='executed crop code'),
+            dict(role='user',content=[dict(type='text',text='{"ok":true,"stdout":"crop executed"}'),
+                dict(type='image_url',image_url={'url':'crop-result'})]),
+            dict(role='user',content=[dict(type='text',text='{"task":"current"}')])]
+        projected,trace=project_messages(archive)
+        code=next(i for i,m in enumerate(projected) if m['content']=='executed crop code')
+        feedback=next(i for i,m in enumerate(projected) if isinstance(m['content'],list) and 'crop executed' in m['content'][0].get('text',''))
+        self.assertLess(code,feedback)
+        self.assertEqual(projected[-1]['content'][0]['text'],'{"task":"current"}')
+
 
 class RetryTests(unittest.TestCase):
+    def test_transport_classification_separates_dns_connection_and_read(self):
+        from embodied_cap_harness.runtime.model_client import transport_failure
+        self.assertEqual(transport_failure(requests.ConnectionError('NameResolutionError: getaddrinfo failed')),'dns_failure')
+        self.assertEqual(transport_failure(requests.ConnectionError('connection reset')),'connection_error')
+        self.assertEqual(transport_failure(requests.ConnectTimeout('deadline')),'connect_timeout')
+        self.assertEqual(transport_failure(requests.ReadTimeout('deadline')),'read_timeout')
     def response(self,status=200):
         r=requests.Response();r.status_code=status;r._content=b'{"choices":[{"message":{"content":"code"}}],"usage":{"prompt_tokens":2}}';return r
     def test_first_success_and_transient_recovery(self):

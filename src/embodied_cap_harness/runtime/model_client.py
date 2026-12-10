@@ -4,6 +4,17 @@ import requests
 from .command_executor import command_checkpoint
 
 
+def transport_failure(error):
+    if isinstance(error,requests.ReadTimeout):return 'read_timeout'
+    if isinstance(error,requests.ConnectTimeout):return 'connect_timeout'
+    # Classify nested urllib3/OS DNS causes without logging request contents.
+    detail=str(error).lower()
+    if any(term in detail for term in ('nameresolutionerror','getaddrinfo','name or service not known',
+                                      'temporary failure in name resolution','nodename nor servname')):
+        return 'dns_failure'
+    return 'connection_error' if isinstance(error,requests.ConnectionError) else 'timeout'
+
+
 def complete(endpoint,key,payload,attempts,*,post=None,sleep=time.sleep,checkpoint=command_checkpoint):
     post=post or requests.post
     for attempt in range(4):
@@ -20,7 +31,7 @@ def complete(endpoint,key,payload,attempts,*,post=None,sleep=time.sleep,checkpoi
                 entry.update(outcome='received',usage=body.get('usage'))
                 return body
         except (requests.ConnectionError,requests.Timeout) as error:
-            entry.update(outcome='read_timeout' if isinstance(error,requests.ReadTimeout) else 'connection_or_timeout',error_type=type(error).__name__)
+            entry.update(outcome=transport_failure(error),error_type=type(error).__name__)
             if attempt==3:raise
         except BaseException:
             entry['outcome']='terminal_error';raise

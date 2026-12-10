@@ -96,16 +96,20 @@ def project_messages(archive):
                 if len(value.get('error') or '')>1600:value['error']=value['error'][-1600:]
                 part['text']=json.dumps(value)
         return copy
-    for i in selected:keep.append(feedback_message(archive[i]))
+    indexed=[(i,feedback_message(archive[i])) for i in selected]
     # Recent actual output, not an unbounded history of duplicate snapshots.
-    recent=archive[max(2,current-2):current]
-    for m in recent:
-        if m in [archive[i] for i in selected]:continue
+    recent_start=max(2,current-2)
+    recent=archive[recent_start:current]
+    for i,m in enumerate(recent,recent_start):
+        if i in selected:continue
         c=deepcopy(m)
         if isinstance(c.get('content'),list):
             c['content']=[dict(p,text=p['text'][:3500]+' [full output: world.execution]')
                 if p.get('type')=='text' and len(p['text'])>3500 else p for p in c['content']]
-        keep.append(c)
+        indexed.append((i,c))
+    # A code cell must precede its execution feedback. Pinning images must not
+    # move the latest feedback before the assistant request which produced it.
+    keep.extend(message for i,message in sorted(indexed,key=lambda pair:pair[0]))
     keep.append(deepcopy(archive[current]))
     # An identical candidate gallery need not be included twice. Keep all
     # current camera entries and all distinct masks/region metadata.
@@ -122,9 +126,33 @@ def project_messages(archive):
                 filtered.append(p)
             m['content']=filtered
     estimate=estimate_tokens(keep)
+    omitted_galleries=0
     if estimate['estimated_tokens']>30000:
         # Omit only optional prior code/output; pinned visual evidence remains.
         keep=[keep[0],keep[1]]+[feedback_message(archive[i]) for i in selected]+[keep[-1]]
+        current_payload=json.loads(keep[-1]['content'][0]['text'])
+        cells=current_payload.get('recent_python_cells',[])
+        for cell in cells:
+            cell.pop('code',None);cell.pop('stdout',None)
+            cell['full_cell_query']={'round_number':cell['round'],'method':'world.execution'}
+        current_payload['projection_omissions']='Older cell source/stdout omitted; status, intent and evidence progress retained. Query world.execution.'
+        keep[-1]['content'][0]['text']=json.dumps(current_payload)
+        # Alternative galleries are queryable analysis detail. Selected actual
+        # masks and parent context remain pinned and unchanged.
+        for message in keep[2:-1]:
+            parts=message.get('content',[]);filtered=[];skip_gallery=False
+            for part in parts:
+                if part.get('type')=='text':
+                    try:meta=json.loads(part['text'])
+                    except (ValueError,TypeError):meta={}
+                    skip_gallery=isinstance(meta,dict) and meta.get('image_evidence_kind')=='candidate_gallery'
+                    if skip_gallery:
+                        filtered.append(dict(type='text',text='Alternative candidate gallery omitted for budget; full image in world.execution. Selected mask/parent retained.'))
+                        continue
+                if skip_gallery and part.get('type')=='image_url':
+                    omitted_galleries+=1;skip_gallery=False;continue
+                filtered.append(part)
+            message['content']=filtered
         estimate=estimate_tokens(keep)
     chars=sum(len(json.dumps(m,ensure_ascii=False)) for m in keep if isinstance(m.get('content'),str))
     chars+=sum(len(p.get('text','')) for m in keep if isinstance(m.get('content'),list) for p in m['content'])
@@ -135,6 +163,7 @@ def project_messages(archive):
         old=json.loads(archive[i]['content'][0]['text'])
         historical.update(r['id'] for key in ('execution_history','measurements','target_hypotheses','search_memory','stage_plans') for r in old.get(key,[]))
     return keep,dict(rebuilt=True,archive_messages=len(archive),projected_messages=len(keep),**estimate,
+        optional_candidate_galleries_omitted=omitted_galleries,
         pinned_feedback_indices=selected,visible_region_ids=[r for i in selected for r in regions.get(i,[])],retained_context_index=current,text_characters=chars,
         retained_record_ids=sorted(retained),omitted_archived_record_ids=sorted(historical-retained),
         omission_reason='replaced repeated snapshots with current source-linked summaries; full archive unchanged',

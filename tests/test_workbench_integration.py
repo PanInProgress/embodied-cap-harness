@@ -174,7 +174,8 @@ class WorkbenchIntegration(unittest.TestCase):
             self.assertTrue(all(r['code_ok'] for r in final['rounds']))
             image_messages = [m for m in calls[1] if isinstance(m.get('content'),list)
                 and any(p.get('type')=='image_url' for p in m['content'])]
-            self.assertGreaterEqual(len(image_messages),3)
+            # Turn 1 initial observation + turn 1 displayed crop; unchanged turn 2 skips duplicate raw RGB.
+            self.assertEqual(len(image_messages),2)
 
     def test_remote_records_pixels_and_persistence(self):
         world = WorldService()

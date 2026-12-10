@@ -421,7 +421,22 @@ class Workbench:
                 if projection[2]<=0:raise ValueError('interaction position behind source camera')
                 u,v=np.rint(projection[:2]/projection[2]).astype(int);height,width=mask.shape
                 if not (0<=u<width and 0<=v<height and mask[v,u] and not f.self_mask[v,u] and not f.uncertain_mask[v,u]):
-                    raise ValueError('interaction point must project inside clean source part mask')
+                    if not (0<=u<width and 0<=v<height):fail_kind='outside_image'
+                    elif not mask[v,u]:fail_kind='outside_mask'
+                    elif f.self_mask[v,u]:fail_kind='robot_self_mask'
+                    else:fail_kind='uncertain_boundary'
+                    clean=mask & ~f.self_mask & ~f.uncertain_mask
+                    cy,cx=np.where(clean)
+                    bbox=[int(cx.min()),int(cy.min()),int(cx.max()),int(cy.max())] if len(cx) else None
+                    hint=''
+                    if cloud['points']:
+                        pts=np.asarray(cloud['points'])
+                        nearest=float(np.min(np.linalg.norm(pts-position,axis=1)))
+                        hint=f', nearest_clean_point_dist_m={nearest:.4f}'
+                    raise ValueError(
+                        f'interaction point must project inside clean source part mask '
+                        f'(reason={fail_kind}, projected_uv=[{int(u)},{int(v)}], clean_mask_bbox={bbox}{hint}; '
+                        f'select a point from measure()["points"] that projects inside the clean mask or refine the mask)')
                 # A point in front of a measured surface is inconsistent, not
                 # merely occluded. Also reject tiny far-view masks with zero
                 # independent multi-view depth confirmation. Do both before creating any target record.
@@ -564,9 +579,20 @@ class Workbench:
                 record = records.append('Measurement', dict(method='sam3_box', box=box.tolist(),
                     candidate_index=index,candidate_count=len(masks),score=float(scores[index]),
                     coordinate_transform=coordinates,region_id=uid, semantic_identity='unverified', model_version='sam3_box_v1'), [f.observation_id])
+                my,mx=np.where(mask)
+                mask_bbox=[int(mx.min()),int(my.min()),int(mx.max()),int(my.max())] if len(mx) else None
+                clipped_edges=[]
+                if mask_bbox is not None:
+                    bx1,by1,bx2,by2=box.tolist()
+                    if bx1>1 and mask_bbox[0]<=bx1+1:clipped_edges.append('left')
+                    if bx2<w-2 and mask_bbox[2]>=bx2-1:clipped_edges.append('right')
+                    if by1>1 and mask_bbox[1]<=by1+1:clipped_edges.append('top')
+                    if by2<h-2 and mask_bbox[3]>=by2-1:clipped_edges.append('bottom')
                 result = dict(region_id=uid, record_id=record['id'], overlay=dict(image_payload(overlay),region_id=uid),
                               detail=dict(region_detail(f.rgb,overlay,box),region_id=uid,observation_id=f.observation_id),
                               mask_quality=dict(area_pixels=int(mask.sum()),
+                                  mask_bbox_pixels=mask_bbox,
+                                  touches_prompt_box_edges=clipped_edges,
                                   self_overlap_fraction=float((mask&f.self_mask).sum()/max(1,mask.sum())),
                                   uncertain_fraction=float((mask&f.uncertain_mask).sum()/max(1,mask.sum())),
                                   touches_image_edge=bool(mask[0].any() or mask[-1].any() or mask[:,0].any() or mask[:,-1].any())),

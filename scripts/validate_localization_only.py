@@ -12,6 +12,11 @@ import sys
 TASKS = ['CloseDrawer', 'OpenMicrowave', 'TurnOnSinkFaucet']
 
 
+def rendering_failure(error):
+    return any(marker in str(error) for marker in (
+        'Cannot initialize a EGL device display','EGL_BAD_DISPLAY','EGL_NOT_INITIALIZED'))
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--tasks',nargs='+',choices=TASKS,default=TASKS)
@@ -23,8 +28,9 @@ def main():
     args=parser.parse_args()
     if args.key_stdin:
         os.environ['DASHSCOPE_API_KEY']=sys.stdin.readline().strip()
-    if not os.environ.get('DASHSCOPE_API_KEY') and not os.environ.get('HARNESS_MODEL_MAILBOX'):
-        raise SystemExit('model key unavailable')
+    if not os.environ.get('HARNESS_MODEL_MAILBOX'):
+        from embodied_cap_harness.runtime.credentials import model_key
+        model_key() # also supports explicitly authorized stdin/process-memory scope
     from embodied_cap_harness.runtime.harness import Harness
     reports=[]
     if not 1<=args.repeats<=10:raise SystemExit('repeats must be 1..10')
@@ -59,6 +65,8 @@ def main():
         temporary=Path(args.output)/'latest_summary.tmp'
         temporary.write_text(json.dumps(reports,ensure_ascii=False,indent=2),encoding='utf8')
         temporary.replace(Path(args.output)/'latest_summary.json')
+        if report.get('program_status')=='interrupted' and rendering_failure(report.get('error','')):
+            raise SystemExit('rendering backend initialization failed; preserve evidence and stop batch')
         if report.get('program_status')=='interrupted' and 'local_model_relay' in report.get('error',''):
             raise SystemExit('model transport interrupted; preserve evidence, never replay actions')
     Path(args.output).mkdir(parents=True,exist_ok=True)

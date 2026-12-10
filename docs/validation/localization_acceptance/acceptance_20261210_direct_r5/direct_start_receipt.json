@@ -1,0 +1,6 @@
+{
+  "pid": 288617,
+  "transport": "cloud_direct",
+  "credential_mode": "stdin_process_memory",
+  "output": "outputs/localization"
+}

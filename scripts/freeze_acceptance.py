@@ -20,8 +20,9 @@ def main():
         model='qwen3.8-flash',enable_thinking=False,max_tokens=6000,scope='localization_only',
         independent_review_required=True,contact_requires_all_nine_localizations=True)
     config.update(camera_size=[640,480],sam_checkpoint_name='sam3.pt',sam_worker_environment='hexa',
-        environment_versions_required=True,model_transport='stream_ssh',
-        model_wait_seconds=600,policy_cell_seconds=900,
+        environment_versions_required=True,model_transport='cloud_direct',
+        entrypoint='scripts/run_cloud_direct.py',credential_mode='stdin_process_memory',
+        model_http_timeout_seconds=[10,120],policy_cell_seconds=900,
         geometry_parameters='versioned in geometry_workbench.py and workbench.py')
     fingerprint=hashlib.sha256(json.dumps(dict(files=hashes,config=config),sort_keys=True).encode()).hexdigest()
     manifest=out/'freeze.json';manifest.write_text(json.dumps(dict(fingerprint=fingerprint,files=hashes,config=config),indent=2))

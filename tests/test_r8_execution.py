@@ -12,6 +12,38 @@ from embodied_cap_harness.world.world_types import Observation
 
 
 class R8ExecutionTests(unittest.TestCase):
+    def test_real_resolution_mask_derivation_passes_existing_http_request_limit(self):
+        with tempfile.TemporaryDirectory() as root:
+            w=WorldService();shape=(480,640)
+            f=Observation('full','head',0,0.,np.full(shape,np.nan),np.eye(4),
+                np.zeros(shape,bool),np.zeros(shape,bool),np.zeros((*shape,3),np.uint8))
+            w.ingest([f]);b=Workbench(SimpleNamespace(world=w),root)
+            b.regions['r']=(f,np.ones(shape,bool))
+            w.episode_records.append('Measurement',{'method':'sam3_box','region_id':'r'},['full'])
+            session=CodingSession(b.handle)
+            try:
+                result=session.execute("r=perception.region(region_id='r'); m=r['mask'].copy(); m[240:]=False; d=perception.derive_region(source_region_id='r',mask=m,derivation_method='observed half test',reason='transport validation',purpose='coarse localization',claimed_extent='partial_visible_part'); q=perception.region(region_id=d['region_id']); print(q['mask'].shape, q['mask'].sum(), r['mask'].sum())")
+                self.assertTrue(result['ok'],result.get('error'));self.assertIn('153600 307200',result['stdout'])
+                self.assertEqual(w.episode_records.query('Measurement')[-1]['payload']['retained_fraction'],.5)
+            finally:session.close()
+
+    def test_mask_wire_rejects_wrong_dimensions_corrupt_data_and_integer_masks(self):
+        from embodied_cap_harness.runtime.mask_wire import pack_mask,unpack_mask
+        sample=(np.indices((9,13)).sum(axis=0)%3==0)
+        wire=pack_mask(sample);np.testing.assert_array_equal(unpack_mask(wire,sample.shape),sample)
+        with self.assertRaises(ValueError):unpack_mask(wire,(13,9))
+        with self.assertRaises(ValueError):unpack_mask(dict(wire,data='!'+wire['data'][1:]),sample.shape)
+        with self.assertRaises(ValueError):pack_mask(np.ones((9,13),int))
+        self.assertLess(len(json.dumps(pack_mask(np.ones((480,640),bool)))),100_000)
+
+    def test_pixel_conversion_returns_metadata_and_explicit_box_works_over_http(self):
+        with tempfile.TemporaryDirectory() as root:
+            w,b=self.setup_workbench(root);session=CodingSession(b.handle)
+            try:
+                result=session.execute("coords=perception.to_pixels(observation_id='now',box=[0,0,999,999],coordinate_space='normalized_999'); crop=perception.crop(observation_id='now',box=coords['box'],coordinate_space='original_pixels'); print(isinstance(coords,dict),crop['original_size'])")
+                self.assertTrue(result['ok'],result.get('error'));self.assertIn('True [8, 8]',result['stdout'])
+            finally:session.close()
+
     def test_sam_box_uses_instance_predictor_with_original_pixel_coordinates(self):
         from embodied_cap_harness.workers.sam3_box_infer import predict_boxes
         calls=[];state={'frame':'unmodified'}

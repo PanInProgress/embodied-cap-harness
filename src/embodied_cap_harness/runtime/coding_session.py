@@ -122,7 +122,9 @@ def main():
             if method not in Workbench.METHODS[self.domain]:
                 raise AttributeError('unsupported '+self.domain+'.'+method+'; available: '+', '.join(Workbench.METHODS[self.domain]))
             def call(**kwargs):
-                if method=='derive_region' and isinstance(kwargs.get('mask'),np.ndarray):kwargs['mask']=kwargs['mask'].tolist()
+                if self.domain=='perception' and method=='derive_region':
+                    from embodied_cap_harness.runtime.mask_wire import pack_mask
+                    kwargs['mask']=pack_mask(kwargs.get('mask'))
                 value=api.workbench(domain=self.domain, method=method, **kwargs)
                 if self.domain=='perception' and method=='region':
                     for field in ('mask','support_mask'):

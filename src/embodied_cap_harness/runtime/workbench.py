@@ -369,7 +369,8 @@ class Workbench:
                         lineage=source['payload'],meaning='part_mask is a claim; support_mask only filters known invalid geometric support; neither proves identity')
                 if not source['valid'] or not current:
                     raise fault('region_stale_or_rejected','current valid parent region required',source_record_id=source['id'],current=current,invalid_reason=source.get('invalid_reason'))
-                derived=np.asarray(kw.get('mask'))
+                from .mask_wire import unpack_mask
+                derived=unpack_mask(kw['mask'],mask.shape) if isinstance(kw.get('mask'),dict) else np.asarray(kw.get('mask'))
                 if derived.dtype!=np.bool_ or derived.shape!=mask.shape or int(derived.sum())<20:
                     raise ValueError('derived mask must be boolean, source-sized, with at least 20 supported pixels; this minimum is not semantic coverage certification')
                 if (derived&~mask).any():raise ValueError('derived subset cannot invent pixels outside its source region; obtain a new segmentation instead')

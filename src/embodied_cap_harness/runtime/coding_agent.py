@@ -65,6 +65,8 @@ Do not repeatedly segment the same occluded background. Crops are not new physic
 
 IMAGES. Qwen grounding uses [0,999], NOT pixels. Explicitly convert:
 perception.to_pixels(observation_id=...,box=[x1,y1,x2,y2],coordinate_space='normalized_999').
+This returns a coordinate-description DICT: coords=perception.to_pixels(...); pixel_box=coords['box'].
+Pass pixel_box (a list), never the whole coords dict, to crop/segment.
 perception.crop(observation_id=...,box=[...],scale=1..4,coordinate_space='original_pixels').
 Crop output includes original_box,image_size,pixel_to_original affine. Never use crop-local
 coordinates as original coordinates. Keep clean raw RGB accessible; overlays are additional evidence.

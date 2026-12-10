@@ -70,7 +70,7 @@ def semantics_supported(record):
     """A contextual mask acknowledgement is evidence, not simulator truth."""
     evidence=record.get('semantic_evidence',{})
     review=evidence.get('review',{})
-    return (evidence.get('source')=='contextual_mask_review' and evidence.get('revoked') is not True
+    return (evidence.get('source') in {'contextual_mask_review','workbench_mask_review'} and evidence.get('revoked') is not True
         and evidence.get('observation_id')==record.get('observation_id')
         and bool(evidence.get('goal_id')) and type(evidence.get('goal_revision')) is int
         and review.get('verdict')=='accepted' and bool(review.get('evidence'))

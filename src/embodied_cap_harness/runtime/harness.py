@@ -1333,6 +1333,9 @@ class Harness:
         api.execution_episode_id = path.name
         api.execution_journal = ExecutionJournal(path / 'execution.sqlite3', path.name)
         ctx.step_count=initial_step
+        agent_mode=os.environ.get('HARNESS_AGENT_MODE', 'coding')
+        if agent_mode not in {'coding','legacy'}:
+            raise ValueError('HARNESS_AGENT_MODE must be coding or legacy')
         def refresh_target_candidates(part):
             from embodied_cap_harness.world.world_parts import PartHandle,MeasuredPartHandle
             ref=api.active_target_refs.get(part.part_id)
@@ -1353,6 +1356,9 @@ class Harness:
             api.unknown_paths.update(paths)
         api.refresh_target_candidates = refresh_target_candidates
         api.frame_count = lambda: self.frame_count
+        if agent_mode == 'coding':
+            from embodied_cap_harness.runtime.coding_agent import run_coding
+            return run_coding(self, api, final, path)
         failure = ""
         previous_plan = None
         graph = TaskGraph(localization_only=self.localization_only) if self.node_harness else None

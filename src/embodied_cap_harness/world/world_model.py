@@ -37,9 +37,35 @@ class WorldService(WorldQueries,WorldMemory):
         self.archive_all=archive_all;self.max_keyframes=max_keyframes
         self._init_memory()
         self.target_measurements={};self._next_measurement=0
+        self._subgoal_machines={}
+        from embodied_cap_harness.world.episode_records import EpisodeRecords
+        self.episode_records=EpisodeRecords(lambda oid:oid in self._observations)
         self.semantic_query_history=[]
         self._snapshot_cache=None;self._corridor_cache={}
         self.performance={'snapshot_builds':0,'snapshot_hits':0,'corridor_hits':0,'association_updates':0}
+
+    def latest_observations(self):
+        """Immutable current synchronized frames; historical frames stay historical."""
+        with self._lock:return tuple(self._current)
+
+    def register_subgoal(self,subgoal_id,*,goal,states,initial,transitions,terminal=()):
+        from embodied_cap_harness.planning.subgoal_machine import SubgoalMachine
+        with self._lock:
+            if not subgoal_id or subgoal_id in self._subgoal_machines:
+                raise ValueError('subgoal ID must be nonempty and unique')
+            machine=SubgoalMachine(goal,states,initial,transitions,terminal)
+            self._subgoal_machines[subgoal_id]=machine
+            return machine.snapshot()
+
+    def advance_subgoal(self,subgoal_id,event,verdict,evidence_ids=(),*,reason):
+        with self._lock:
+            return self._subgoal_machines[subgoal_id].advance(
+                event,verdict,evidence_ids,reason=reason,
+                evidence_check=lambda oid:oid in self._observations)
+
+    def subgoal_records(self):
+        with self._lock:
+            return {key:machine.snapshot() for key,machine in self._subgoal_machines.items()}
 
     def record_semantic_proposals(self,frame,records):
         with self._lock:
@@ -107,6 +133,9 @@ class WorldService(WorldQueries,WorldMemory):
     def _archive(self,frame):
         record=dict(observation_id=frame.observation_id,camera_id=frame.camera_id,step=frame.step,
             timestamp=frame.timestamp,calibration_revision=frame.calibration_revision)
+        synchronized=(self._robot is not None and self._robot.step==frame.step
+                      and self._robot.timestamp==frame.timestamp)
+        record['robot_state']=asdict(self._robot) if synchronized else None
         if self.evidence_root and self.archive_all:
             folder=self.evidence_root/'observations';folder.mkdir(parents=True,exist_ok=True)
             name=hashlib.sha256(frame.observation_id.encode()).hexdigest()+'.npz'
@@ -510,7 +539,8 @@ class WorldService(WorldQueries,WorldMemory):
         root=Path(directory or self.evidence_root);root.mkdir(parents=True,exist_ok=True)
         import shutil
         snap=snapshot or self.snapshot();observations=[]
-        retained={f.observation_id:f for f in (*snap.keyframes,*snap.current)}
+        retained=dict(self._raw)
+        retained.update({f.observation_id:f for f in (*snap.keyframes,*snap.current)})
         import os
         shared=(self.evidence_root/'keyframe_blobs') if self.evidence_root else (root.parent/'world_keyframe_blobs')
         shared.mkdir(parents=True,exist_ok=True)
@@ -540,6 +570,8 @@ class WorldService(WorldQueries,WorldMemory):
         payload['target_measurements']=list(self.target_measurements.values())
         payload['semantic_query_history']=self.semantic_query_history
         payload['next_measurement']=self._next_measurement
+        payload['episode_records']=dict(rows=self.episode_records.rows,
+            invalid=self.episode_records.invalid, rejected=list(self.episode_records.rejected))
         (root/'world_graph.json').write_text(json.dumps(self.world_graph()),encoding='utf8')
         surfaces=list(snap.surfaces.values())
         width=max([1]+[len(oid) for s in surfaces for oid in s.support_ids[-4:]])
@@ -599,6 +631,10 @@ class WorldService(WorldQueries,WorldMemory):
         world.target_measurements={r['target_ref']:r for r in data.get('target_measurements',[])}
         world.semantic_query_history=data.get('semantic_query_history',[])
         world._next_measurement=data.get('next_measurement',0)
+        episode=data.get('episode_records',{})
+        world.episode_records.rows=episode.get('rows',[])
+        world.episode_records.invalid={int(k):v for k,v in episode.get('invalid',{}).items()}
+        world.episode_records.rejected=set(episode.get('rejected',[]))
         world._keyframes={oid:frames[oid] for oid in data['keyframes']};world._current=tuple(frames[oid] for oid in data['current'])
         for s in world._surfaces.values():world._cells[tuple(np.floor(np.asarray(s.position)/world.resolution).astype(int))].append(s.surface_id)
         world._next_surface=max(world._surfaces,default=0)+1;world._next_entity=max(world._entities,default=0)+1;world._next_part=max(world._parts,default=0)+1

@@ -17,16 +17,18 @@ def main():
     parser.add_argument('--tasks',nargs='+',choices=TASKS,default=TASKS)
     parser.add_argument('--seed',type=int,default=3)
     parser.add_argument('--rounds',type=int,default=8)
+    parser.add_argument('--repeats',type=int,default=1)
     parser.add_argument('--output',default='outputs/contextual_localization')
     parser.add_argument('--key-stdin',action='store_true')
     args=parser.parse_args()
     if args.key_stdin:
         os.environ['DASHSCOPE_API_KEY']=sys.stdin.readline().strip()
-    if not os.environ.get('DASHSCOPE_API_KEY'):
+    if not os.environ.get('DASHSCOPE_API_KEY') and not os.environ.get('HARNESS_MODEL_MAILBOX'):
         raise SystemExit('model key unavailable')
     from embodied_cap_harness.runtime.harness import Harness
     reports=[]
-    for task in args.tasks:
+    if not 1<=args.repeats<=10:raise SystemExit('repeats must be 1..10')
+    for repeat,task in ((r,t) for r in range(1,args.repeats+1) for t in args.tasks):
         # Read the benchmark's language after reset. No object IDs/poses are supplied.
         h=Harness(task,'Use the episode instruction to identify the current interaction target.',
             seed=args.seed,max_rounds=args.rounds,out_root=args.output,localization_only=True,
@@ -35,9 +37,30 @@ def main():
         h.initial_task_nodes=[dict(id='locate_target',type='locate',
             goal='Use the episode instruction and observations to identify and localize the currently needed object and interaction part.',
             depends_on=[],inputs={},outputs=['target_ref'],acceptance=dict(kind='target_localized',require_3d=True))]
-        result=h.run()
-        reports.append(dict(task=task,run_dir=h.run_dir,localization_passed=result.get('localization_passed',False),
-                            rounds=len(result['rounds']),scope=result['scope']))
+        try:
+            result=h.run()
+            report=dict(task=task,repeat=repeat,run_dir=h.run_dir,
+                program_status=result.get('status'),agent_binding_exists=False,
+                independent_localization_passed=None,localization_passed=False,
+                rounds=len(result['rounds']),scope=result['scope'])
+            checkpoint=Path(h.run_dir)/'world/world.json'
+            if checkpoint.exists():
+                state=json.loads(checkpoint.read_text())
+                report['agent_binding_exists']=any(t.get('semantic_evidence',{}).get('source')=='workbench_mask_review'
+                    and not t.get('semantic_evidence',{}).get('revoked') for t in state.get('target_measurements',[]))
+        except Exception as error:
+            report=dict(task=task,repeat=repeat,run_dir=h.run_dir,program_status='interrupted',
+                error=type(error).__name__+': '+str(error),independent_localization_passed=None,localization_passed=False)
+        finally:
+            try:h.env.close()
+            except Exception:pass
+        reports.append(report)
+        Path(args.output).mkdir(parents=True,exist_ok=True)
+        temporary=Path(args.output)/'latest_summary.tmp'
+        temporary.write_text(json.dumps(reports,ensure_ascii=False,indent=2),encoding='utf8')
+        temporary.replace(Path(args.output)/'latest_summary.json')
+        if report.get('program_status')=='interrupted' and 'local_model_relay' in report.get('error',''):
+            raise SystemExit('model transport interrupted; preserve evidence, never replay actions')
     Path(args.output).mkdir(parents=True,exist_ok=True)
     (Path(args.output)/'latest_summary.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(reports),flush=True)

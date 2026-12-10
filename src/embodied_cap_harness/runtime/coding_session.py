@@ -1,0 +1,171 @@
+"""Persistent Python worker with explicit displays and HTTP-only robot access.
+
+Process separation is not an OS security sandbox. No model credentials are sent.
+"""
+import json
+import os
+from pathlib import Path
+import queue
+import subprocess
+import sys
+import threading
+import time
+
+
+class CodingSession:
+    def __init__(self, handler, seconds=60, journal=None):
+        from embodied_cap_harness.runtime.http_service import ExecutionHTTPService
+        self.service = ExecutionHTTPService(handler,journal)
+        self.seconds = seconds
+        self.responses = queue.Queue()
+        env = {k: os.environ[k] for k in ('PATH', 'SYSTEMROOT', 'WINDIR', 'LANG') if k in os.environ}
+        env.update(PYTHONPATH=str(Path(__file__).resolve().parents[2]), PYTHONNOUSERSITE='1')
+        self.worker = subprocess.Popen([sys.executable, '-s', '-m', __name__,
+            self.service.url, self.service.token], stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding='utf-8', env=env)
+        def read():
+            for line in self.worker.stdout:
+                self.responses.put(line)
+            self.responses.put(None)
+        self.reader = threading.Thread(target=read, daemon=True)
+        self.reader.start()
+        self.closed = False
+
+    def execute(self, source):
+        if self.closed or self.worker.poll() is not None:
+            raise RuntimeError('coding session closed; do not replay uncertain actions')
+        self.worker.stdin.write(json.dumps({'source': source})+'\n')
+        self.worker.stdin.flush()
+        deadline = time.monotonic()+self.seconds
+        self.service.guard = lambda: time.monotonic() < deadline and self.worker.poll() is None
+        while time.monotonic() < deadline:
+            self.service.pump()
+            try:
+                line = self.responses.get(timeout=.01)
+            except queue.Empty:
+                continue
+            if line is None:
+                self.close()
+                raise RuntimeError('worker exited; action outcomes require review')
+            return json.loads(line)
+        self.service.cancel_active()
+        self.close()
+        raise TimeoutError('coding cell deadline; no automatic replay')
+
+    def close(self):
+        if self.closed:
+            return
+        self.closed = True
+        if self.worker.poll() is None:
+            self.worker.terminate()
+            try:
+                self.worker.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                self.worker.kill()
+                self.worker.wait(timeout=3)
+        self.worker.stdin.close()
+        self.reader.join(timeout=3)
+        self.worker.stdout.close()
+        self.service.close()
+
+
+def main():
+    import base64
+    import contextlib
+    import io
+    import traceback
+    import numpy as np
+    from PIL import Image
+    from embodied_cap_harness.runtime.policy_worker import RemoteAPI
+    from embodied_cap_harness.planning.episode_plan import EpisodePlan, Subgoal
+    from embodied_cap_harness.runtime.python_policy import PublicRecord
+    class ImageResult(PublicRecord):
+        def __repr__(self):
+            summary={k:v for k,v in self.items() if k not in {'rgb','depth','overlay','detail','candidate_gallery','data','points'}}
+            summary['display_hint']='Image not displayed by print(). Call display(result) to inspect actual RGB/masks before review.'
+            return repr(summary)
+    class MeasurementResult(PublicRecord):
+        def __repr__(self):
+            summary={k:v for k,v in self.items() if k!='points'}
+            if 'points' in self:summary['point_count']=len(self['points'])
+            return repr(summary)
+        def get(self,key,default=None):
+            if key not in self:
+                print('Unknown measurement field '+repr(key)+'; available fields: '+', '.join(sorted(self)))
+            return super().get(key,default)
+    from embodied_cap_harness.runtime.workbench import Workbench
+    api = RemoteAPI(sys.argv[1], sys.argv[2],public_operations=Workbench.MOTION_METHODS|{'workbench'})
+    class EvidenceAPI:
+        def __init__(self, domain):
+            self.domain = domain
+        def __getattr__(self, method):
+            from embodied_cap_harness.runtime.workbench import Workbench
+            if method not in Workbench.METHODS[self.domain]:
+                raise AttributeError('unsupported '+self.domain+'.'+method+'; available: '+', '.join(Workbench.METHODS[self.domain]))
+            def call(**kwargs):
+                value=api.workbench(domain=self.domain, method=method, **kwargs)
+                if self.domain=='perception' and method in {'measure','triangulate','intersect_plane'}:
+                    return MeasurementResult(value)
+                if isinstance(value,dict) and (value.get('type')=='image' or 'overlay' in value or 'rgb' in value):
+                    return ImageResult(value)
+                return value
+            return call
+        def __dir__(self):
+            from embodied_cap_harness.runtime.workbench import Workbench
+            return list(Workbench.METHODS[self.domain])
+    displays = []
+    def display(value):
+        if isinstance(value,dict) and value.get('type') == 'image':
+            displays.append(dict(value))
+            metadata={k:v for k,v in value.items() if k not in {'type','mime','data'}}
+            if metadata:displays.append(dict(type='text',text=repr(metadata)))
+            return
+        if isinstance(value,dict) and isinstance(value.get('rgb'),dict):
+            displays.append(dict(value['rgb']))
+            displays.append(dict(type='text',text=repr({k:value[k] for k in
+                ('observation_id','camera_id','step','timestamp','current') if k in value})))
+            return
+        if isinstance(value,dict) and isinstance(value.get('overlay'),dict):
+            displays.append(dict(value['overlay']))
+            if isinstance(value.get('detail'),dict):displays.append(dict(value['detail']))
+            if isinstance(value.get('candidate_gallery'),dict):displays.append(dict(value['candidate_gallery']))
+            displays.append(dict(type='text',text=repr({k:v for k,v in value.items() if k not in {'overlay','detail','candidate_gallery'}})[:12000]))
+            return
+        if isinstance(value,dict):
+            summary={k:v for k,v in value.items() if k not in {'points','depth','mask','rgb'}}
+            if 'points' in value:summary['point_count']=len(value['points'])
+            displays.append(dict(type='text',text=repr(summary)[:12000]))
+            return
+        if isinstance(value, np.ndarray):
+            value = Image.fromarray(value)
+        if isinstance(value, Image.Image):
+            buffer = io.BytesIO()
+            value.save(buffer, format='PNG')
+            displays.append(dict(type='image', mime='image/png', data=base64.b64encode(buffer.getvalue()).decode()))
+        else:
+            displays.append(dict(type='text', text=repr(value)[:12000]))
+    namespace = dict(api=api, np=np, Image=Image, display=display,
+                     world=EvidenceAPI('world'), perception=EvidenceAPI('perception'),
+                     plan=EpisodePlan(clock=lambda: api.workbench(domain='world',method='clock')['timestamp'],
+                         evidence_validator=lambda evidence: api.workbench(domain='world',
+                         method='validate_evidence',evidence=evidence)['valid'],
+                         on_change=lambda snapshot: api.workbench(domain='world',
+                         method='append',kind='PlanRecord',payload=snapshot)),
+                     EpisodePlan=EpisodePlan, Subgoal=Subgoal)
+    for line in sys.stdin:
+        displays.clear()
+        output = io.StringIO()
+        try:
+            request = json.loads(line)
+            with contextlib.redirect_stdout(output):
+                exec(compile(request['source'], '<coding-cell>', 'exec'), namespace)
+            response = dict(ok=True, stdout=output.getvalue()[:16000], displays=list(displays))
+        except Exception:
+            response = dict(ok=False, stdout=output.getvalue()[:16000], displays=list(displays), error=traceback.format_exc())
+            response['available_sdk']=['world','perception','api','plan','EpisodePlan','Subgoal','np','Image','display']
+        sys.stdout.write(json.dumps(response)+'\n')
+        sys.stdout.flush()
+
+
+if __name__ == '__main__':
+    main()

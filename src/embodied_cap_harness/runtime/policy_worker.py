@@ -13,8 +13,9 @@ from embodied_cap_harness.runtime.http_service import OPERATIONS
 
 
 class RemoteAPI:
-    def __init__(self, url, token):
+    def __init__(self, url, token, public_operations=None):
         self.url, self.token = url, token
+        self.operations = OPERATIONS if public_operations is None else frozenset(public_operations)
         self.http = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
     def request(self, path, data):
@@ -26,9 +27,13 @@ class RemoteAPI:
         except urllib.error.HTTPError as error:
             raise RuntimeError('HTTP request rejected: ' + error.read().decode(errors='replace')) from None
 
+    def __dir__(self):
+        return sorted(op for op in self.operations if op != 'workbench')
+
     def __getattr__(self, name):
-        if name not in OPERATIONS:
-            raise AttributeError('unsupported_public_api')
+        if name not in self.operations:
+            avail = ', '.join(sorted(op for op in self.operations if op != 'workbench'))
+            raise AttributeError(f'unsupported api.{name}; available: {avail}')
         def call(*args, **kwargs):
             policy_checkpoint()
             rid = uuid4().hex

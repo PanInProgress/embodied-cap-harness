@@ -10,7 +10,7 @@ import time
 from embodied_cap_harness.runtime.execution_journal import encode
 
 
-OPERATIONS = frozenset('move_arm set_eef_orientation set_gripper move_base move_torso compliant_contact verify_effect check_success contact_status observe capture_view search_state find_target resolve_target node_output node_inputs request_target target_result wait_target target_state verify_recovery'.split())
+OPERATIONS = frozenset('workbench move_arm set_eef_orientation set_gripper move_base move_torso compliant_contact verify_effect check_success contact_status observe capture_view search_state find_target resolve_target node_output node_inputs request_target target_result wait_target target_state verify_recovery'.split())
 
 
 class ExecutionHTTPService:

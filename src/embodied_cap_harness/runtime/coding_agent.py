@@ -68,6 +68,10 @@ perception.to_pixels(observation_id=...,box=[x1,y1,x2,y2],coordinate_space='norm
 perception.crop(observation_id=...,box=[...],scale=1..4,coordinate_space='original_pixels').
 Crop output includes original_box,image_size,pixel_to_original affine. Never use crop-local
 coordinates as original coordinates. Keep clean raw RGB accessible; overlays are additional evidence.
+SAM green tint, boxes, labels and colored markers are artificial annotations, never object color
+or identity evidence. Judge material, color and part ownership in the CLEAN RGB panel. Repeated
+identical crops contain no new evidence: inspect missing information and change analysis or physical
+view when necessary; do not spend rounds expecting repeated enlargement to reveal occluded parts.
 perception.segment(observation_id=...,box=[...],label=...,coordinate_space='original_pixels',candidate_index=i).
 SAM uses BOX prompts: label is metadata, not a semantic detector. display(result) shows actual mask,
 parent detail and alternative candidate_gallery. Scores do not prove part identity. Another candidate
@@ -208,6 +212,7 @@ def run_coding(harness, api, final, path):
     messages = [dict(role='system', content=system_prompt),dict(role='user',content=json.dumps(dict(
         task=task_instruction,user_instruction=harness.instruction,scope=final['scope'])))]
     model = getattr(harness, 'coding_model', None) or 'qwen3.8-flash'
+    final['coding_model']=model
     client = getattr(harness, 'coding_model_client', None)
     def request(context=None):
         started=time.monotonic();request_id=__import__('uuid').uuid4().hex
@@ -234,14 +239,22 @@ def run_coding(harness, api, final, path):
         from embodied_cap_harness.runtime.model_client import complete
         payload=dict(model=model,messages=request_messages,max_tokens=6000,
             response_format={'type':'json_object'},enable_thinking=False)
-        body=complete(API,model_key(),payload,final.setdefault('model_attempts',[]))
+        purpose='coding_agent' if context is None else 'neutral_scene_description'
+        entry=dict(request_id=request_id,purpose=purpose,requested_model=model,
+            estimate=trace if context is None else {'estimated_tokens':__import__('embodied_cap_harness.runtime.context_projection',fromlist=['estimate_tokens']).estimate_tokens(request_messages)['estimated_tokens']},
+            status='pending',usage=None,cost='unknown_until_usage')
+        final.setdefault('model_requests',[]).append(entry)
+        try:
+            body=complete(API,model_key(),payload,final.setdefault('model_attempts',[]),request_id=request_id,purpose=purpose)
+        except BaseException as error:
+            entry.update(status='failed',error_type=type(error).__name__,elapsed_seconds=time.monotonic()-started)
+            raise
         usage=body.get('usage') or {}
         final.setdefault('model_usage',[]).append(usage)
         choice=body['choices'][0]
-        final.setdefault('model_requests',[]).append(dict(request_id=request_id,provider_request_id=body.get('id'),
-            purpose='coding_agent' if context is None else 'neutral_scene_description',requested_model=model,reported_model=body.get('model'),
-            estimate=trace if context is None else {'estimated_tokens':__import__('embodied_cap_harness.runtime.context_projection',fromlist=['estimate_tokens']).estimate_tokens(request_messages)['estimated_tokens']},
-            usage=usage,finish_reason=choice.get('finish_reason'),elapsed_seconds=time.monotonic()-started))
+        entry.update(status='received',provider_request_id=body.get('id'),reported_model=body.get('model'),
+            usage=usage,cost='known_from_usage' if usage else 'unknown_until_usage',
+            finish_reason=choice.get('finish_reason'),elapsed_seconds=time.monotonic()-started)
         if usage.get('prompt_tokens',0)>30000:
             raise ContextBudgetExceeded('provider prompt_tokens exceeds frozen 30000 target; response not executed')
         if choice.get('finish_reason')=='length':

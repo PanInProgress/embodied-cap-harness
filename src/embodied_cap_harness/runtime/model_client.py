@@ -15,11 +15,12 @@ def transport_failure(error):
     return 'connection_error' if isinstance(error,requests.ConnectionError) else 'timeout'
 
 
-def complete(endpoint,key,payload,attempts,*,post=None,sleep=time.sleep,checkpoint=command_checkpoint):
+def complete(endpoint,key,payload,attempts,*,post=None,sleep=time.sleep,checkpoint=command_checkpoint,request_id=None,purpose=None):
     post=post or requests.post
     for attempt in range(4):
         checkpoint();started=time.monotonic()
         entry=dict(attempt=attempt+1,outcome='pending',cost='unknown_until_usage')
+        if request_id is not None:entry.update(request_id=request_id,purpose=purpose)
         attempts.append(entry)
         try:
             response=post(endpoint,headers={'Authorization':'Bearer '+key},json=payload,timeout=(10,120))
@@ -28,7 +29,8 @@ def complete(endpoint,key,payload,attempts,*,post=None,sleep=time.sleep,checkpoi
                 entry['outcome']='retryable_http'
             else:
                 response.raise_for_status();body=response.json();checkpoint()
-                entry.update(outcome='received',usage=body.get('usage'))
+                entry.update(outcome='received',usage=body.get('usage'),
+                    cost='known_from_usage' if body.get('usage') else 'unknown_until_usage')
                 return body
         except (requests.ConnectionError,requests.Timeout) as error:
             entry.update(outcome=transport_failure(error),error_type=type(error).__name__)

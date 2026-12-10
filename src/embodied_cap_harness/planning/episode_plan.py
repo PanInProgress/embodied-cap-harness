@@ -54,9 +54,14 @@ class EpisodePlan:
         if _emit and self.on_change is not None:self.on_change(self.snapshot())
 
     def implement(self,uid,state,handler,reason):
+        self._require_subgoal(uid)
         node,record=self.nodes[uid],self.records[uid]
-        if state not in set(node.states)|set(node.terminal) or not callable(handler) or not reason:
-            raise ValueError('known state, callable handler and reason required')
+        if state not in set(node.states)|set(node.terminal):
+            raise fault('unknown_state','known state required',subgoal_id=uid,state=state,
+                states=list(node.states),terminal=list(node.terminal),current=record,allowed=['snapshot','revise'])
+        if not callable(handler) or not reason:
+            raise fault('invalid_state_implementation','callable handler and reason required',subgoal_id=uid,state=state,
+                handler_type=type(handler).__name__,current=record,allowed=['snapshot','implement'])
         if record['status'] in ('completed','failed','cancelled') or node.states.get(state) is not None:
             raise fault('state_already_implemented','use revise() to replace existing or completed strategy',subgoal_id=uid,state=state,current=record,allowed=['snapshot','revise'])
         node.states[state]=handler
@@ -65,8 +70,10 @@ class EpisodePlan:
         if self.on_change is not None:self.on_change(self.snapshot())
 
     def bind_roles(self,uid,roles,reason):
-        if uid not in self.nodes or not isinstance(roles,dict) or not reason:
-            raise ValueError('existing subgoal, roles and evidence-based reason required')
+        self._require_subgoal(uid)
+        if not isinstance(roles,dict) or not reason:
+            raise fault('invalid_role_revision','roles dict and evidence-based reason required',
+                subgoal_id=uid,roles_type=type(roles).__name__,current=self.records[uid],allowed=['snapshot','bind_roles'])
         node=self.nodes[uid]
         node.roles=deepcopy(roles);node.role_revision+=1
         affected={uid}
@@ -78,11 +85,13 @@ class EpisodePlan:
 
     def assessment(self,value):
         if not isinstance(value, dict) or value.get('verdict') not in ('true', 'false', 'unknown'):
-            raise ValueError('condition must return verdict, reason and evidence')
+            raise fault('invalid_condition_result','condition must return verdict, reason and evidence',
+                actual_type=type(value).__name__,expected_verdicts=['true','false','unknown'])
         if not value.get('reason') or not isinstance(value.get('evidence'), list):
-            raise ValueError('condition requires reason and typed evidence list')
+            raise fault('invalid_condition_evidence','condition requires reason and typed evidence list',
+                reason_present=bool(value.get('reason')),evidence_type=type(value.get('evidence')).__name__)
         if value['verdict'] == 'true' and not value['evidence']:
-            raise ValueError('true condition requires evidence')
+            raise fault('invalid_condition_evidence','true condition requires evidence',verdict='true',evidence=[])
         if any(not isinstance(e, dict) or not e.get('kind') or 'value' not in e for e in value['evidence']):
             raise fault('invalid_condition_evidence','evidence requires kind and value',actual=value['evidence'],expected={'kind':'measurement|hypothesis|observation|action|plan','value':'existing typed evidence ID'})
         if self.evidence_validator is not None and value['verdict']=='true':
@@ -104,8 +113,8 @@ class EpisodePlan:
 
     def revise(self, uid, spec, reason):
         """Replace executable strategy; invalidate dependent completion claims."""
-        if uid not in self.nodes or not reason:
-            raise ValueError('existing subgoal and revision reason required')
+        self._require_subgoal(uid)
+        if not reason:raise fault('revision_reason_missing','existing subgoal and revision reason required',subgoal_id=uid,current=self.records[uid])
         old_node, old_record = self.nodes.pop(uid), self.records.pop(uid)
         try:
             self.add(uid, spec, _emit=False)
@@ -129,6 +138,7 @@ class EpisodePlan:
             self.on_change(self.snapshot())
 
     def tick(self, uid, context):
+        self._require_subgoal(uid)
         previous=getattr(self,'_current_uid',None)
         self._current_uid=uid
         try:
@@ -151,7 +161,7 @@ class EpisodePlan:
             self.history.append(dict(id=uid, kind='completion', assessment=assessment))
             return deepcopy(record)
         try:precondition = self.assessment(node.precondition(context))
-        except ValueError as error:raise ValueError(f'{uid}.precondition: {error}; return a verdict/reason/evidence dict, not a bool') from error
+        except ValueError as error:raise contextual_error(error,f'{uid}.precondition') from error
         if precondition['verdict'] != 'true':
             self.history.append(dict(id=uid, kind='precondition', assessment=precondition))
             return dict(record, status='waiting_evidence')
@@ -186,11 +196,17 @@ class EpisodePlan:
         return deepcopy(record)
 
     def cancel(self, uid, reason):
+        self._require_subgoal(uid)
         if not reason:
             raise ValueError('cancellation requires reason')
         self.records[uid]['status'] = 'cancelled'
         self.history.append(dict(id=uid, kind='cancel', reason=reason))
         if self.on_change is not None:self.on_change(self.snapshot())
+
+    def _require_subgoal(self,uid):
+        if uid not in self.nodes:
+            raise fault('unknown_subgoal','existing subgoal required; query plan.snapshot()',
+                subgoal_id=uid,known_subgoals=list(self.nodes),allowed=['snapshot','add'])
 
     def snapshot(self):
         definitions = {uid:dict(goal=n.goal,roles=n.roles,role_revision=n.role_revision,dependencies=n.dependencies,

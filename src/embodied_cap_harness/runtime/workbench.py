@@ -27,7 +27,7 @@ def region_detail(rgb,overlay,box):
         crop=crop.resize((max(1,round(crop.width*scale)),max(1,round(crop.height*scale))),Image.Resampling.NEAREST)
         sheet.paste(crop,(index*400+5,35))
     draw.text((5,5),'RGB context; original xyxy='+str(bounds),fill='white')
-    draw.text((405,5),'SAM context; review only, not pixel input',fill='white')
+    draw.text((405,5),'SAM: green = annotation, NOT object color',fill='white')
     return dict(image_payload(sheet),kind='region_detail',original_box=bounds)
 
 
@@ -46,6 +46,7 @@ class Workbench:
         self.sam_batches = {}
         self.binding_failures={}
         self.current_cell={}
+        self.crop_queries={}
 
     def region_record(self,uid):
         return next((r for r in self.world.episode_records.query('Measurement')
@@ -130,9 +131,16 @@ class Workbench:
                 measured.update(contact_geometry_supported=False,usable_for=['historical_search'])
 
     def _measurement(self,uid):
+        self._check_ledger_id(uid,'record_id')
         row=next((r for r in self.world.episode_records.query('Measurement') if r['id']==uid and r['valid']),None)
         if row is None:raise ValueError('valid measurement record required')
         return row
+
+    @staticmethod
+    def _check_ledger_id(value,field):
+        if type(value) is not int:
+            raise fault('invalid_record_id_type','expected integer ledger record ID; use the returned record id field',
+                field=field,actual_type=type(value).__name__,expected='integer ledger ID, not a record dict or string target_ref')
 
     def _plane_geometry(self,frame,pixel,normal,offset,plane_record_id=None):
         from embodied_cap_harness.perception.geometry_workbench import intersect_plane,mask_cloud,ray,camera_calibration
@@ -242,7 +250,15 @@ class Workbench:
                     current=f.observation_id in {x.observation_id for x in self.world.latest_observations()},
                     height=f.depth.shape[0],width=f.depth.shape[1],**camera_calibration(f))
             if method == 'query':
+                unsupported=sorted(set(kw)-{'kind','record_id'})
+                if unsupported:raise fault('unsupported_query_filter','world.query supports kind and record_id only',unsupported=unsupported,supported=['kind','record_id'])
                 kind=kw.get('kind')
+                if 'record_id' in kw:
+                    value=kw['record_id']
+                    if kind=='Observation' and not isinstance(value,str):
+                        raise fault('invalid_record_id_type','Observation record_id must be an observation ID string',field='record_id',actual_type=type(value).__name__)
+                    if kind not in (None,'Observation'):self._check_ledger_id(value,'record_id')
+                    if kind is None and type(value) not in (int,str):self._check_ledger_id(value,'record_id')
                 if kind is not None and kind not in records.KINDS|{'Observation'}:
                     raise ValueError('unknown record kind; use Observation/Measurement/ObjectHypothesis/SearchRecord/ActionRecord/PlanRecord; reviewed geometry: world.target_status(target_ref=...)')
                 if kind is None or kind=='Observation':
@@ -276,6 +292,7 @@ class Workbench:
                     raise ValueError('runtime-authored measurement method; append your Python computation under its own method name')
                 prior=kw.get('supersedes')
                 if kw.get('kind')=='ObjectHypothesis' and prior is not None:
+                    self._check_ledger_id(prior,'supersedes')
                     if type(prior) is not int or not 0<=prior<len(records.rows) or records.rows[prior]['kind']!='ObjectHypothesis':
                         raise ValueError('hypothesis supersedes must reference another ObjectHypothesis by integer ID')
                 row=records.append(**kw)
@@ -296,6 +313,9 @@ class Workbench:
                             if target:target['semantic_evidence']['revoked']=True;target['usable_for']=['historical_search']
                 return row
             if method == 'reject':
+                self._check_ledger_id(kw.get('record_id'),'record_id')
+                if not 0<=kw['record_id']<len(records.rows):
+                    raise fault('record_not_found','existing ledger record ID required',record_id=kw['record_id'])
                 if records.rows[kw['record_id']]['kind']=='ActionRecord':
                     raise ValueError('actual action receipts cannot be invalidated by Agent; append a separate interpretation')
                 records.reject(**kw)
@@ -394,6 +414,7 @@ class Workbench:
                 if not description or not isinstance(ids,list) or len(set(ids))<2 or not 0<tolerance<=.05:
                     raise ValueError('describe the same physical point, cite at least two measurements, tolerance in (0,.05] metres')
                 hypotheses=records.query('ObjectHypothesis')
+                self._check_ledger_id(kw.get('hypothesis_id'),'hypothesis_id')
                 if not any(r['id']==hypothesis_id and r['valid'] for r in hypotheses):raise ValueError('valid hypothesis required')
                 measurements={r['id']:r for r in records.query('Measurement') if r['valid']}
                 positions=[];sources=[];methods=[]
@@ -635,6 +656,14 @@ class Workbench:
                     contact_geometry_supported=False,localization_quality=cloud['quality'],crossview_support=crossview,
                     identity_status='agent_reviewed_hypothesis',part_status='agent_reviewed_hypothesis')
                 current=resolve_measurement(self.world,target_ref)
+                if current.get('status')!='localized' or not current.get('interaction_ready'):
+                    raise fault('binding_not_current_or_qualified',
+                        'measurement does not qualify for current coarse localization; no target published',
+                        status=current.get('status'),measurement_reason=current.get('reason'),
+                        uncertainty_m=current.get('uncertainty_m'),
+                        max_uncertainty_m=current.get('max_uncertainty_m',.02),
+                        observation_id=f.observation_id,region_id=kw['region_id'],
+                        recovery='inspect quality and current clean views; improve support or reobserve, then revise evidence; do not replay unchanged binding')
                 binding=records.append('Measurement',dict(method='reviewed_target_binding',target_ref=target_ref,
                     region_id=kw['region_id'],source_record_id=region_record['id'],
                     source_record_ids=[region_record['id']]+([geometry_id] if geometry_id is not None else []),
@@ -659,8 +688,13 @@ class Workbench:
                 source_width,source_height=image.size
                 if scale!=1:image=image.resize((round(source_width*scale),round(source_height*scale)),Image.Resampling.NEAREST)
                 sx,sy=image.width/source_width,image.height/source_height
+                signature=(f.observation_id,tuple(bounds),scale)
+                self.crop_queries[signature]=self.crop_queries.get(signature,0)+1
                 return dict(image_payload(image),kind='crop',observation_id=f.observation_id,camera_id=f.camera_id,
                     original_box=bounds,original_size=[w,h],image_size=list(image.size),
+                    query_count=self.crop_queries[signature],new_physical_observation=False,
+                    repeated_identical_crop=self.crop_queries[signature]>1,
+                    evidence_note='same source pixels; zooming or redisplaying cannot reveal occluded surfaces',
                     pixel_to_original=[[1/sx,0,bounds[0]+.5/sx-.5],[0,1/sy,bounds[1]+.5/sy-.5]])
             if method == 'segment':
                 f = self.frame(kw['observation_id'])
@@ -690,7 +724,7 @@ class Workbench:
                 index=kw.get('candidate_index')
                 if index is None:index=int(np.argmax(scores))
                 if type(index) is not int or not 0<=index<len(masks):raise ValueError('candidate_index outside SAM candidate pool')
-                key=records.cache_key([f.observation_id],{'box':box.tolist(),'candidate_index':index},'sam3_box_v1')
+                key=records.cache_key([f.observation_id],{'box':box.tolist(),'candidate_index':index},'sam3_instance_box_v2')
                 if key in self.cache:
                     row=self.cache[key]
                     if row['record_id'] in records.invalid:raise ValueError('candidate rejected; provide new evidence or changed prompt')
@@ -704,7 +738,8 @@ class Workbench:
                 overlay[mask] = (overlay[mask]*.5 + np.array([0,255,0])*.5).astype(np.uint8)
                 record = records.append('Measurement', dict(method='sam3_box', box=box.tolist(),
                     candidate_index=index,candidate_count=len(masks),score=float(scores[index]),
-                    coordinate_transform=coordinates,region_id=uid, semantic_identity='unverified', model_version='sam3_box_v1'), [f.observation_id])
+                    coordinate_transform=coordinates,region_id=uid, semantic_identity='unverified', model_version='sam3_instance_box_v2',
+                    prompt_mode='instance_box_xyxy_pixels',checkpoint_name='sam3.pt'), [f.observation_id])
                 my,mx=np.where(mask)
                 mask_bbox=[int(mx.min()),int(my.min()),int(mx.max()),int(my.max())] if len(mx) else None
                 clipped_edges=[]

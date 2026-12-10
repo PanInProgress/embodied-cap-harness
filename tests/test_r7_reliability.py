@@ -83,7 +83,7 @@ class ContextTests(unittest.TestCase):
 
     def test_budget_fallback_omits_alternatives_but_keeps_selected_mask_and_parent(self):
         def img(url):return dict(type='image_url',image_url={'url':url})
-        archive=[dict(role='system',content='s'*20000),dict(role='user',content='task'),
+        archive=[dict(role='system',content='s'*40000),dict(role='user',content='task'),
             dict(role='user',content=[dict(type='text',text=json.dumps({'ok':True,'displayed_region_ids':['r']})),
                 img('selected-mask'),img('parent-context'),
                 dict(type='text',text=json.dumps({'image_evidence_kind':'candidate_gallery'})),img('alternatives')]),
@@ -126,7 +126,7 @@ class ContextTests(unittest.TestCase):
         hypotheses=[dict(id=i,payload={'description':'d'*1500,'counterevidence':['not yet identified'],
             'uncertainties':['part unknown']}) for i in range(6)]
         context={'task':'current','target_hypotheses':hypotheses}
-        archive=[dict(role='system',content='s'*19000),dict(role='user',content='task'),
+        archive=[dict(role='system',content='s'*36000),dict(role='user',content='task'),
             dict(role='user',content=[dict(type='text',text='{"ok":true,"displayed_region_ids":["r"]}'),img('mask'),img('parent')]),
             dict(role='assistant',content='failed code'),
             dict(role='user',content=[dict(type='text',text=json.dumps({'ok':False,'diagnostic':{'failure_code':'outside_mask'},'error':'point unsupported'}))]),
@@ -140,6 +140,23 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(latest['target_hypotheses'][0]['payload']['uncertainties'],['part unknown'])
         self.assertLess(trace['estimated_tokens'],30000)
         self.assertEqual(len(hypotheses[0]['payload']['description']),1500)
+
+    def test_projection_preserves_multi_turn_text_dialogue_while_pruning_old_images(self):
+        def img(url):return dict(type='image_url',image_url={'url':url})
+        archive=[dict(role='system',content='rules'),dict(role='user',content='task')]
+        for turn in range(1,6):
+            archive.append(dict(role='user',content=[dict(type='text',text=json.dumps({'task':f't{turn}'})),img(f'cam-{turn}')]))
+            archive.append(dict(role='assistant',content=json.dumps({'code':f'step_{turn}=True','summary':f'turn {turn}'})))
+            archive.append(dict(role='user',content=[dict(type='text',text=json.dumps({'ok':True,'stdout':f'ran {turn}','displayed_region_ids':[f'r{turn}']})),img(f'mask-{turn}')]))
+        archive.append(dict(role='user',content=[dict(type='text',text=json.dumps({'task':'current'})),img('cam-cur')]))
+        projected,trace=project_messages(archive)
+        assistant_texts=[m['content'] for m in projected if m.get('role')=='assistant']
+        self.assertEqual(len(assistant_texts),5)
+        for turn in range(1,6):
+            self.assertIn(f'step_{turn}=True',assistant_texts[turn-1])
+        urls=[p['image_url']['url'] for m in projected if isinstance(m.get('content'),list) for p in m['content'] if p.get('type')=='image_url']
+        self.assertEqual(set(urls),{'mask-5','cam-cur'})
+        self.assertLess(trace['estimated_tokens'],30000)
 
 
 class RetryTests(unittest.TestCase):

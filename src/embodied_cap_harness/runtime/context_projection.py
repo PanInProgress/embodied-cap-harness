@@ -11,22 +11,30 @@ RESULT = ('ok','name','state','reason','failure_layer','steps','residual','parti
 
 
 def estimate_tokens(messages):
-    text_bytes=0;vision=0
+    ascii_bytes=0;non_ascii_bytes=0;vision=0
+    def count_text(text):
+        nonlocal ascii_bytes, non_ascii_bytes
+        raw=text.encode('utf8')
+        non_ascii=sum(1 for b in raw if b>=128)
+        non_ascii_bytes+=non_ascii
+        ascii_bytes+=len(raw)-non_ascii
     for m in messages:
-        if isinstance(m.get('content'),str):text_bytes+=len(m['content'].encode('utf8'))
+        if isinstance(m.get('content'),str):count_text(m['content'])
         else:
             for p in m.get('content',[]):
-                if p.get('type')=='text':text_bytes+=len(p['text'].encode('utf8'))
+                if p.get('type')=='text':count_text(p['text'])
                 elif p.get('type')=='image_url':
                     url=p['image_url']['url']
                     try:
                         header=base64.b64decode(url.split(',',1)[1][:48])
                         if header[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError('not PNG')
                         w,h=struct.unpack('>II',header[16:24])
-                        vision+=2*math.ceil(w/28)*math.ceil(h/28)
+                        vision+=math.ceil(w/28)*math.ceil(h/28)
                     except (ValueError,IndexError,struct.error):vision+=4096
-    return dict(estimated_tokens=math.ceil(.75*text_bytes)+vision+1024,
-        estimator='conservative UTF8-byte and patch estimate; not exact tokenizer output',
+    text_bytes=ascii_bytes+non_ascii_bytes
+    text_est=math.ceil(.38*ascii_bytes+.75*non_ascii_bytes)
+    return dict(estimated_tokens=text_est+vision+512,
+        estimator='calibrated conservative UTF8/patch estimate (0.38 ASCII, 0.75 non-ASCII, 1x 28px patches); not exact tokenizer output',
         text_bytes=text_bytes,vision_estimate=vision)
 
 
@@ -62,11 +70,12 @@ def record_summary(rows,limit=8):
 
 
 def project_messages(archive):
-    """Keep current ALL cameras, latest active region evidence and one prior code/result."""
+    """Keep full multi-turn text dialogue, current ALL cameras, and latest active visual evidence."""
     contexts=[i for i,m in enumerate(archive) if isinstance(m.get('content'),list)
         and m['content'] and m['content'][0].get('type')=='text'
         and m['content'][0].get('text','').startswith('{"task":')]
     if not contexts:return deepcopy(archive),dict(rebuilt=False)
+    context_set=set(contexts)
     current=contexts[-1]
     keep=[deepcopy(archive[0]),deepcopy(archive[1])]
     # Pinned mask feedback: precise region IDs remain visible until resolved.
@@ -74,7 +83,7 @@ def project_messages(archive):
     for i,m in enumerate(archive[:current]):
         content=m.get('content')
         if isinstance(content,list) and any(p.get('type')=='image_url' for p in content):
-            if i not in contexts:
+            if i not in context_set:
                 image_feedback.append(i)
                 try:ids=json.loads(content[0].get('text','{}')).get('displayed_region_ids',[])
                 except (ValueError,TypeError):ids=[]
@@ -83,37 +92,53 @@ def project_messages(archive):
     # Multiple candidates displayed together stay together. Older candidates
     # require explicit redisplay before binding, enforced by presented_regions.
     selected=sorted(set(region_feedback[-1:]+image_feedback[-1:]))
-    def feedback_message(message):
+    selected_set=set(selected)
+    def feedback_message(message,keep_images=True,text_cap=1600):
         copy=deepcopy(message)
         if not isinstance(copy.get('content'),list):return copy
+        filtered=[]
+        omitted_imgs=0
         for part in copy.get('content',[]):
-            if part.get('type')!='text':continue
+            if part.get('type')=='image_url':
+                if keep_images:filtered.append(part)
+                else:omitted_imgs+=1
+                continue
+            if part.get('type')!='text':
+                filtered.append(part);continue
             text=part['text']
             try:
                 value=json.loads(text)
             except (ValueError,TypeError):
-                if len(text)>2000:part['text']=text[:2000]+' [full display: world.execution]'
-                continue
+                if len(text)>text_cap:part['text']=text[:text_cap]+' [full display: world.execution]'
+                filtered.append(part);continue
             if isinstance(value,dict) and 'ok' in value:
-                if len(value.get('stdout',''))>1600:
-                    value['stdout']=value['stdout'][:1600]+' [full stdout: world.execution]'
-                if len(value.get('error') or '')>1600:value['error']=value['error'][-1600:]
+                if len(value.get('stdout',''))>text_cap:
+                    value['stdout']=value['stdout'][:text_cap]+' [full stdout: world.execution]'
+                if len(value.get('error') or '')>text_cap:value['error']=value['error'][-text_cap:]
                 part['text']=json.dumps(value)
+            filtered.append(part)
+        if omitted_imgs:
+            filtered.append(dict(type='text',text=f'[{omitted_imgs} older image(s) omitted; redisplay before binding]'))
+        copy['content']=filtered
         return copy
-    indexed=[(i,feedback_message(archive[i])) for i in selected]
-    # Recent actual output, not an unbounded history of duplicate snapshots.
-    recent_start=max(2,current-2)
-    recent=archive[recent_start:current]
-    for i,m in enumerate(recent,recent_start):
-        if i in selected:continue
-        c=deepcopy(m)
-        if isinstance(c.get('content'),list):
-            c['content']=[dict(p,text=p['text'][:3500]+' [full output: world.execution]')
-                if p.get('type')=='text' and len(p['text'])>3500 else p for p in c['content']]
-        indexed.append((i,c))
-    # A code cell must precede its execution feedback. Pinning images must not
-    # move the latest feedback before the assistant request which produced it.
-    keep.extend(message for i,message in sorted(indexed,key=lambda pair:pair[0]))
+    def assistant_message(message,cap=2000):
+        copy=deepcopy(message)
+        if isinstance(copy.get('content'),str) and len(copy['content'])>cap:
+            copy['content']=copy['content'][:cap]+' [full cell: world.execution]'
+        return copy
+    # Preserve chronological multi-turn assistant/feedback dialogue while dropping
+    # old per-turn world/camera snapshots and old superseded display images.
+    indexed=[]
+    for i in range(2,current):
+        if i in context_set:continue
+        m=archive[i]
+        if i in selected_set:
+            indexed.append((i,feedback_message(m,keep_images=True,text_cap=1600)))
+        elif m.get('role')=='assistant':
+            indexed.append((i,assistant_message(m,cap=2000)))
+        else:
+            indexed.append((i,feedback_message(m,keep_images=False,text_cap=500)))
+    keep.extend(message for i,message in indexed)
     keep.append(deepcopy(archive[current]))
     # An identical candidate gallery need not be included twice. Keep all
     # current camera entries and all distinct masks/region metadata.
@@ -131,10 +156,27 @@ def project_messages(archive):
             m['content']=filtered
     estimate=estimate_tokens(keep)
     omitted_galleries=0
+    def strip_galleries(messages):
+        removed=0
+        for message in messages[2:-1]:
+            parts=message.get('content',[]);filtered=[];skip_gallery=False
+            if not isinstance(parts,list):continue
+            for part in parts:
+                if part.get('type')=='text':
+                    try:meta=json.loads(part['text'])
+                    except (ValueError,TypeError):meta={}
+                    skip_gallery=isinstance(meta,dict) and meta.get('image_evidence_kind')=='candidate_gallery'
+                    if skip_gallery:
+                        filtered.append(dict(type='text',text='Alternative candidate gallery omitted for budget; full image in world.execution. Selected mask/parent retained.'))
+                        continue
+                if skip_gallery and part.get('type')=='image_url':
+                    removed+=1;skip_gallery=False;continue
+                filtered.append(part)
+            message['content']=filtered
+        return removed
     if estimate['estimated_tokens']>30000:
-        # Omit only optional prior code/output; pinned visual evidence remains.
-        feedback_indices=sorted(set(selected+[current-1])) if current>2 else selected
-        keep=[keep[0],keep[1]]+[feedback_message(archive[i]) for i in feedback_indices]+[keep[-1]]
+        # First pass: strip optional candidate galleries & compress queryable current payload details
+        # while keeping the full chronological multi-turn dialogue intact.
         current_payload=json.loads(keep[-1]['content'][0]['text'])
         cells=current_payload.get('recent_python_cells',[])
         for cell in cells:
@@ -142,8 +184,6 @@ def project_messages(archive):
             cell['summary']=cell.get('summary','')[:200]
             cell['error']=(cell.get('error') or '').splitlines()[-1:]
             cell['full_cell_query']={'round_number':cell['round'],'method':'world.execution'}
-        # Old per-camera numeric detail and duplicate coordinate transforms are
-        # queryable, unlike the current diagnostic, raw cameras and selected masks.
         for row in current_payload.get('measurements',[])[:-2]:
             quality=row.get('payload',{}).get('quality',{})
             if isinstance(quality,dict) and isinstance(quality.get('crossview_support'),list):
@@ -161,23 +201,31 @@ def project_messages(archive):
                 p['description']=p['description'][:200]+' [full description: world.query]'
         current_payload['projection_omissions']='Older cell source/stdout, repeated transforms and older cross-view numeric detail omitted; identities, uncertainties, invalidation, view classifications, current diagnostic and visual evidence retained. Query world.execution/world.query.'
         keep[-1]['content'][0]['text']=json.dumps(current_payload)
-        # Alternative galleries are queryable analysis detail. Selected actual
-        # masks and parent context remain pinned and unchanged.
-        for message in keep[2:-1]:
-            parts=message.get('content',[]);filtered=[];skip_gallery=False
-            if not isinstance(parts,list):continue
-            for part in parts:
-                if part.get('type')=='text':
-                    try:meta=json.loads(part['text'])
-                    except (ValueError,TypeError):meta={}
-                    skip_gallery=isinstance(meta,dict) and meta.get('image_evidence_kind')=='candidate_gallery'
-                    if skip_gallery:
-                        filtered.append(dict(type='text',text='Alternative candidate gallery omitted for budget; full image in world.execution. Selected mask/parent retained.'))
-                        continue
-                if skip_gallery and part.get('type')=='image_url':
-                    omitted_galleries+=1;skip_gallery=False;continue
-                filtered.append(part)
-            message['content']=filtered
+        omitted_galleries+=strip_galleries(keep)
+        estimate=estimate_tokens(keep)
+    if estimate['estimated_tokens']>30000:
+        # Second pass: compact older non-pinned dialogue turns (keep last 4 + pinned intact).
+        recent_keep=set(i for i,_ in indexed[-4:])|selected_set
+        compacted=[]
+        for i,m in indexed:
+            if i in recent_keep:
+                compacted.append(deepcopy(m))
+            elif m.get('role')=='assistant':
+                try:
+                    s=json.loads(m['content']).get('summary','')[:160]
+                except (ValueError,TypeError,AttributeError):
+                    s=str(m.get('content',''))[:160]
+                compacted.append(dict(role='assistant',content=json.dumps({'summary':s,'code':'[omitted; in world.execution]'})))
+            else:
+                compacted.append(feedback_message(m,keep_images=False,text_cap=160))
+        keep=[keep[0],keep[1]]+compacted+[keep[-1]]
+        omitted_galleries=strip_galleries(keep) or omitted_galleries
+        estimate=estimate_tokens(keep)
+    if estimate['estimated_tokens']>30000:
+        # Final hard fallback for extreme stress cases: pinned + latest feedback only.
+        feedback_indices=sorted(set(selected+[current-1])) if current>2 else selected
+        keep=[keep[0],keep[1]]+[feedback_message(archive[i],keep_images=(i in selected_set),text_cap=800) for i in feedback_indices]+[keep[-1]]
+        omitted_galleries=strip_galleries(keep) or omitted_galleries
         estimate=estimate_tokens(keep)
     chars=sum(len(json.dumps(m,ensure_ascii=False)) for m in keep if isinstance(m.get('content'),str))
     chars+=sum(len(p.get('text','')) for m in keep if isinstance(m.get('content'),list) for p in m['content'])

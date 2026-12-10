@@ -54,17 +54,19 @@ def export(root):
         for boxfile in run.glob('workbench/*/boxes.json'):
             if not (boxfile.parent/'masks.npz').exists():continue
             rgb=np.asarray(Image.open(boxfile.parent/'raw.png').convert('RGB'))
-            box=json.loads(boxfile.read_text())['detections'][0]['xyxy_pixels']
+            metadata=json.loads(boxfile.read_text())
+            if metadata.get('method')=='derived_region':continue
+            box=metadata['detections'][0]['xyxy_pixels']
             batches[(hashlib.sha256(rgb.tobytes()).hexdigest(),tuple(box))]=boxfile.parent
         out=run/'independent_review';out.mkdir(exist_ok=True)
         current=[frames[uid] for uid in world.get('current',[]) if uid in frames]
         for frame in current:Image.fromarray(frame.rgb).save(out/('current_'+frame.camera_id+'.png'))
         for row in rows:
             p=row['payload']
-            if row['kind']!='Measurement' or p.get('method')!='sam3_box':continue
+            if row['kind']!='Measurement' or p.get('method') not in {'sam3_box','derived_region'}:continue
             uid=row['observation_ids'][0];frame=frames.get(uid)
             if frame is None:continue
-            folder=batches.get((digests[uid],tuple(p['box'])))
+            folder=run/'workbench'/p['region_id'] if p.get('method')=='derived_region' else batches.get((digests[uid],tuple(p['box'])))
             if folder is None:continue
             with np.load(folder/'masks.npz') as batch:
                 selected=p.get('candidate_index',int(np.argmax(batch['scores'])))
@@ -109,7 +111,7 @@ def export(root):
                     if point.get('position') is not None:draw_target(d,frame,point)
                     publication.save(out/('binding_'+str(binding['id'])+'.png'))
             index.append(dict(run=run.name,record_id=row['id'],region_id=p['region_id'],source_observation=uid,
-                box=p['box'],candidate_index=selected,sam_score=score,image=str(out/(name+'.png')),points=points,
+                lineage=p if p.get('method')=='derived_region' else None,box=p['box'],candidate_index=selected,sam_score=score,image=str(out/(name+'.png')),points=points,
                 invalidated=str(row['id']) in invalid or row['id'] in invalid,
                 self_overlap_fraction=float((mask&frame.self_mask).sum()/max(1,mask.sum())),
                 object_review='pending',part_review='pending',mask_review='pending',geometry_review='pending',independent_verdict='pending'))

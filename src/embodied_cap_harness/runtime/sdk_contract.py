@@ -1,0 +1,28 @@
+"""Public, task-independent SDK return contracts and recoverable diagnostics."""
+import json
+
+CONTRACTS = {
+    'world.query': 'Always a list of records, including record_id queries. Check rows, then rows[0].',
+    'world.get_hypothesis': 'One latest matching record dict, or None. Never index it with [0]. Check valid and observation_ids.',
+    'world.append': 'One record dict; id/record_id is an integer. Already appended records survive later cell errors.',
+    'world.observation': 'Observation dict; display(obs) shows RGB; np.asarray(obs["rgb"]) gives clean pixels.',
+    'perception.region': 'Region dict; mask is a read-only NumPy bool array. Metadata includes source/current/valid/lineage.',
+    'perception.measure': 'Measured geometry dict with points, source_pixels, centroid, normal, quality and integer record_id.',
+    'plan.snapshot': 'Definitions, current records and history. Read before repeating add/implement/revise.',
+}
+
+def instructions():
+    return '\nSDK RETURN CONTRACTS:\n'+'\n'.join(k+': '+v for k,v in CONTRACTS.items())
+
+class ContractDiagnostic(ValueError):
+    def __init__(self, diagnostic):
+        self.diagnostic=diagnostic
+        super().__init__(diagnostic['reason']+': '+json.dumps(diagnostic,default=str))
+
+def fault(code,reason,**facts):
+    return ContractDiagnostic(dict(failure_code=code,reason=reason,**facts))
+
+def contextual_error(error,context):
+    wrapped=ValueError(context+': '+str(error))
+    wrapped.diagnostic=dict(getattr(error,'diagnostic',None) or {},condition=context)
+    return wrapped

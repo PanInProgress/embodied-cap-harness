@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--seed',type=int,default=3)
     parser.add_argument('--rounds',type=int,default=8)
     parser.add_argument('--repeats',type=int,default=1)
+    parser.add_argument('--model',default='qwen3.8-flash')
     parser.add_argument('--output',default='outputs/contextual_localization')
     parser.add_argument('--key-stdin',action='store_true')
     args=parser.parse_args()
@@ -41,6 +42,7 @@ def main():
             semantic_labeler=None,max_slots_semantic=0)
         h.supplied_plan='Contextual three-state search only; stop before approach or manipulation.'
         h.offline_evaluation=True
+        h.coding_model=args.model
         h.initial_task_nodes=[dict(id='locate_target',type='locate',
             goal='Use the episode instruction and observations to identify and localize the currently needed object and interaction part.',
             depends_on=[],inputs={},outputs=['target_ref'],acceptance=dict(kind='target_localized',require_3d=True))]

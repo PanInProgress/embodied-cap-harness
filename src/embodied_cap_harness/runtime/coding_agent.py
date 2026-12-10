@@ -1,6 +1,8 @@
 """Incremental multimodal coding loop. No mandatory boxes or search-state schema."""
 import json
 import os
+import hashlib
+import time
 from dataclasses import asdict
 from pathlib import Path
 
@@ -43,8 +45,7 @@ display(observation) shows clean RGB; np.asarray(observation['rgb']) returns its
 Image wire payloads also remain displayable and source metadata is retained. Do not cast the whole observation dict.
 world.query(kind='Measurement'|'ObjectHypothesis'|'SearchRecord'|'ActionRecord'|'PlanRecord',record_id=...);
 world.get_hypothesis(name=...); world.execution(round_number=...) -> prior code and complete result.
-query/get_hypothesis ALWAYS return a LIST, including record_id queries: rows=world.query(...);
-record=rows[0] if rows else None; then record['payload']. They never return one dict directly.
+world.query returns a LIST; world.get_hypothesis returns ONE record dict or None.
 world.append(kind=...,payload={...},observation_ids=[...],supersedes=old_integer_id) returns id/record_id,
 payload and observation_ids. world.reject(record_id=...,reason=...). Raw records remain queryable.
 ObjectHypothesis includes name, object, part, uncertainties and visible supporting/counterevidence.
@@ -113,6 +114,21 @@ This flag alone does not prove clipping. A partial visible surface may support c
 '''
 
 SYSTEM_R7 = '''
+Before writing code, world.describe_api() can confirm SDK shapes. get_hypothesis is dict/None.
+Neutral inventory records have label/description, not a verified task object/part. After inspecting
+current evidence, append your own ObjectHypothesis with name, object, part, uncertainties and actual
+observation_ids; use its returned integer id. Do not treat a whole-fixture inventory label as a part.
+After moving or choosing another camera, inspect NEW clean parent/part images. If supported,
+append a revised ObjectHypothesis with current observation_ids and supersedes=old integer ID,
+then plan.bind_roles to its object/part and new ID. Do not reuse old camera evidence for a new mask.
+Read actual masks via region=perception.region(region_id=...); region['mask'] is a NumPy bool array.
+World observation depth/self masks and measure source_pixels allow Python filtering and component checks.
+If genuinely supported, perception.derive_region(source_region_id=...,mask=boolean_array,
+derivation_method='describe computation',parameters={},reason='observed reason',purpose='coarse localization',
+claimed_extent='visible_part' or 'partial_visible_part') creates a traced subset, never identity proof.
+Display and inspect it in a later turn before binding. Keep parent/part identity evidence; no arbitrary
+tiny mask or contact patch may masquerade as the part to improve purity. Prefer better SAM candidate,
+box or physical viewpoint when boundaries are ambiguous. No task-specific pixel coordinates are supplied.
 Use Python to preserve the task-to-interaction-role chain. Before binding, set the subgoal roles:
  plan.bind_roles('locate', {'object':hyp['payload']['object'], 'part':hyp['payload']['part'],
      'hypothesis_id':hyp['id'], 'interaction':'describe intended physical interaction',
@@ -187,12 +203,14 @@ def run_coding(harness, api, final, path):
         sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'scripts'))
         from offline_acceptance import Recorder
         evaluator=Recorder(harness);api.evaluation_capture=evaluator.capture
-    system_prompt = SYSTEM + SYSTEM_R7 + (SYSTEM_LOCALIZATION_ADDENDUM if harness.localization_only else SYSTEM_INTERACTION_ADDENDUM)
+    from .sdk_contract import instructions
+    system_prompt = SYSTEM + instructions() + SYSTEM_R7 + (SYSTEM_LOCALIZATION_ADDENDUM if harness.localization_only else SYSTEM_INTERACTION_ADDENDUM)
     messages = [dict(role='system', content=system_prompt),dict(role='user',content=json.dumps(dict(
         task=task_instruction,user_instruction=harness.instruction,scope=final['scope'])))]
     model = getattr(harness, 'coding_model', None) or 'qwen3.8-flash'
     client = getattr(harness, 'coding_model_client', None)
     def request(context=None):
+        started=time.monotonic();request_id=__import__('uuid').uuid4().hex
         if context is None:
             request_messages,trace=project_messages(messages)
             final.setdefault('context_projections',[]).append(trace)
@@ -219,9 +237,16 @@ def run_coding(harness, api, final, path):
         body=complete(API,model_key(),payload,final.setdefault('model_attempts',[]))
         usage=body.get('usage') or {}
         final.setdefault('model_usage',[]).append(usage)
+        choice=body['choices'][0]
+        final.setdefault('model_requests',[]).append(dict(request_id=request_id,provider_request_id=body.get('id'),
+            purpose='coding_agent' if context is None else 'neutral_scene_description',requested_model=model,reported_model=body.get('model'),
+            estimate=trace if context is None else {'estimated_tokens':__import__('embodied_cap_harness.runtime.context_projection',fromlist=['estimate_tokens']).estimate_tokens(request_messages)['estimated_tokens']},
+            usage=usage,finish_reason=choice.get('finish_reason'),elapsed_seconds=time.monotonic()-started))
         if usage.get('prompt_tokens',0)>30000:
             raise ContextBudgetExceeded('provider prompt_tokens exceeds frozen 30000 target; response not executed')
-        return body['choices'][0]['message']['content']
+        if choice.get('finish_reason')=='length':
+            return dict(code='',summary='Model output limit reached; no incomplete cell executed. Query existing Python/world state and write a shorter incremental cell.')
+        return choice['message']['content']
     workbench.semantic_client=request
     workbench.semantic_model_version=model
     session = CodingSession(workbench.handle, seconds=float(os.environ.get('HARNESS_POLICY_MAX_SECONDS','300')),
@@ -275,7 +300,13 @@ def run_coding(harness, api, final, path):
                 reply=dict(code='',summary='model protocol correction required')
             messages.append(dict(role='assistant',content=raw if isinstance(raw,str) else json.dumps(raw)))
             (folder/'cell.py').write_text(reply['code'],encoding='utf8')
-            result = dict(ok=False,error=protocol_error,displays=[]) if protocol_error else session.execute(reply['code'])
+            record_start=len(harness.world.episode_records.rows)
+            workbench.current_cell=dict(round=turn,code_sha256=hashlib.sha256(reply['code'].encode()).hexdigest())
+            result = dict(ok=False,error=protocol_error,displays=[]) if protocol_error else session.execute(reply['code'],cell_id=turn)
+            committed=harness.world.episode_records.rows[record_start:]
+            result['cell_commit']=dict(rolled_back=False,records=[dict(id=r['id'],kind=r['kind']) for r in committed],
+                action_record_ids=[r['id'] for r in committed if r['kind']=='ActionRecord'],
+                recovery='Query existing state and revise incrementally; never replay this cell automatically.')
             err_sig = None if result['ok'] else (result.get('error') or '').strip().splitlines()[-1][:200]
             if err_sig and err_sig == last_error_sig:
                 result['repeated_failure_warning'] = (

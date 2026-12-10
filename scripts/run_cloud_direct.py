@@ -71,7 +71,7 @@ def main():
         key=None
         sys.argv=['scripts/validate_localization_only.py','--tasks','CloseDrawer','OpenMicrowave',
             'TurnOnSinkFaucet','--seed','3','--rounds','18','--repeats',
-            str(manifest['config']['repeats']),'--output',args.output]
+            str(manifest['config']['repeats']),'--model',manifest['config']['model'],'--output',args.output]
         try:
             runpy.run_path(str(root/'scripts/validate_localization_only.py'),run_name='__main__')
         finally:

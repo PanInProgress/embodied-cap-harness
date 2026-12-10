@@ -4,6 +4,8 @@ import json
 import base64
 import math
 import struct
+import hashlib
+import ast
 
 HEAVY = {'points','source_pixels','mask','depth','rgb','overlay','detail','candidate_gallery','data','checks','events_diff','history'}
 STATE = ('eef_position','eef_quaternion','gripper_aperture','base_pose','base_position','torso_position','robot_step','world_step')
@@ -93,6 +95,18 @@ def project_messages(archive):
     # require explicit redisplay before binding, enforced by presented_regions.
     selected=sorted(set(region_feedback[-1:]+image_feedback[-1:]))
     selected_set=set(selected)
+    live_function_rounds=set()
+    latest_cell_id=None
+    for message in reversed(archive[:current]):
+        c=message.get('content')
+        if not isinstance(c,list) or not c or c[0].get('type')!='text':continue
+        try:feedback=json.loads(c[0]['text'])
+        except (ValueError,TypeError):continue
+        if isinstance(feedback,dict) and 'python_state' in feedback:
+            latest_cell_id=feedback.get('cell_id')
+            live_function_rounds={state['source_query']['round_number'] for state in feedback['python_state'].values()
+                if state.get('type')=='function' and state.get('source_query')}
+            break
     def feedback_message(message,keep_images=True,text_cap=1600):
         copy=deepcopy(message)
         if not isinstance(copy.get('content'),list):return copy
@@ -112,6 +126,9 @@ def project_messages(archive):
                 if len(text)>text_cap:part['text']=text[:text_cap]+' [full display: world.execution]'
                 filtered.append(part);continue
             if isinstance(value,dict) and 'ok' in value:
+                if latest_cell_id is not None and value.get('cell_id')!=latest_cell_id:
+                    value.pop('python_state',None)
+                    value['namespace_access']='Current actual Python state is in latest feedback; historical state in world.execution.'
                 if len(value.get('stdout',''))>text_cap:
                     value['stdout']=value['stdout'][:text_cap]+' [full stdout: world.execution]'
                 if len(value.get('error') or '')>text_cap:value['error']=value['error'][-text_cap:]
@@ -122,10 +139,17 @@ def project_messages(archive):
         copy['content']=filtered
         return copy
     def assistant_message(message,cap=2000):
-        copy=deepcopy(message)
-        if isinstance(copy.get('content'),str) and len(copy['content'])>cap:
-            copy['content']=copy['content'][:cap]+' [full cell: world.execution]'
-        return copy
+        return deepcopy(message) # Whole code/JSON units, never character-cut code.
+    assistant_round={i:n for n,i in enumerate((j for j,m in enumerate(archive) if m.get('role')=='assistant'),1)}
+    def code_summary(i,message):
+        try:value=json.loads(message['content'])
+        except (ValueError,TypeError):value={'summary':str(message.get('content',''))[:160]}
+        code=value.get('code','');definitions=[]
+        try:definitions=[n.name for n in ast.parse(code).body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef))]
+        except SyntaxError:pass
+        return dict(role='assistant',content=json.dumps(dict(summary=value.get('summary','')[:160],
+            code='[whole cell omitted; query world.execution, do not replay]',code_sha256=hashlib.sha256(code.encode()).hexdigest(),
+            defined_names=definitions,source_query={'round_number':assistant_round.get(i)})))
     # Preserve chronological multi-turn assistant/feedback dialogue while dropping
     # old per-turn world/camera snapshots and old superseded display images.
     indexed=[]
@@ -205,26 +229,27 @@ def project_messages(archive):
         estimate=estimate_tokens(keep)
     if estimate['estimated_tokens']>30000:
         # Second pass: compact older non-pinned dialogue turns (keep last 4 + pinned intact).
-        recent_keep=set(i for i,_ in indexed[-4:])|selected_set
+        recent_keep=set(i for i,_ in indexed[-4:])|selected_set|{i for i,n in assistant_round.items() if n in live_function_rounds}
         compacted=[]
         for i,m in indexed:
             if i in recent_keep:
                 compacted.append(deepcopy(m))
             elif m.get('role')=='assistant':
-                try:
-                    s=json.loads(m['content']).get('summary','')[:160]
-                except (ValueError,TypeError,AttributeError):
-                    s=str(m.get('content',''))[:160]
-                compacted.append(dict(role='assistant',content=json.dumps({'summary':s,'code':'[omitted; in world.execution]'})))
+                compacted.append(code_summary(i,m))
             else:
                 compacted.append(feedback_message(m,keep_images=False,text_cap=160))
         keep=[keep[0],keep[1]]+compacted+[keep[-1]]
         omitted_galleries=strip_galleries(keep) or omitted_galleries
         estimate=estimate_tokens(keep)
     if estimate['estimated_tokens']>30000:
-        # Final hard fallback for extreme stress cases: pinned + latest feedback only.
-        feedback_indices=sorted(set(selected+[current-1])) if current>2 else selected
-        keep=[keep[0],keep[1]]+[feedback_message(archive[i],keep_images=(i in selected_set),text_cap=800) for i in feedback_indices]+[keep[-1]]
+        # Preserve the chronological work ledger even if essential evidence does
+        # not fit. Caller reports insufficient budget rather than silent amnesia.
+        compacted=[]
+        for i,m in indexed:
+            if m.get('role')=='assistant':
+                compacted.append(deepcopy(m) if i>=current-2 or assistant_round.get(i) in live_function_rounds else code_summary(i,m))
+            else:compacted.append(feedback_message(m,keep_images=i in selected_set,text_cap=800 if i in selected_set or i==current-1 else 160))
+        keep=[keep[0],keep[1]]+compacted+[keep[-1]]
         omitted_galleries=strip_galleries(keep) or omitted_galleries
         estimate=estimate_tokens(keep)
     chars=sum(len(json.dumps(m,ensure_ascii=False)) for m in keep if isinstance(m.get('content'),str))
@@ -237,6 +262,8 @@ def project_messages(archive):
         historical.update(r['id'] for key in ('execution_history','measurements','target_hypotheses','search_memory','stage_plans') for r in old.get(key,[]))
     return keep,dict(rebuilt=True,archive_messages=len(archive),projected_messages=len(keep),**estimate,
         optional_candidate_galleries_omitted=omitted_galleries,
+        assistant_cells_preserved=sum(m.get('role')=='assistant' for m in keep),
+        code_omissions=[json.loads(m['content']).get('source_query') for m in keep if m.get('role')=='assistant' and '[whole cell omitted' in str(m.get('content'))],
         inactive_region_ids=list(dict.fromkeys(r for i in region_feedback if i not in selected for r in regions.get(i,[])
             if r not in {uid for j in selected for uid in regions.get(j,[])})),
         active_region_rule='latest visual-review cell; display multiple candidates together for comparison; redisplay older candidates before binding',

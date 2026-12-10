@@ -31,10 +31,10 @@ class CodingSession:
         self.reader.start()
         self.closed = False
 
-    def execute(self, source):
+    def execute(self, source, cell_id=None):
         if self.closed or self.worker.poll() is not None:
             raise RuntimeError('coding session closed; do not replay uncertain actions')
-        self.worker.stdin.write(json.dumps({'source': source})+'\n')
+        self.worker.stdin.write(json.dumps({'source': source,'cell_id':cell_id})+'\n')
         self.worker.stdin.flush()
         deadline = time.monotonic()+self.seconds
         self.service.guard = lambda: time.monotonic() < deadline and self.worker.poll() is None
@@ -91,7 +91,7 @@ def main():
             return repr({k:v for k,v in self.items() if k!='data'})+' [image pixels: np.asarray(value)]'
     class ImageResult(PublicRecord):
         def __repr__(self):
-            summary={k:v for k,v in self.items() if k not in {'rgb','depth','overlay','detail','candidate_gallery','data','points'}}
+            summary={k:v for k,v in self.items() if k not in {'rgb','depth','overlay','detail','candidate_gallery','data','points','mask','support_mask'}}
             summary['display_hint']='Image not displayed by print(). Call display(result) to inspect actual RGB/masks before review.'
             return repr(summary)
     class MeasurementResult(PublicRecord):
@@ -106,7 +106,7 @@ def main():
     class RecordList(list):
         def __getitem__(self,key):
             if isinstance(key,str):
-                error=TypeError('world.query/get_hypothesis returns a LIST, even with record_id. Use rows[0]["payload"] after checking rows; do not use rows["payload"].')
+                error=TypeError('world.query returns a LIST, even with record_id. Use rows[0]["payload"] after checking rows; get_hypothesis instead returns one dict or None.')
                 error.diagnostic={'failure_code':'record_list_indexed_as_record',
                     'actual_type':'list','record_count':len(self),'requested_field':key,
                     'recovery':'rows = world.query(...); record = rows[0] if rows else None; then inspect record["payload"]'}
@@ -122,13 +122,18 @@ def main():
             if method not in Workbench.METHODS[self.domain]:
                 raise AttributeError('unsupported '+self.domain+'.'+method+'; available: '+', '.join(Workbench.METHODS[self.domain]))
             def call(**kwargs):
+                if method=='derive_region' and isinstance(kwargs.get('mask'),np.ndarray):kwargs['mask']=kwargs['mask'].tolist()
                 value=api.workbench(domain=self.domain, method=method, **kwargs)
+                if self.domain=='perception' and method=='region':
+                    for field in ('mask','support_mask'):
+                        value[field]=np.asarray(value[field],dtype=bool);value[field].setflags(write=False)
+                    return ImageResult(value)
                 if isinstance(value,dict):
                     for field in ('rgb','overlay','detail','candidate_gallery'):
                         if isinstance(value.get(field),dict) and value[field].get('type')=='image':
                             value[field]=ImagePayload(value[field])
                     if value.get('type')=='image':return ImagePayload(value)
-                if self.domain=='world' and method in {'query','get_hypothesis'} and isinstance(value,list):
+                if self.domain=='world' and method=='query' and isinstance(value,list):
                     return RecordList(value)
                 if self.domain=='perception' and method in {'measure','triangulate','intersect_plane'}:
                     return MeasurementResult(value)
@@ -158,7 +163,7 @@ def main():
             displays.append(dict(type='text',text=repr({k:v for k,v in value.items() if k not in {'overlay','detail','candidate_gallery'}})[:12000]))
             return
         if isinstance(value,dict):
-            summary={k:v for k,v in value.items() if k not in {'points','depth','mask','rgb'}}
+            summary={k:v for k,v in value.items() if k not in {'points','source_pixels','depth','mask','support_mask','rgb'}}
             if 'points' in value:summary['point_count']=len(value['points'])
             displays.append(dict(type='text',text=repr(summary)[:12000]))
             return
@@ -178,18 +183,33 @@ def main():
                          on_change=lambda snapshot: api.workbench(domain='world',
                          method='append',kind='PlanRecord',payload=snapshot)),
                      EpisodePlan=EpisodePlan, Subgoal=Subgoal)
+    function_versions={};cell_number=0
     for line in sys.stdin:
         displays.clear()
         output = io.StringIO()
+        phase='protocol';cell_number+=1;before_functions={k:id(v) for k,v in namespace.items() if callable(v)}
         try:
             request = json.loads(line)
+            phase='compile'
+            compiled=compile(request['source'], '<coding-cell>', 'exec')
+            phase='execute'
             with contextlib.redirect_stdout(output):
-                exec(compile(request['source'], '<coding-cell>', 'exec'), namespace)
+                exec(compiled, namespace)
             response = dict(ok=True, stdout=output.getvalue()[:16000], displays=list(displays))
         except Exception as error:
             response = dict(ok=False, stdout=output.getvalue()[:16000], displays=list(displays), error=traceback.format_exc())
+            response['failure_phase']=phase
             response['diagnostic']=getattr(error,'diagnostic',None)
             response['available_sdk']=['world','perception','api','plan','EpisodePlan','Subgoal','np','Image','display']
+        response['python_state']={k:{'type':type(v).__name__} for k,v in namespace.items()
+            if not k.startswith('_') and k not in {'api','world','perception','np','Image','display','plan','EpisodePlan','Subgoal'}}
+        response['cell_id']=request.get('cell_id') or cell_number
+        for name,state in response['python_state'].items():
+            if state['type']=='function':
+                if before_functions.get(name)!=id(namespace[name]):
+                    function_versions[name]={'round_number':request.get('cell_id') or cell_number,
+                        'code_sha256':__import__('hashlib').sha256(request['source'].encode()).hexdigest()}
+                state['source_query']=function_versions.get(name)
         sys.stdout.write(json.dumps(response)+'\n')
         sys.stdout.flush()
 

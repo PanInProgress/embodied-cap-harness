@@ -55,7 +55,7 @@ class RemoteAPI:
                 error = record['error']
                 kind = {'CapabilityUnavailable': CapabilityUnavailable,
                         'PolicyContractError': PolicyContractError,
-                        'ValueError': ValueError,'EvidenceDiagnostic':ValueError}.get(error['type'], RuntimeError)
+                        'ValueError': ValueError,'EvidenceDiagnostic':ValueError,'ContractDiagnostic':ValueError}.get(error['type'], RuntimeError)
                 fault=kind(error['message']);fault.diagnostic=error.get('diagnostic')
                 raise fault
             policy_checkpoint()

@@ -16,7 +16,7 @@ def main():
     files=sorted(p for folder in ('src','scripts','tests') for p in (root/folder).rglob('*.py'))
     files += [root/'pyproject.toml',root/'requirements.txt',root/'docs/localization_acceptance_plan.md',
               root/'docs/validation/localization_acceptance/run_acceptance.sh',root/'scripts/evaluation_targets.json',
-              root/'docs/r7_reliability_plan.md']
+              root/'docs/r7_reliability_plan.md',root/'docs/r8_execution_plan.md']
     hashes={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     config=dict(tasks=['CloseDrawer','OpenMicrowave','TurnOnSinkFaucet'],seed=3,repeats=3,rounds=18,
         model='qwen3.8-flash',enable_thinking=False,max_tokens=6000,scope='localization_only',

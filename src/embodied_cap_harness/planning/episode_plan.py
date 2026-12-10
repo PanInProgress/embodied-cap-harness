@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field
 from copy import deepcopy
 import time
+from embodied_cap_harness.runtime.sdk_contract import fault,contextual_error
 
 
 @dataclass
@@ -32,7 +33,7 @@ class EpisodePlan:
 
     def add(self, uid, spec, *, _emit=True):
         if uid in self.nodes:
-            raise ValueError(f'subgoal {uid!r} already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations')
+            raise fault('subgoal_exists',f'subgoal {uid!r} already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations',subgoal_id=uid,current=self.records[uid])
         if not isinstance(spec, Subgoal):
             raise ValueError('spec must be a Subgoal')
         if spec.initial not in spec.states or spec.timeout <= 0:
@@ -57,7 +58,7 @@ class EpisodePlan:
         if state not in set(node.states)|set(node.terminal) or not callable(handler) or not reason:
             raise ValueError('known state, callable handler and reason required')
         if record['status'] in ('completed','failed','cancelled') or node.states.get(state) is not None:
-            raise ValueError('use revise() to replace existing or completed strategy')
+            raise fault('state_already_implemented','use revise() to replace existing or completed strategy',subgoal_id=uid,state=state,current=record,allowed=['snapshot','revise'])
         node.states[state]=handler
         if record['state']==state and record['status']=='waiting_implementation':record['status']='pending'
         self.history.append(dict(id=uid,kind='state_implemented',state=state,reason=reason))
@@ -83,7 +84,7 @@ class EpisodePlan:
         if value['verdict'] == 'true' and not value['evidence']:
             raise ValueError('true condition requires evidence')
         if any(not isinstance(e, dict) or not e.get('kind') or 'value' not in e for e in value['evidence']):
-            raise ValueError('evidence requires kind and value')
+            raise fault('invalid_condition_evidence','evidence requires kind and value',actual=value['evidence'],expected={'kind':'measurement|hypothesis|observation|action|plan','value':'existing typed evidence ID'})
         if self.evidence_validator is not None and value['verdict']=='true':
             external=[]
             for item in value['evidence']:
@@ -144,7 +145,7 @@ class EpisodePlan:
         if any(self.records[d]['status'] != 'completed' for d in node.dependencies):
             return dict(record, status='waiting_dependencies')
         try:assessment = self.assessment(node.verify(context))
-        except ValueError as error:raise ValueError(f'{uid}.verify: {error}') from error
+        except ValueError as error:raise contextual_error(error,f'{uid}.verify') from error
         if assessment['verdict'] == 'true':
             record['status'] = 'completed'
             self.history.append(dict(id=uid, kind='completion', assessment=assessment))

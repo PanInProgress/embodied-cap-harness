@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import uuid4
 import numpy as np
 from PIL import Image, ImageDraw
+from .sdk_contract import fault
 
 
 def image_payload(image):
@@ -34,8 +35,8 @@ class Workbench:
     MOTION_METHODS=frozenset({'move_arm','set_eef_orientation','set_gripper','move_base',
         'move_torso','compliant_contact','observe','contact_status'})
     METHODS={'world':('clock','latest_observations','observation','query','validate_evidence','append',
-        'reject','get_hypothesis','robot','observation_status','target_status','execution'),
-        'perception':('to_pixels','crop','segment','measure','diagnose','inspect_target','bind_target','assess_geometry','compare_measurements','triangulate','intersect_plane','describe_scene')}
+        'reject','get_hypothesis','robot','observation_status','target_status','execution','describe_api'),
+        'perception':('to_pixels','crop','segment','region','derive_region','measure','diagnose','inspect_target','bind_target','assess_geometry','compare_measurements','triangulate','intersect_plane','describe_scene')}
     def __init__(self, api, root):
         self.api, self.world, self.root = api, api.world, Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
@@ -44,6 +45,11 @@ class Workbench:
         self.cache = {}
         self.sam_batches = {}
         self.binding_failures={}
+        self.current_cell={}
+
+    def region_record(self,uid):
+        return next((r for r in self.world.episode_records.query('Measurement')
+            if r['payload'].get('method') in {'sam3_box','derived_region'} and r['payload'].get('region_id')==uid),None)
 
     def frame(self, uid):
         frame = self.world._raw.get(uid)
@@ -206,6 +212,9 @@ class Workbench:
     def _call(self, domain, method, **kw):
         records = self.world.episode_records
         if domain == 'world':
+            if method=='describe_api':
+                from .sdk_contract import CONTRACTS
+                return CONTRACTS
             if method=='execution':
                 import json
                 number=kw['round_number']
@@ -240,7 +249,8 @@ class Workbench:
                     current={f.observation_id for f in self.world.latest_observations()}
                     observations=[dict(id=oid,record_id=oid,kind='Observation',payload=dict(meta),
                         current=oid in current,valid=True) for oid,meta in self.world._observations.items()]
-                    return observations if kind=='Observation' else observations+records.query()
+                    result=observations if kind=='Observation' else observations+records.query()
+                    return [r for r in result if r['id']==kw['record_id']] if 'record_id' in kw else result
                 rows=records.query(kw.get('kind'))
                 return [r for r in rows if r['id']==kw['record_id']] if 'record_id' in kw else rows
             if method == 'validate_evidence':
@@ -262,9 +272,21 @@ class Workbench:
                 if kw.get('kind') in {'ActionRecord', 'Observation'}:
                     raise ValueError('ActionRecord and Observation are system-authored; call api.* motion/observe primitives instead')
                 if kw.get('kind')=='Measurement' and kw.get('payload',{}).get('method') in {
-                    'sam3_box','reviewed_target_binding','binding_rejection','contact_geometry_assessment'}:
+                    'sam3_box','derived_region','reviewed_target_binding','binding_rejection','contact_geometry_assessment'}:
                     raise ValueError('runtime-authored measurement method; append your Python computation under its own method name')
+                prior=kw.get('supersedes')
+                if kw.get('kind')=='ObjectHypothesis' and prior is not None:
+                    if type(prior) is not int or not 0<=prior<len(records.rows) or records.rows[prior]['kind']!='ObjectHypothesis':
+                        raise ValueError('hypothesis supersedes must reference another ObjectHypothesis by integer ID')
                 row=records.append(**kw)
+                if kw.get('kind')=='ObjectHypothesis' and kw.get('supersedes') is not None:
+                    prior=kw['supersedes']
+                    records.invalid[prior]='superseded by hypothesis '+str(row['id'])
+                    for measured in self.world.target_measurements.values():
+                        evidence=measured.get('semantic_evidence',{})
+                        if evidence.get('hypothesis_id')==prior:
+                            evidence['revoked']=True;measured['usable_for']=['historical_search']
+                            measured['contact_geometry_supported']=False
                 if kw.get('kind')=='PlanRecord' and getattr(self.api,'require_stage_contract',False):
                     from .stage_contract import current_binding
                     for binding in records.query('Measurement'):
@@ -316,6 +338,39 @@ class Workbench:
                     contact_geometry_supported=bool(ready and state.get('contact_geometry_supported',False)))
         if domain == 'perception':
             from embodied_cap_harness.perception.geometry_workbench import mask_cloud, intersect_plane, triangulate, image_coordinates, crossview_support
+            if method in {'region','derive_region'}:
+                uid=kw.get('region_id',kw.get('source_region_id'));source=self.region_record(uid)
+                if source is None or uid not in self.regions:raise fault('region_missing','known region_id required',region_id=uid)
+                f,mask=self.regions[uid];current=f.observation_id in {v.observation_id for v in self.world.latest_observations()}
+                if method=='region':
+                    return dict(region_id=uid,record_id=source['id'],observation_id=f.observation_id,current=current,
+                        valid=source['valid'],invalid_reason=source.get('invalid_reason'),candidate_index=source['payload'].get('candidate_index'),
+                        mask=mask.tolist(),support_mask=(mask&~f.self_mask&~f.uncertain_mask).tolist(),
+                        lineage=source['payload'],meaning='part_mask is a claim; support_mask only filters known invalid geometric support; neither proves identity')
+                if not source['valid'] or not current:
+                    raise fault('region_stale_or_rejected','current valid parent region required',source_record_id=source['id'],current=current,invalid_reason=source.get('invalid_reason'))
+                derived=np.asarray(kw.get('mask'))
+                if derived.dtype!=np.bool_ or derived.shape!=mask.shape or int(derived.sum())<20:
+                    raise ValueError('derived mask must be boolean, source-sized, with at least 20 supported pixels; this minimum is not semantic coverage certification')
+                if (derived&~mask).any():raise ValueError('derived subset cannot invent pixels outside its source region; obtain a new segmentation instead')
+                if any(not kw.get(k) for k in ('derivation_method','reason','purpose','claimed_extent')) or kw['claimed_extent'] not in {'visible_part','partial_visible_part'}:
+                    raise ValueError('method, reason, purpose and claimed_extent=visible_part|partial_visible_part required; do not relabel a tiny support/contact patch as a complete part')
+                from copy import deepcopy
+                derived=derived.copy();derived.setflags(write=False);newid=uuid4().hex
+                self.regions[newid]=(f,derived);folder=self.root/newid;folder.mkdir()
+                Image.fromarray(f.rgb).save(folder/'raw.png');np.savez_compressed(folder/'masks.npz',masks=derived[None],scores=np.array([1.]))
+                box=source['payload'].get('box',[0,0,mask.shape[1],mask.shape[0]])
+                (folder/'boxes.json').write_text(__import__('json').dumps(dict(method='derived_region',detections=[dict(xyxy_pixels=box)])))
+                payload=dict(method='derived_region',region_id=newid,parent_region_id=uid,parent_record_id=source['id'],
+                    box=box,candidate_index=0,sam_candidate_index=source['payload'].get('candidate_index'),source_record_id=source['id'],source_record_ids=[source['id']],
+                    derivation_method=kw['derivation_method'],parameters=kw.get('parameters',{}),reason=kw['reason'],purpose=kw['purpose'],
+                    claimed_extent=kw['claimed_extent'],cell=deepcopy(self.current_cell),
+                    original_area_pixels=int(mask.sum()),area_pixels=int(derived.sum()),retained_fraction=float(derived.sum()/mask.sum()),
+                    semantic_identity='unverified',model_version='source-linked-python-v1')
+                row=records.append('Measurement',payload,[f.observation_id]);overlay=f.rgb.copy()
+                overlay[derived]=(overlay[derived]*.5+np.array([0,255,0])*.5).astype(np.uint8)
+                return dict(region_id=newid,record_id=row['id'],lineage=payload,observation_id=f.observation_id,
+                    overlay=dict(image_payload(overlay),region_id=newid),detail=dict(region_detail(f.rgb,overlay,box),region_id=newid))
             if method in {'diagnose','inspect_target'}:
                 from embodied_cap_harness.perception.diagnostics import diagnose
                 f,mask=self.regions[kw['region_id']]
@@ -327,7 +382,7 @@ class Workbench:
                 if kw.get('parent_box'):draw.rectangle(kw['parent_box'],outline='yellow',width=2)
                 if diagnostic and diagnostic['inside_image']:
                     x,y=diagnostic['projected_uv'];draw.ellipse((x-4,y-4,x+4,y+4),outline='red',width=2)
-                source=next(r for r in records.query('Measurement') if r['payload'].get('method')=='sam3_box' and r['payload'].get('region_id')==kw['region_id'])
+                source=next(r for r in records.query('Measurement') if r['payload'].get('method') in {'sam3_box','derived_region'} and r['payload'].get('region_id')==kw['region_id'])
                 return dict(region_id=kw['region_id'],record_id=source['id'],candidate_index=source['payload'].get('candidate_index'),
                     observation_id=f.observation_id,diagnostic=diagnostic,parent_box=kw.get('parent_box'),
                     current=f.observation_id in {v.observation_id for v in self.world.latest_observations()},
@@ -445,11 +500,18 @@ class Workbench:
                 if kw['region_id'] not in self.presented_regions:
                     raise ValueError('display this region overlay and inspect the returned image in the next Agent turn before semantic binding')
                 if f.observation_id not in {v.observation_id for v in self.world.latest_observations()}:
-                    raise ValueError('historical region requires reobservation')
+                    raise fault('region_stale_or_rejected','historical region requires reobservation',region_id=kw['region_id'],region_observation_id=f.observation_id,current_observation_ids=[v.observation_id for v in self.world.latest_observations()])
                 hypotheses=records.query('ObjectHypothesis')
-                hypothesis=next((r for r in hypotheses if r['id']==kw['hypothesis_id']),None)
-                if hypothesis is None or not hypothesis['valid'] or f.observation_id not in hypothesis['observation_ids']:
-                    raise ValueError('current supported object hypothesis required')
+                hypothesis=next((r for r in hypotheses if type(kw.get('hypothesis_id')) is int and r['id']==kw['hypothesis_id']),None)
+                if hypothesis is None:
+                    raise fault('hypothesis_missing','current supported object hypothesis required',hypothesis_id=kw['hypothesis_id'])
+                if not hypothesis['valid']:
+                    raise fault('hypothesis_invalidated','current supported object hypothesis required',hypothesis_id=hypothesis['id'],invalid_reason=hypothesis.get('invalid_reason'))
+                if f.observation_id not in hypothesis['observation_ids']:
+                    raise fault('hypothesis_source_mismatch','current supported object hypothesis required',hypothesis_id=hypothesis['id'],
+                        hypothesis_observation_ids=hypothesis['observation_ids'],region_observation_id=f.observation_id,
+                        current_observation_ids=[v.observation_id for v in self.world.latest_observations()],
+                        recovery='Inspect new clean parent/part images. Reject wrong candidate, or revise hypothesis with actual new evidence using supersedes; update plan.bind_roles. Do not merely relabel old evidence.')
                 contract={}
                 if getattr(self.api,'require_stage_contract',False):
                     from .stage_contract import binding_contract
@@ -467,7 +529,7 @@ class Workbench:
                     raise ValueError('explicit object, part and displayed mask assessment required')
                 region_record=next((r for r in records.query('Measurement') if r['payload'].get('region_id')==kw['region_id']),None)
                 if region_record is None or not region_record['valid']:
-                    raise ValueError('rejected or stale region cannot be bound')
+                    raise fault('region_stale_or_rejected','rejected or stale region cannot be bound',region_id=kw['region_id'],source_record_id=region_record['id'] if region_record else None,invalid_reason=region_record.get('invalid_reason') if region_record else None)
                 from embodied_cap_harness.perception.target_measurements import measure_mask,resolve_measurement
                 geometry_id=kw.get('geometry_record_id')
                 geometry=self._validated_geometry(geometry_id) if geometry_id is not None else None
@@ -678,7 +740,7 @@ class Workbench:
             if method == 'measure':
                 f, mask = self.regions[kw['region_id']]
                 result = mask_cloud(f, mask)
-                source=next((r for r in records.query('Measurement') if r['payload'].get('method')=='sam3_box'
+                source=next((r for r in records.query('Measurement') if r['payload'].get('method') in {'sam3_box','derived_region'}
                     and r['payload'].get('region_id')==kw['region_id']),None)
                 if source is None or not source['valid']:raise ValueError('region source is missing or rejected')
                 result['quality']['crossview_support']=crossview_support(

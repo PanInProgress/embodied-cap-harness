@@ -26,7 +26,7 @@ def assess(mask,truth,parent,surface,projection,position,config,robot=None):
     return dict(verdict='pass' if object_pass and part_pass and geometry_pass and mask_pass else 'fail',
         object_review='pass' if object_pass else 'fail',part_review='pass' if part_pass else 'fail',
         mask_review='pass' if mask_pass else 'fail',geometry_review='not_bound' if position is None else 'pass' if geometry_pass else 'fail',
-        correct_part_fraction=purity,parent_fraction=parent_purity,robot_fraction=contamination,
+        visible_reference_coverage=float((mask&truth).sum()/max(1,truth.sum())),candidate_area_pixels=area,reference_area_pixels=int(truth.sum()),correct_part_fraction=purity,parent_fraction=parent_purity,robot_fraction=contamination,
         point_inside_reference=inside,point_to_visible_surface_m=distance,
         scope='visible CAD-annotated part surface; not contact or task effect')
 
@@ -57,7 +57,7 @@ class Recorder:
             part_ids=[];cad=[m.geom_name2id(prefix+s) for s in target['cad_geom_suffixes']]
         out=Path(path)/'independent_truth';out.mkdir(exist_ok=True)
         records=bench.world.episode_records.query();bindings=[r for r in records if r['payload'].get('method')=='reviewed_target_binding']
-        regions=[r for r in records if r['payload'].get('method')=='sam3_box']
+        regions=[r for r in records if r['payload'].get('method') in {'sam3_box','derived_region'}]
         by_source={};reviews=[];events=[];saved=sim.get_state().flatten().copy()
         try:
             for row in regions:

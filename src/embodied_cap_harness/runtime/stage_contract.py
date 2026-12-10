@@ -1,4 +1,5 @@
 """Role and provenance checks; these do not claim semantic ground truth."""
+from .sdk_contract import fault
 def latest_plan(records):
     plans=records.query('PlanRecord')
     return plans[-1]['payload'] if plans else {}
@@ -9,12 +10,12 @@ def binding_contract(records,subgoal_id,hypothesis,part_role):
     if not definition:raise ValueError('existing subgoal_id required; define a Python Subgoal first')
     roles=definition.get('roles',{})
     if any(not isinstance(roles.get(k),str) or not roles[k].strip() for k in ('object','part','interaction','purpose')) or type(roles.get('hypothesis_id')) is not int:
-        raise ValueError('plan.bind_roles must declare object, part, interaction, purpose, hypothesis_id')
+        raise fault('hypothesis_role_incomplete','plan.bind_roles must declare object, part, interaction, purpose, hypothesis_id',subgoal_id=subgoal_id,roles=roles)
     if roles['hypothesis_id']!=hypothesis['id'] or part_role!=roles['part']:
-        raise ValueError('binding hypothesis/part_role differs from current subgoal roles')
+        raise fault('stage_role_mismatch','binding hypothesis/part_role differs from current subgoal roles',subgoal_id=subgoal_id,expected=roles,actual={'hypothesis_id':hypothesis['id'],'part_role':part_role})
     hp=hypothesis['payload']
     if hp.get('object')!=roles['object'] or hp.get('part')!=roles['part']:
-        raise ValueError('hypothesis object/part differs from planned role; revise deliberately with evidence')
+        raise fault('stage_role_mismatch','hypothesis object/part differs from planned role; revise deliberately with evidence',expected=roles,actual=hp)
     return dict(subgoal_id=subgoal_id,part_role=part_role,hypothesis_id=hypothesis['id'],
         role_revision=definition.get('role_revision',0),interaction=roles['interaction'],purpose=roles['purpose'])
 

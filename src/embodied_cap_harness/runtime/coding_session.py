@@ -86,7 +86,7 @@ def main():
             return repr(summary)
     class MeasurementResult(PublicRecord):
         def __repr__(self):
-            summary={k:v for k,v in self.items() if k!='points'}
+            summary={k:v for k,v in self.items() if k not in {'points','source_pixels','mask'}}
             if 'points' in self:summary['point_count']=len(self['points'])
             return repr(summary)
         def get(self,key,default=None):
@@ -160,8 +160,9 @@ def main():
             with contextlib.redirect_stdout(output):
                 exec(compile(request['source'], '<coding-cell>', 'exec'), namespace)
             response = dict(ok=True, stdout=output.getvalue()[:16000], displays=list(displays))
-        except Exception:
+        except Exception as error:
             response = dict(ok=False, stdout=output.getvalue()[:16000], displays=list(displays), error=traceback.format_exc())
+            response['diagnostic']=getattr(error,'diagnostic',None)
             response['available_sdk']=['world','perception','api','plan','EpisodePlan','Subgoal','np','Image','display']
         sys.stdout.write(json.dumps(response)+'\n')
         sys.stdout.flush()

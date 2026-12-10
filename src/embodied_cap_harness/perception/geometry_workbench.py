@@ -74,11 +74,22 @@ def triangulate(frames, pixels, max_reprojection_px=3.):
         raise ValueError('degenerate camera rays')
     point = np.linalg.solve(matrix, sum(m @ o for m, (o, d) in zip(matrices, lines)))
     residuals = []
+    evidence=[]
     for frame, pixel in zip(frames, pixels):
         q = frame.world_to_pixel @ np.r_[point, 1.]
         if q[2] <= 0:
             raise ValueError('triangulated point behind camera')
         residuals.append(float(np.linalg.norm(q[:2] / q[2] - pixel)))
+        # Continuous calibrated pixels can round beyond the last pixel center.
+        # The ray() bounds check has already rejected coordinates outside the image.
+        h,w=frame.depth.shape
+        u,v=np.clip(np.rint(pixel).astype(int),[0,0],[w-1,h-1])
+        depth=float(frame.depth[v,u])
+        failure=('robot_occluded' if frame.self_mask[v,u] else 'uncertain_boundary' if frame.uncertain_mask[v,u]
+            else 'surface_occluded' if np.isfinite(depth) and depth>.05 and q[2]>depth+.02
+            else 'depth_conflict' if np.isfinite(depth) and depth>.05 and q[2]<depth-.02 else None)
+        evidence.append(dict(observation_id=frame.observation_id,pixel=list(pixel),failure=failure,
+            depth_available=bool(np.isfinite(depth) and depth>.05)))
     baselines=[float(np.linalg.norm(o1-o2)) for i,(o1,d1) in enumerate(lines) for o2,d2 in lines[i+1:]]
     parallax=max(float(np.linalg.norm(np.cross(d1,d2))) for i,(o1,d1) in enumerate(lines) for o2,d2 in lines[i+1:])
     focal=min(abs(camera_calibration(f)['intrinsics'][j][j]) for f in frames for j in (0,1))
@@ -88,6 +99,7 @@ def triangulate(frames, pixels, max_reprojection_px=3.):
                 observation_ids=[f.observation_id for f in frames],
                 quality={'reprojection_px': residuals,
                          'consistent': max(residuals) <= max_reprojection_px,
+                         'source_pixel_evidence':evidence,'visible_correspondences_supported':not any(e['failure'] for e in evidence),
                          'max_camera_baseline_m':max(baselines),'uncertainty_m':uncertainty,
                          'uncertainty_method':'conservative_one_pixel_ray_sensitivity',
                          'synchronized': len({f.timestamp for f in frames}) == 1},
@@ -156,7 +168,7 @@ def mask_cloud(frame, mask):
     points = (np.c_[x*z, y*z, z, np.ones(len(z))] @ np.linalg.inv(frame.world_to_pixel).T)[:, :3]
     center = points.mean(axis=0)
     _, singular, axes = np.linalg.svd(points-center, full_matrices=False)
-    return dict(points=points.tolist(), centroid=center.tolist(), normal=axes[-1].tolist(),
+    return dict(points=points.tolist(),source_pixels=np.c_[x,y].tolist(), centroid=center.tolist(), normal=axes[-1].tolist(),
                 principal_axis=axes[0].tolist(), frame='world', method='mask_depth_svd',
                 observation_ids=[frame.observation_id], interaction_ready=False,
                 quality={'valid_depth_fraction': float(valid.sum()/mask.sum()),

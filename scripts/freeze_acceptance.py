@@ -8,17 +8,21 @@ import tarfile
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--name',required=True)
+    parser.add_argument('--phase',choices=('diagnostic','formal'),default='formal')
     args=parser.parse_args()
     if not args.name.replace('_','').isalnum():raise SystemExit('invalid snapshot name')
     root=Path(__file__).resolve().parents[1]
     out=root/'docs/validation/localization_acceptance'/args.name;out.mkdir(parents=True,exist_ok=True)
     files=sorted(p for folder in ('src','scripts','tests') for p in (root/folder).rglob('*.py'))
     files += [root/'pyproject.toml',root/'requirements.txt',root/'docs/localization_acceptance_plan.md',
-              root/'docs/validation/localization_acceptance/run_acceptance.sh']
+              root/'docs/validation/localization_acceptance/run_acceptance.sh',root/'scripts/evaluation_targets.json',
+              root/'docs/r7_reliability_plan.md']
     hashes={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     config=dict(tasks=['CloseDrawer','OpenMicrowave','TurnOnSinkFaucet'],seed=3,repeats=3,rounds=18,
         model='qwen3.8-flash',enable_thinking=False,max_tokens=6000,scope='localization_only',
         independent_review_required=True,contact_requires_all_nine_localizations=True)
+    config.update(phase=args.phase,repeats=1 if args.phase=='diagnostic' else 3,
+        prompt_token_target=30000,evaluator='post_agent_CAD_visible_surface_v1')
     config.update(camera_size=[640,480],sam_checkpoint_name='sam3.pt',sam_worker_environment='hexa',
         environment_versions_required=True,model_transport='cloud_direct',
         entrypoint='scripts/run_cloud_direct.py',credential_mode='stdin_process_memory',

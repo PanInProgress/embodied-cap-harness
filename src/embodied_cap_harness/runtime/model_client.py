@@ -1,0 +1,30 @@
+"""Bounded inference retries; no Python or robot operation is replayed here."""
+import time
+import requests
+from .command_executor import command_checkpoint
+
+
+def complete(endpoint,key,payload,attempts,*,post=None,sleep=time.sleep,checkpoint=command_checkpoint):
+    post=post or requests.post
+    for attempt in range(4):
+        checkpoint();started=time.monotonic()
+        entry=dict(attempt=attempt+1,outcome='pending',cost='unknown_until_usage')
+        attempts.append(entry)
+        try:
+            response=post(endpoint,headers={'Authorization':'Bearer '+key},json=payload,timeout=(10,120))
+            entry.update(http_status=response.status_code)
+            if response.status_code in {429,502,503,504} and attempt<3:
+                entry['outcome']='retryable_http'
+            else:
+                response.raise_for_status();body=response.json();checkpoint()
+                entry.update(outcome='received',usage=body.get('usage'))
+                return body
+        except (requests.ConnectionError,requests.Timeout) as error:
+            entry.update(outcome='read_timeout' if isinstance(error,requests.ReadTimeout) else 'connection_or_timeout',error_type=type(error).__name__)
+            if attempt==3:raise
+        except BaseException:
+            entry['outcome']='terminal_error';raise
+        finally:entry['elapsed_seconds']=time.monotonic()-started
+        checkpoint()
+        # Check cancellation during backoff rather than sleeping a whole 8s.
+        for _ in range(2*(2**attempt)*5):checkpoint();sleep(.2)

@@ -18,6 +18,7 @@ class Subgoal:
     timeout: float = 60.
     transitions: dict = field(default_factory=dict)
     terminal: tuple = ('done',)
+    role_revision: int = 0
 
 
 class EpisodePlan:
@@ -60,6 +61,18 @@ class EpisodePlan:
         node.states[state]=handler
         if record['state']==state and record['status']=='waiting_implementation':record['status']='pending'
         self.history.append(dict(id=uid,kind='state_implemented',state=state,reason=reason))
+        if self.on_change is not None:self.on_change(self.snapshot())
+
+    def bind_roles(self,uid,roles,reason):
+        if uid not in self.nodes or not isinstance(roles,dict) or not reason:
+            raise ValueError('existing subgoal, roles and evidence-based reason required')
+        node=self.nodes[uid]
+        node.roles=deepcopy(roles);node.role_revision+=1
+        affected={uid}
+        for _ in self.nodes:
+            affected.update(k for k,n in self.nodes.items() if set(n.dependencies)&affected)
+        for k in affected:self.records[k].update(status='pending',started=None)
+        self.history.append(dict(id=uid,kind='role_revision',reason=reason,invalidated=sorted(affected)))
         if self.on_change is not None:self.on_change(self.snapshot())
 
     def assessment(self,value):
@@ -179,7 +192,7 @@ class EpisodePlan:
         if self.on_change is not None:self.on_change(self.snapshot())
 
     def snapshot(self):
-        definitions = {uid:dict(goal=n.goal,roles=n.roles,dependencies=n.dependencies,
+        definitions = {uid:dict(goal=n.goal,roles=n.roles,role_revision=n.role_revision,dependencies=n.dependencies,
             parent=n.parent,timeout=n.timeout,initial=n.initial,states=list(n.states),
             terminal=list(n.terminal),unimplemented_states=[s for s,h in n.states.items() if h is None],
             transitions=[dict(source=s,event=e,target=t) for (s,e),t in n.transitions.items()])

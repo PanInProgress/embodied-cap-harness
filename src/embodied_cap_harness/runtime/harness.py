@@ -1089,6 +1089,10 @@ class Harness:
     def _segment(self, obs, step, force=False):
         if self.world.snapshot().step == step:
             return
+        # Cached camera observables can precede the last physics integration.
+        # Forward and refresh before assigning the current timestamp/calibration.
+        self.env.sim.forward()
+        obs=self.env._get_observations(force_update=True)
         from embodied_cap_harness.world.world_input import ingest_robot_observation
         from embodied_cap_harness.perception.noise import inject_depth_noise
         noise=(lambda depth,cam:inject_depth_noise(depth,self.rng[cam])) if self.inject_synthetic_depth_noise else None

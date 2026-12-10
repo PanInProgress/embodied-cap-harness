@@ -148,7 +148,8 @@ class ExecutionHTTPService:
                 r.update(state='done', result=result)
         except BaseException as error:
             with self.lock:
-                r.update(state='fault', error={'type': type(error).__name__, 'message': str(error)})
+                r.update(state='fault', error={'type': type(error).__name__, 'message': str(error),
+                    'diagnostic':getattr(error,'diagnostic',None)})
             if self.journal:
                 self.journal.event('transport_fault', r['error'], rid)
             if not isinstance(error, Exception):

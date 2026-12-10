@@ -34,8 +34,8 @@ class Workbench:
     MOTION_METHODS=frozenset({'move_arm','set_eef_orientation','set_gripper','move_base',
         'move_torso','compliant_contact','observe','contact_status'})
     METHODS={'world':('clock','latest_observations','observation','query','validate_evidence','append',
-        'reject','get_hypothesis','robot','observation_status','target_status'),
-        'perception':('to_pixels','crop','segment','measure','bind_target','assess_geometry','compare_measurements','triangulate','intersect_plane','describe_scene')}
+        'reject','get_hypothesis','robot','observation_status','target_status','execution'),
+        'perception':('to_pixels','crop','segment','measure','diagnose','inspect_target','bind_target','assess_geometry','compare_measurements','triangulate','intersect_plane','describe_scene')}
     def __init__(self, api, root):
         self.api, self.world, self.root = api, api.world, Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
@@ -43,6 +43,7 @@ class Workbench:
         self.presented_regions = set()
         self.cache = {}
         self.sam_batches = {}
+        self.binding_failures={}
 
     def frame(self, uid):
         frame = self.world._raw.get(uid)
@@ -62,6 +63,8 @@ class Workbench:
         return frame
 
     def handle(self, operation, args, kwargs):
+        capture=getattr(self.api,'evaluation_capture',None)
+        if capture:capture()
         if operation == 'workbench':
             try:
                 return self.call(*args, **kwargs)
@@ -70,6 +73,12 @@ class Workbench:
                 raise ValueError('Unknown or missing reference in '+location+': '+repr(error.args)) from None
         if operation not in self.MOTION_METHODS:
             raise ValueError('Coding SDK exposes motion and measured observations only; benchmark truth and legacy perception protocols are not agent tools')
+        if kwargs.get('target_ref') and getattr(self.api,'require_stage_contract',False):
+            ref=kwargs['target_ref']
+            rows=[r for r in self.world.episode_records.query('Measurement') if r['payload'].get('target_ref')==ref and r['payload'].get('method')=='reviewed_target_binding']
+            from .stage_contract import current_binding
+            if not rows or not current_binding(self.world.episode_records,rows[-1],rows[-1]['payload'].get('subgoal_id')):
+                raise ValueError('target no longer matches current stage roles; rebind or replan')
         from embodied_cap_harness.runtime.python_policy import PolicyAPI
         if operation=='compliant_contact':
             ref=kwargs.get('target_ref')
@@ -152,7 +161,7 @@ class Workbench:
             if 'pixels' not in p:raise ValueError('triangulation needs source pixel correspondences')
             result=triangulate([self.frame(oid) for oid in row['observation_ids']],p['pixels'])
             q=result['quality']
-            if not q['consistent'] or not q['synchronized'] or q['max_camera_baseline_m']<.03:
+            if not q['consistent'] or not q['synchronized'] or q['max_camera_baseline_m']<.03 or not q.get('visible_correspondences_supported'):
                 raise ValueError('independent synchronized triangulation support required')
         elif p.get('method')=='ray_plane':
             if p.get('plane_record_id') is None:raise ValueError('measured plane source required before binding')
@@ -168,18 +177,42 @@ class Workbench:
             from copy import deepcopy
             before=deepcopy(self.world.target_measurements)
             sequence=self.world._next_measurement
+            from embodied_cap_harness.runtime.execution_journal import encode
+            import hashlib,json
+            from .stage_contract import latest_plan
+            signature=hashlib.sha256(encode(dict(kwargs=kw,
+                current=[f.observation_id for f in self.world.latest_observations()],
+                invalid=self.world.episode_records.invalid,presented=sorted(self.presented_regions),
+                stage_definitions=latest_plan(self.world.episode_records).get('definitions',{}))).encode()).hexdigest()
+            if signature in self.binding_failures:
+                from embodied_cap_harness.perception.diagnostics import EvidenceDiagnostic
+                prior=self.binding_failures[signature]
+                raise EvidenceDiagnostic(dict(prior,repeat_rejected=True,
+                    recovery='same parameters and evidence already rejected; query diagnostics/compute new point or reobserve; do not replay the cell'))
             try:
                 return self._call(domain,method,**kw)
-            except Exception:
+            except Exception as error:
                 self.world.target_measurements.clear()
                 self.world.target_measurements.update(before)
                 self.world._next_measurement=sequence
+                if isinstance(error,ValueError):
+                    self.binding_failures[signature]=getattr(error,'diagnostic',dict(failure_code='binding_contract_or_geometry',message=str(error)))
+                    self.world.episode_records.append('Measurement',dict(method='binding_rejection',signature=signature,
+                        parameters=kw,diagnostic=self.binding_failures[signature]),
+                        [f.observation_id for f in self.world.latest_observations()])
                 raise
         return self._call(domain,method,**kw)
 
     def _call(self, domain, method, **kw):
         records = self.world.episode_records
         if domain == 'world':
+            if method=='execution':
+                import json
+                number=kw['round_number']
+                if type(number) is not int or not 1<=number<=1000:raise ValueError('valid round_number required')
+                folder=self.root.parent/('round_'+str(number).zfill(3))
+                return dict(round_number=number,code=(folder/'cell.py').read_text() if (folder/'cell.py').exists() else None,
+                    result=json.loads((folder/'cell_result.json').read_text()) if (folder/'cell_result.json').exists() else None)
             if method == 'clock':
                 snapshot=self.world.snapshot()
                 return dict(timestamp=snapshot.timestamp,step=snapshot.step,source='measured_observation_time')
@@ -208,7 +241,8 @@ class Workbench:
                     observations=[dict(id=oid,record_id=oid,kind='Observation',payload=dict(meta),
                         current=oid in current,valid=True) for oid,meta in self.world._observations.items()]
                     return observations if kind=='Observation' else observations+records.query()
-                return records.query(kw.get('kind'))
+                rows=records.query(kw.get('kind'))
+                return [r for r in rows if r['id']==kw['record_id']] if 'record_id' in kw else rows
             if method == 'validate_evidence':
                 valid=True
                 for evidence in kw['evidence']:
@@ -227,7 +261,18 @@ class Workbench:
             if method == 'append':
                 if kw.get('kind') in {'ActionRecord', 'Observation'}:
                     raise ValueError('ActionRecord and Observation are system-authored; call api.* motion/observe primitives instead')
-                return records.append(**kw)
+                if kw.get('kind')=='Measurement' and kw.get('payload',{}).get('method') in {
+                    'sam3_box','reviewed_target_binding','binding_rejection','contact_geometry_assessment'}:
+                    raise ValueError('runtime-authored measurement method; append your Python computation under its own method name')
+                row=records.append(**kw)
+                if kw.get('kind')=='PlanRecord' and getattr(self.api,'require_stage_contract',False):
+                    from .stage_contract import current_binding
+                    for binding in records.query('Measurement'):
+                        p=binding['payload']
+                        if p.get('method')=='reviewed_target_binding' and not current_binding(records,binding,p.get('subgoal_id')):
+                            target=self.world.target_measurements.get(p['target_ref'])
+                            if target:target['semantic_evidence']['revoked']=True;target['usable_for']=['historical_search']
+                return row
             if method == 'reject':
                 if records.rows[kw['record_id']]['kind']=='ActionRecord':
                     raise ValueError('actual action receipts cannot be invalidated by Agent; append a separate interpretation')
@@ -261,6 +306,9 @@ class Workbench:
                     r['payload'].get('target_ref')==ref and
                     r['payload'].get('measurement_id')==state.get('measurement_id')]
                 ready=bool(bindings and state.get('status')=='localized' and state.get('interaction_ready'))
+                if getattr(self.api,'require_stage_contract',False):
+                    from .stage_contract import current_binding
+                    ready=ready and current_binding(records,bindings[-1],kw.get('subgoal_id'))
                 return dict(verdict='true' if ready else 'unknown',reason='current reviewed geometry supported' if ready else state.get('reason') or state['status'],
                     evidence=[dict(kind='measurement',value=bindings[-1]['id'])] if ready else [],
                     target_ref=ref,position=state.get('position'),normal=state.get('normal'),
@@ -268,6 +316,23 @@ class Workbench:
                     contact_geometry_supported=bool(ready and state.get('contact_geometry_supported',False)))
         if domain == 'perception':
             from embodied_cap_harness.perception.geometry_workbench import mask_cloud, intersect_plane, triangulate, image_coordinates, crossview_support
+            if method in {'diagnose','inspect_target'}:
+                from embodied_cap_harness.perception.diagnostics import diagnose
+                f,mask=self.regions[kw['region_id']]
+                diagnostic=diagnose(f,mask,kw['position']) if kw.get('position') is not None else None
+                if diagnostic:diagnostic['region_id']=kw['region_id']
+                if method=='diagnose':return diagnostic
+                rgb=f.rgb.copy();rgb[mask]=(rgb[mask]*.5+np.array([0,255,0])*.5).astype(np.uint8)
+                panel=Image.fromarray(rgb);draw=ImageDraw.Draw(panel)
+                if kw.get('parent_box'):draw.rectangle(kw['parent_box'],outline='yellow',width=2)
+                if diagnostic and diagnostic['inside_image']:
+                    x,y=diagnostic['projected_uv'];draw.ellipse((x-4,y-4,x+4,y+4),outline='red',width=2)
+                source=next(r for r in records.query('Measurement') if r['payload'].get('method')=='sam3_box' and r['payload'].get('region_id')==kw['region_id'])
+                return dict(region_id=kw['region_id'],record_id=source['id'],candidate_index=source['payload'].get('candidate_index'),
+                    observation_id=f.observation_id,diagnostic=diagnostic,parent_box=kw.get('parent_box'),
+                    current=f.observation_id in {v.observation_id for v in self.world.latest_observations()},
+                    overlay=dict(image_payload(np.asarray(panel)),region_id=kw['region_id']),
+                    detail=dict(region_detail(f.rgb,np.asarray(panel),kw.get('parent_box',[0,0,f.depth.shape[1],f.depth.shape[0]])),region_id=kw['region_id']))
             if method=='compare_measurements':
                 ids=kw['record_ids'];hypothesis_id=kw['hypothesis_id'];description=kw.get('point_description')
                 tolerance=float(kw.get('tolerance_m',.02))
@@ -385,6 +450,13 @@ class Workbench:
                 hypothesis=next((r for r in hypotheses if r['id']==kw['hypothesis_id']),None)
                 if hypothesis is None or not hypothesis['valid'] or f.observation_id not in hypothesis['observation_ids']:
                     raise ValueError('current supported object hypothesis required')
+                contract={}
+                if getattr(self.api,'require_stage_contract',False):
+                    from .stage_contract import binding_contract
+                    contract=binding_contract(records,kw.get('subgoal_id'),hypothesis,kw.get('part_role'))
+                    review=kw.get('review',{})
+                    if any(not review.get(k) for k in ('identity_evidence','part_relationship','alternatives')) or 'remaining_uncertainties' not in review:
+                        raise ValueError('review needs identity_evidence, part_relationship, alternatives and remaining_uncertainties; numerical consistency is not identity evidence')
                 unresolved=[r['id'] for r in records.query('Measurement') if r['valid']
                     and r['payload'].get('method')=='geometry_comparison'
                     and r['payload'].get('hypothesis_id')==hypothesis['id'] and r['payload'].get('status')=='conflict']
@@ -415,28 +487,18 @@ class Workbench:
                     raise ValueError('SAM region is contaminated by robot pixels ('+
                         format(cloud['quality']['self_overlap_fraction'],'.1%')+
                         '); inspect another view or refine the region before binding; filtering robot depth does not validate mask identity')
-                if cloud['points'] and np.min(np.linalg.norm(np.asarray(cloud['points'])-position,axis=1))>.015:
-                    raise ValueError('interaction position lacks masked surface depth support')
                 projection=f.world_to_pixel@np.r_[position,1.]
                 if projection[2]<=0:raise ValueError('interaction position behind source camera')
                 u,v=np.rint(projection[:2]/projection[2]).astype(int);height,width=mask.shape
-                if not (0<=u<width and 0<=v<height and mask[v,u] and not f.self_mask[v,u] and not f.uncertain_mask[v,u]):
-                    if not (0<=u<width and 0<=v<height):fail_kind='outside_image'
-                    elif not mask[v,u]:fail_kind='outside_mask'
-                    elif f.self_mask[v,u]:fail_kind='robot_self_mask'
-                    else:fail_kind='uncertain_boundary'
-                    clean=mask & ~f.self_mask & ~f.uncertain_mask
-                    cy,cx=np.where(clean)
-                    bbox=[int(cx.min()),int(cy.min()),int(cx.max()),int(cy.max())] if len(cx) else None
-                    hint=''
-                    if cloud['points']:
-                        pts=np.asarray(cloud['points'])
-                        nearest=float(np.min(np.linalg.norm(pts-position,axis=1)))
-                        hint=f', nearest_clean_point_dist_m={nearest:.4f}'
-                    raise ValueError(
-                        f'interaction point must project inside clean source part mask '
-                        f'(reason={fail_kind}, projected_uv=[{int(u)},{int(v)}], clean_mask_bbox={bbox}{hint}; '
-                        f'select a point from measure()["points"] that projects inside the clean mask or refine the mask)')
+                from embodied_cap_harness.perception.diagnostics import diagnose,EvidenceDiagnostic
+                diagnostic=diagnose(f,mask,position)
+                diagnostic['region_id']=kw['region_id']
+                nearest=float(np.min(np.linalg.norm(np.asarray(cloud['points'])-position,axis=1))) if cloud['points'] else None
+                diagnostic['nearest_clean_point_dist_m']=nearest
+                if diagnostic['failure_code']:raise EvidenceDiagnostic(diagnostic)
+                if nearest is not None and nearest>.015:
+                    raise EvidenceDiagnostic(dict(diagnostic,failure_code='masked_surface_depth_unsupported',
+                        message='interaction position lacks masked surface depth support'))
                 # A point in front of a measured surface is inconsistent, not
                 # merely occluded. Also reject tiny far-view masks with zero
                 # independent multi-view depth confirmation. Do both before creating any target record.
@@ -506,6 +568,7 @@ class Workbench:
                     target_ref=previous_ref
                     semantic_evidence['identity_lineage']=sorted(lineage)
                 self.world.target_measurements[target_ref]['semantic_evidence']=semantic_evidence
+                self.world.target_measurements[target_ref]['semantic_evidence'].update(contract)
                 self.world.target_measurements[target_ref].update(usable_for=['observation','coarse_approach'],
                     contact_geometry_supported=False,localization_quality=cloud['quality'],crossview_support=crossview,
                     identity_status='agent_reviewed_hypothesis',part_status='agent_reviewed_hypothesis')
@@ -514,7 +577,8 @@ class Workbench:
                     region_id=kw['region_id'],source_record_id=region_record['id'],
                     source_record_ids=[region_record['id']]+([geometry_id] if geometry_id is not None else []),
                     measurement_id=current.get('measurement_id'),position=current.get('position'),
-                    normal=current.get('normal'),hypothesis_id=hypothesis['id'],
+                    normal=current.get('normal'),**dict(contract,hypothesis_id=hypothesis['id']),
+                    target_snapshot={k:current.get(k) for k in ('position','normal','observation_id','status','usable_for','uncertainty_m','semantic_evidence','geometry_method')},
                     previous_target_ref=previous_ref,interaction_ready=current.get('interaction_ready',False)),
                     [f.observation_id])
                 return dict(current,record_id=binding['id'],crossview_support=crossview)
@@ -592,6 +656,7 @@ class Workbench:
                               detail=dict(region_detail(f.rgb,overlay,box),region_id=uid,observation_id=f.observation_id),
                               mask_quality=dict(area_pixels=int(mask.sum()),
                                   mask_bbox_pixels=mask_bbox,
+                                  mask_bbox_convention='inclusive integer pixel centers',
                                   touches_prompt_box_edges=clipped_edges,
                                   self_overlap_fraction=float((mask&f.self_mask).sum()/max(1,mask.sum())),
                                   uncertain_fraction=float((mask&f.uncertain_mask).sum()/max(1,mask.sum())),

@@ -75,7 +75,8 @@ class ContextAndDiagnosticsTests(unittest.TestCase):
             t3_imgs = [m for m in calls[2] if isinstance(m.get('content'), list) and any(p.get('type') == 'image_url' for p in m['content'])]
             self.assertEqual(len(t1_imgs), 1)
             self.assertEqual(len(t2_imgs), 1)
-            self.assertEqual(len(t3_imgs), 2)
+            self.assertEqual(len(t3_imgs), 1)
+            self.assertIn('ob-2',calls[2][-1]['content'][0]['text'])
             # No duplicate 'records' key and huge checks stripped.
             ctx_json = json.loads(calls[0][-1]['content'][0]['text'])
             self.assertNotIn('records', ctx_json)
@@ -110,15 +111,19 @@ class ContextAndDiagnosticsTests(unittest.TestCase):
             measured = bench.call('perception', 'measure', region_id='reg-ring')
             review = {'verdict': 'accepted', 'evidence': 'inspected',
                       'object_matches_task': True, 'part_belongs_to_object': True, 'mask_matches_part': True}
-            with self.assertRaisesRegex(ValueError, r'reason=outside_mask.*projected_uv=\[12,12\].*clean_mask_bbox='):
+            with self.assertRaises(ValueError) as fault:
                 bench.call('perception', 'bind_target', region_id='reg-ring', hypothesis_id=hyp['id'],
                     position=measured['centroid'], review=review)
+            self.assertEqual(fault.exception.diagnostic['failure_code'],'outside_mask')
+            self.assertEqual(fault.exception.diagnostic['pixel'],[12,12])
+            self.assertTrue(fault.exception.diagnostic['robot_self_mask'])
 
     def test_repeated_error_emits_warning(self):
         world = WorldService()
         world.ingest([Observation('ob-1', 'head', 0, 0., np.ones((8, 8)) * 2, np.eye(4),
             np.zeros((8, 8), bool), np.zeros((8, 8), bool), np.zeros((8, 8, 3), np.uint8))])
         calls = []
+        saved = {}
 
         def model(messages):
             calls.append(list(messages))
@@ -128,13 +133,15 @@ class ContextAndDiagnosticsTests(unittest.TestCase):
             harness = SimpleNamespace(world=world, instruction='locate', max_rounds=2,
                 localization_only=True, frame_count=0, _camera_mounts=lambda: {},
                 _round_observation=lambda ctx, n: None, coding_model_client=model,
-                _json=lambda p, d: None)
+                _json=lambda p, d: saved.update({str(p): d}))
             ctx = SimpleNamespace(observe_now=lambda **kw: {}, perception_frame=lambda obs: {'robot_step': 0})
             final = {'scope': 'localization_only', 'rounds': [], 'success': False}
             run_coding(harness, SimpleNamespace(world=world, ctx=ctx), final, Path(root))
             # Check round 2 feedback includes repeated_failure_warning
             fb = json.loads(calls[-1][-1]['content'][0]['text'])
-            self.assertNotIn('repeated_failure_warning', fb)
+            results=[value for key,value in sorted(saved.items()) if key.endswith('cell_result.json')]
+            self.assertNotIn('repeated_failure_warning',results[0])
+            self.assertIn('repeated_failure_warning',results[1])
             # Final messages list has round 2 feedback at the end.
             self.assertEqual(len(final['rounds']), 2)
             self.assertFalse(final['rounds'][1]['code_ok'])

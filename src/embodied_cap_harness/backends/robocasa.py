@@ -6,7 +6,10 @@ class RoboCasaBackend:
     def __init__(self, env):
         self._env = env
 
-    def observe(self):
+    def observe(self,fresh=False):
+        if fresh:
+            self._env.sim.forward()
+            return self._env._get_observations(force_update=True)
         return self._env._get_observations()
 
     def action(self, arm6=None, gripper=None, base=None, torso=None):

@@ -40,6 +40,7 @@ def main():
             seed=args.seed,max_rounds=args.rounds,out_root=args.output,localization_only=True,
             semantic_labeler=None,max_slots_semantic=0)
         h.supplied_plan='Contextual three-state search only; stop before approach or manipulation.'
+        h.offline_evaluation=True
         h.initial_task_nodes=[dict(id='locate_target',type='locate',
             goal='Use the episode instruction and observations to identify and localize the currently needed object and interaction part.',
             depends_on=[],inputs={},outputs=['target_ref'],acceptance=dict(kind='target_localized',require_3d=True))]
@@ -47,7 +48,8 @@ def main():
             result=h.run()
             report=dict(task=task,repeat=repeat,run_dir=h.run_dir,
                 program_status=result.get('status'),agent_binding_exists=False,
-                independent_localization_passed=None,localization_passed=False,
+                independent_localization_passed=result.get('independent_localization_passed'),localization_passed=False,
+                independent_evaluation=result.get('independent_evaluation'),token_usage_summary=result.get('token_usage_summary'),
                 rounds=len(result['rounds']),scope=result['scope'])
             checkpoint=Path(h.run_dir)/'world/world.json'
             if checkpoint.exists():

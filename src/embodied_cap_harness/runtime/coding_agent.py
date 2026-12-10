@@ -25,7 +25,7 @@ For a localization subgoal, a valid minimal pattern is:
  plan.add('locate', Subgoal(goal='identify the required object/part and measure usable geometry',
    precondition=lambda c: world.observation_status(), roles={'object':'task object','part':'required part'},
    states={'unconfirmed':None},initial='unconfirmed',
-   verify=lambda c: world.target_status(target_ref=c.get('target_ref')),
+   verify=lambda c: world.target_status(target_ref=c.get('target_ref'), subgoal_id='locate'),
    recovery=lambda c,e:'needs_planning'))
 Then investigate using Python cells; AFTER an accepted binding, call
  plan.tick('locate', {'target_ref':binding['target_ref']}).
@@ -161,14 +161,39 @@ Tools available in Python:
 SYSTEM_LOCALIZATION_ADDENDUM = '''
 Scope is localization_only: stop after coarse localization is verified. Do NOT pursue contact
 geometry certification (assess_geometry) or manipulation motions in this scope.
-Once bind_target succeeds on a visually reviewed clean part mask and plan.tick('locate',
-{'target_ref': binding['target_ref']}) completes the subgoal, immediately return
-{"code": "", "summary": "localization verified", "finish": true}.
-Check segment() mask_quality.touches_prompt_box_edges: if the mask is clipped by your prompt box
-edges, widen the box and re-segment instead of binding a fragmented strip.
+Once bind_target succeeds on a visually reviewed clean part mask, call plan.tick('locate',
+{'target_ref': binding['target_ref']}). The runtime stops when that evidence verifies the stage;
+no additional finish turn or contact certification is required.
+Check segment() mask_quality.touches_prompt_box_edges against the actual raw/mask boundaries.
+This flag alone does not prove clipping. A partial visible surface may support coarse localization.
 '''
 
-SYSTEM_INTERACTION_ADDENDUM = '''
+SYSTEM_R7 = '''
+Use Python to preserve the task-to-interaction-role chain. Before binding, set the subgoal roles:
+ plan.bind_roles('locate', {'object':hyp['payload']['object'], 'part':hyp['payload']['part'],
+     'hypothesis_id':hyp['id'], 'interaction':'describe intended physical interaction',
+     'purpose':'why this part is needed next'}, reason='cite visual support and counterevidence')
+ bind_target requires subgoal_id='locate', part_role=the SAME planned part, hypothesis_id=hyp['id'].
+ Review also requires identity_evidence, part_relationship, alternatives (plausible competing regions
+ and why rejected), remaining_uncertainties (list). These are hypotheses, never ground truth.
+For pulling a door with its handle, localizing door glass does not localize the handle.
+Explain another interaction strategy explicitly if it uses another part. A flat table near a faucet
+is not its control lever; depth and a fitted normal cannot establish identity or part ownership.
+Unknown identity/ownership: do not bind. Inspect the parent object AND candidate part together.
+perception.inspect_target(region_id=...,parent_box=[original pixel xyxy],position=[...]) displays
+actual mask with parent context and point projection. display it before binding.
+perception.diagnose(region_id=...,position=[...]) returns structured projection flags.
+perception.measure returns matching points and source_pixels arrays. Use numpy to project/filter
+supported points; the centroid can land in a hole. Never guess world coordinates to bypass a fault.
+A repeated rejected binding with identical sources/arguments is cached; compute new evidence or
+parameters instead of replaying the cell. Motion failures can be partial: inspect actual receipts.
+world.query(kind='ActionRecord',record_id=...) gives the full record;
+world.execution(round_number=...) gives prior code and full output. Summaries are not full evidence.
+SAM touching a prompt box does not prove clipping; inspect raw boundaries. Partial visible surfaces
+can support coarse localization; they do not prove complete part geometry or contact readiness.
+'''
+
+SYSTEM_INTERACTION_ADDENDUM = ''' 
 Full interaction scope:
  perception.assess_geometry(target_ref=...,interaction_axis=[...]) compares current measured normal,
  surface quality and independent depth support, recording unresolved conditions. A geometry check
@@ -182,39 +207,11 @@ def content_image(payload):
     return dict(type='image_url', image_url=dict(url='data:'+payload['mime']+';base64,'+payload['data']))
 
 
-_HEAVY_KEYS = {'points','mask','depth','rgb','overlay','detail','candidate_gallery','history','data'}
-_ACTION_RESULT_KEEP = ('name','state','reason','failure_layer','steps','residual','partial_execution','observation_ids','command_id')
+from embodied_cap_harness.runtime.context_projection import record_summary, project_messages
 
 
-def _compact_payload(kind, payload):
-    if not isinstance(payload, dict):
-        return payload
-    if kind == 'ActionRecord':
-        compact = {k: v for k, v in payload.items() if k in ('operation', 'args', 'kwargs', 'status', 'error', 'command_id', 'policy_request_id')}
-        res = payload.get('result')
-        if isinstance(res, dict):
-            compact['result'] = {k: res[k] for k in _ACTION_RESULT_KEEP if k in res}
-        return compact
-    out = {}
-    for k, v in payload.items():
-        if k in _HEAVY_KEYS:
-            continue
-        if isinstance(v, dict):
-            sub = {sk: sv for sk, sv in v.items() if sk not in _HEAVY_KEYS}
-            if len(json.dumps(sub, default=str)) > 1500:
-                sub = {'_truncated_keys': sorted(sub.keys())}
-            out[k] = sub
-        else:
-            out[k] = v
-    return out
-
-
-def record_summary(rows, limit=12):
-    """Keep full records queryable without injecting clouds or huge receipts every turn."""
-    summaries=[]
-    for row in rows[-limit:]:
-        summaries.append(dict(row, payload=_compact_payload(row.get('kind'), row.get('payload'))))
-    return summaries
+class ContextBudgetExceeded(RuntimeError):
+    pass
 
 
 def run_coding(harness, api, final, path):
@@ -225,17 +222,30 @@ def run_coding(harness, api, final, path):
     if hasattr(getattr(harness,'env',None),'get_ep_meta'):
         task_instruction=harness.env.get_ep_meta().get('lang') or task_instruction
     api.active_node_goal = task_instruction
+    api.require_stage_contract=True
     api.camera_mounts = harness._camera_mounts()
     api.record = lambda row: None
     api.frame_count = lambda: harness.frame_count
     workbench = Workbench(api, path/'workbench')
-    system_prompt = SYSTEM + (SYSTEM_LOCALIZATION_ADDENDUM if harness.localization_only else SYSTEM_INTERACTION_ADDENDUM)
+    evaluator=None
+    if getattr(harness,'offline_evaluation',False):
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'scripts'))
+        from offline_acceptance import Recorder
+        evaluator=Recorder(harness);api.evaluation_capture=evaluator.capture
+    system_prompt = SYSTEM + SYSTEM_R7 + (SYSTEM_LOCALIZATION_ADDENDUM if harness.localization_only else SYSTEM_INTERACTION_ADDENDUM)
     messages = [dict(role='system', content=system_prompt),dict(role='user',content=json.dumps(dict(
         task=task_instruction,user_instruction=harness.instruction,scope=final['scope'])))]
     model = getattr(harness, 'coding_model', None) or 'qwen3.8-flash'
     client = getattr(harness, 'coding_model_client', None)
     def request(context=None):
-        request_messages=messages if context is None else context
+        if context is None:
+            request_messages,trace=project_messages(messages)
+            final.setdefault('context_projections',[]).append(trace)
+            workbench.presented_regions=set(trace.get('visible_region_ids',[]))
+            if trace.get('estimated_tokens',0)>30000:
+                raise ContextBudgetExceeded('required visual/context evidence exceeds conservative budget; no camera or active mask silently removed')
+        else:request_messages=context
         if client is not None:
             return client(request_messages)
         mailbox=os.environ.get('HARNESS_MODEL_MAILBOX')
@@ -247,38 +257,24 @@ def run_coding(harness, api, final, path):
             if 'error' in body:raise RuntimeError('local_model_relay:'+body['error'])
             final.setdefault('model_usage',[]).append(body.get('usage'))
             return body['content']
-        import time
-        import requests
         from embodied_cap_harness.planning.llm_planner import API
         from embodied_cap_harness.runtime.credentials import model_key
-        key = model_key()
-        payload = dict(model=model, messages=request_messages, max_tokens=6000,
-                       response_format={'type':'json_object'}, enable_thinking=False)
-        last_error = None
-        for attempt in range(4):
-            try:
-                response = requests.post(API, headers={'Authorization':'Bearer '+key},
-                    json=payload, timeout=(10,120))
-                if response.status_code in {429, 502, 503, 504} and attempt < 3:
-                    time.sleep(2 * (2 ** attempt))
-                    continue
-                response.raise_for_status()
-                body = response.json()
-                final.setdefault('model_usage', []).append(body.get('usage'))
-                return body['choices'][0]['message']['content']
-            except (requests.ConnectionError, requests.Timeout) as error:
-                last_error = error
-                if attempt < 3:
-                    time.sleep(2 * (2 ** attempt))
-                    continue
-                raise
-        raise last_error
+        from embodied_cap_harness.runtime.model_client import complete
+        payload=dict(model=model,messages=request_messages,max_tokens=6000,
+            response_format={'type':'json_object'},enable_thinking=False)
+        body=complete(API,model_key(),payload,final.setdefault('model_attempts',[]))
+        usage=body.get('usage') or {}
+        final.setdefault('model_usage',[]).append(usage)
+        if usage.get('prompt_tokens',0)>30000:
+            raise ContextBudgetExceeded('provider prompt_tokens exceeds frozen 30000 target; response not executed')
+        return body['choices'][0]['message']['content']
     workbench.semantic_client=request
     workbench.semantic_model_version=model
     session = CodingSession(workbench.handle, seconds=float(os.environ.get('HARNESS_POLICY_MAX_SECONDS','300')),
         journal=getattr(api,'execution_journal',None))
     last_sent_obs_ids = None
     last_error_sig = None
+    recent_cells = []
     try:
         harness._round_observation(api.ctx, 1)
         for turn in range(1, harness.max_rounds+1):
@@ -286,6 +282,7 @@ def run_coding(harness, api, final, path):
             folder.mkdir(exist_ok=True)
             harness.round_dir = folder
             current = harness.world.latest_observations()
+            if evaluator:evaluator.capture()
             cur_obs_ids = tuple(f.observation_id for f in current)
             obs_changed = cur_obs_ids != last_sent_obs_ids
             robot_state=workbench.call('world','robot')
@@ -301,15 +298,18 @@ def run_coding(harness, api, final, path):
                 execution_history=record_summary(harness.world.episode_records.query('ActionRecord'), limit=6),
                 target_hypotheses=record_summary(harness.world.episode_records.query('ObjectHypothesis'), limit=8),
                 measurements=record_summary(harness.world.episode_records.query('Measurement'), limit=8),
-                stage_plans=record_summary(harness.world.episode_records.query('PlanRecord'), limit=1))
+                rejection_memory=[dict(record_id=i,reason=reason) for i,reason in list(harness.world.episode_records.invalid.items())[-12:]],
+                stage_plans=record_summary(harness.world.episode_records.query('PlanRecord'), limit=1),
+                recent_python_cells=recent_cells[-5:])
             context = [dict(type='text', text=json.dumps(ctx_payload, default=str))]
-            if obs_changed:
-                for frame in current:
-                    context.append(dict(type='text',text='CURRENT '+frame.camera_id+' '+frame.observation_id))
-                    context.append(content_image(image_payload(frame.rgb)))
-                last_sent_obs_ids = cur_obs_ids
+            for frame in current:
+                context.append(dict(type='text',text='CURRENT '+frame.camera_id+' '+frame.observation_id))
+                context.append(content_image(image_payload(frame.rgb)))
+            last_sent_obs_ids=cur_obs_ids
             messages.append(dict(role='user', content=context))
-            raw = request()
+            try:raw=request()
+            except ContextBudgetExceeded as error:
+                final.update(status='context_budget_exceeded',budget_error=str(error));break
             harness._json(folder/'model_response.json',raw)
             protocol_error=None
             try:
@@ -347,12 +347,17 @@ def run_coding(harness, api, final, path):
                 ready=[]
                 for target_ref in harness.world.target_measurements:
                     measured=resolve_measurement(harness.world,target_ref)
-                    if measured.get('status')=='localized' and measured.get('interaction_ready'):
+                    stage=harness.world.target_measurements[target_ref].get('semantic_evidence',{}).get('subgoal_id')
+                    if workbench.call('world','target_status',target_ref=target_ref,subgoal_id=stage)['verdict']=='true':
                         ready.append(target_ref)
                 result['reviewed_target_refs']=ready
                 if not ready:
                     missing.append('No reviewed measured target binding. A segmentation or centroid alone is not accepted localization.')
+            result['displayed_region_ids']=list(dict.fromkeys(item.get('region_id') for item in result.get('displays',[]) if item.get('region_id')))
             result['remaining_requirements']=missing
+            recent_cells.append(dict(round=turn,summary=reply.get('summary',''),
+                code=reply['code'][:900],ok=result['ok'],stdout=result.get('stdout','')[:400],
+                error=(result.get('error') or '')[-500:],evidence_progress=result['evidence_progress']))
             harness._json(folder/'cell_result.json',result)
             feedback = [dict(type='text',text=json.dumps({k:v for k,v in result.items() if k!='displays'}))]
             for item in result.get('displays',[]):
@@ -368,6 +373,9 @@ def run_coding(harness, api, final, path):
             if final['success']:
                 final['status'] = 'success'
                 break
+            if harness.localization_only and result['ok'] and not missing:
+                final['status']='localization_stage_verified'
+                break
             if reply.get('finish') and result['ok'] and not missing:
                 final['status'] = 'agent_finished_unverified'
                 break
@@ -375,6 +383,17 @@ def run_coding(harness, api, final, path):
             final['status'] = 'decision_budget_exhausted'
     finally:
         session.close()
+        if evaluator:
+            try:
+                audit=evaluator.finish(workbench,path,agent_closed=session.closed)
+                final['independent_evaluation']=dict(
+                    all_bindings_pass=audit['all_bindings_pass'],false_release_count=audit['false_release_count'],
+                    unreviewed_binding_ids=audit['unreviewed_binding_ids'],review='independent_truth/review.json')
+                final['independent_localization_passed']=bool(audit['all_bindings_pass'] and
+                    final.get('status')=='localization_stage_verified')
+            except Exception as error:
+                final['independent_evaluation']=dict(status='unknown',error=type(error).__name__+': '+str(error))
+                final['independent_localization_passed']=False
         usages = [u for u in final.get('model_usage', []) if isinstance(u, dict)]
         if usages:
             final['token_usage_summary'] = dict(

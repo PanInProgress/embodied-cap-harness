@@ -22,6 +22,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--detach',action='store_true')
     parser.add_argument('--output',default='outputs/localization')
+    parser.add_argument('--phase',choices=('diagnostic','formal'),default='formal')
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     os.chdir(root)
@@ -36,13 +37,13 @@ def main():
         (root/'.direct_owner').mkdir() # no automatic duplicate launch after uncertainty
         with open(root/'direct.log','ab',buffering=0) as log:
             worker=subprocess.Popen([sys.executable,'-u',str(Path(__file__).resolve()),
-                '--output',args.output],stdin=subprocess.PIPE,stdout=log,stderr=log,
+                '--output',args.output,'--phase',args.phase],stdin=subprocess.PIPE,stdout=log,stderr=log,
                 env=child_environment(),start_new_session=True)
             try:
                 worker.stdin.write((key+'\n').encode());worker.stdin.close()
             finally:key=None
         receipt=dict(pid=worker.pid,transport='cloud_direct',credential_mode='stdin_process_memory',
-                     output=args.output)
+                     output=args.output,phase=args.phase)
         (root/'direct_start_receipt.json').write_text(json.dumps(receipt))
         print(json.dumps(receipt),flush=True)
         return
@@ -60,6 +61,8 @@ def main():
     from verify_acceptance import verify
     result=verify(root,cloud=True)
     if not result['valid']:raise RuntimeError('frozen cloud source mismatch')
+    manifest=json.loads((root/'freeze.json').read_text())
+    if manifest['config'].get('phase')!=args.phase:raise RuntimeError('phase differs from frozen configuration')
     (root/'freeze_verification.json').write_text(json.dumps(result))
     def environment(path):
         subprocess.run([sys.executable,'scripts/record_acceptance_environment.py',path],check=True,env=child_environment())
@@ -67,13 +70,15 @@ def main():
     with temporary_model_key(key):
         key=None
         sys.argv=['scripts/validate_localization_only.py','--tasks','CloseDrawer','OpenMicrowave',
-            'TurnOnSinkFaucet','--seed','3','--rounds','18','--repeats','3','--output',args.output]
+            'TurnOnSinkFaucet','--seed','3','--rounds','18','--repeats',
+            str(manifest['config']['repeats']),'--output',args.output]
         try:
             runpy.run_path(str(root/'scripts/validate_localization_only.py'),run_name='__main__')
         finally:
             environment('environment_after.json')
-            subprocess.run([sys.executable,'scripts/export_acceptance_review.py',args.output],env=child_environment())
             (root/'freeze_verification_after.json').write_text(json.dumps(verify(root,cloud=True)))
+            subprocess.run([sys.executable,'scripts/export_acceptance_review.py',args.output],env=child_environment())
+            subprocess.run([sys.executable,'scripts/evaluate_acceptance_gate.py',args.output],env=child_environment())
 
 
 if __name__=='__main__':main()

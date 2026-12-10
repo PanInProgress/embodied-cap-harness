@@ -24,12 +24,24 @@ def draw_target(draw,frame,target):
 
 
 def export(root):
-    index=[];summaries=[]
+    index=[];summaries=[];publications=[]
     for run in sorted(Path(root).glob('*seed*')):
         checkpoint=run/'world/world.json'
         if not checkpoint.exists():continue
         world=json.loads(checkpoint.read_text());ledger=world.get('episode_records',{})
+        reviewfile=run/'independent_truth/review.json'
+        truth=json.loads(reviewfile.read_text()) if reviewfile.exists() else {}
+        candidate_reviews={r['record_id']:r for r in truth.get('candidate_reviews',[])}
+        binding_reviews={r['binding_record_id']:r for r in truth.get('published_bindings',[])}
         rows=ledger.get('rows',[]);invalid=ledger.get('invalid',{})
+        for binding in rows:
+            p=binding['payload']
+            if p.get('method')!='reviewed_target_binding':continue
+            publications.append(dict(run=run.name,record_id=binding['id'],region_id=p.get('region_id'),
+                target_ref=p['target_ref'],snapshot=p.get('target_snapshot',p),
+                image=str(run/'independent_review'/('binding_'+str(binding['id'])+'.png')),
+                revoked=str(binding['id']) in invalid or binding['id'] in invalid,
+                independent_review=binding_reviews.get(binding['id'],{'verdict':'unknown','reason':'missing post-Agent surface review'})))
         frames={};digests={}
         for meta in world['observations']:
             if not meta.get('blob'):continue
@@ -88,11 +100,25 @@ def export(root):
                     usable_for=target.get('usable_for',[]),revoked=target.get('semantic_evidence',{}).get('revoked',False)))
             name='region_'+str(row['id'])
             image.save(out/(name+'.png'));Image.fromarray(frame.rgb).save(out/(name+'_raw.png'))
+            for binding in rows:
+                bp=binding['payload']
+                if bp.get('method')=='reviewed_target_binding' and bp.get('region_id')==p['region_id']:
+                    publication=Image.fromarray(overlay);d=ImageDraw.Draw(publication)
+                    d.rectangle(p['box'],outline='magenta',width=2)
+                    point=bp.get('target_snapshot',bp)
+                    if point.get('position') is not None:draw_target(d,frame,point)
+                    publication.save(out/('binding_'+str(binding['id'])+'.png'))
             index.append(dict(run=run.name,record_id=row['id'],region_id=p['region_id'],source_observation=uid,
                 box=p['box'],candidate_index=selected,sam_score=score,image=str(out/(name+'.png')),points=points,
                 invalidated=str(row['id']) in invalid or row['id'] in invalid,
                 self_overlap_fraction=float((mask&frame.self_mask).sum()/max(1,mask.sum())),
                 object_review='pending',part_review='pending',mask_review='pending',geometry_review='pending',independent_verdict='pending'))
+            reviewed=candidate_reviews.get(row['id'])
+            if reviewed:
+                for key in ('object_review','part_review','mask_review','geometry_review'):
+                    index[-1][key]=reviewed.get(key,'unknown')
+                index[-1].update(independent_verdict=reviewed['verdict'],review_scope='candidate region; publication verdicts separate',
+                    review_method=reviewed.get('review_method'),rgb_sha256=reviewed.get('rgb_sha256'))
         cells=[json.loads(p.read_text()) for p in sorted(run.glob('round_*/cell_result.json'))]
         actions=[r for r in rows if r['kind']=='ActionRecord'];searches=[r for r in rows if r['kind']=='SearchRecord']
         runfile=run/'run.json';metadata=json.loads(runfile.read_text()) if runfile.exists() else {}
@@ -101,12 +127,13 @@ def export(root):
             observation_motion_attempts=sum(a['payload'].get('operation') in {'move_arm','move_base','move_torso','set_eef_orientation'} for a in actions),
             observation_queries=sum(a['payload'].get('operation')=='observe' for a in actions),
             rejected_records=len(invalid),
-            model_usage=metadata.get('model_usage',[]),independent_localization_passed=None,
+            model_usage=metadata.get('model_usage',[]),independent_localization_passed=metadata.get('independent_localization_passed'),
             target_entries=len(world.get('target_measurements',[])),
             unresolved_requirements=cells[-1].get('remaining_requirements') if cells else ['no completed cell'],
             action_details=[dict(record_id=a['id'],payload=a['payload']) for a in actions]))
     Path(root,'review_index.json').write_text(json.dumps(index,indent=2))
     Path(root,'review_summary.json').write_text(json.dumps(summaries,indent=2))
+    Path(root,'publication_index.json').write_text(json.dumps(publications,indent=2))
     print(json.dumps(dict(runs=len(summaries),regions=len(index),independent_acceptance='requires_review')))
 
 

@@ -154,7 +154,7 @@ class PrimitiveContext:
         return result
 
     def observe_now(self, force=False):
-        obs = self.backend.observe()
+        obs = self.backend.observe(fresh=force)
         self.robot_estimator.update(obs, self.step_count)
         if self.segment_fn is not None:
             self.segment_fn(obs, self.step_count, force=force)

@@ -1,0 +1,3479 @@
+{
+  "scope": "host-only calibration; no results published to world or Agent",
+  "runs": [
+    {
+      "run": "CloseDrawer_seed3_20261211T081425Z_07b3f0",
+      "errors": [
+        {
+          "round": "round_005",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 18, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: insufficient depth support\n",
+          "diagnostic": null
+        },
+        {
+          "round": "round_008",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 15, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: insufficient depth support\n",
+          "diagnostic": null
+        },
+        {
+          "round": "round_009",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 29, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: display this region overlay and inspect the returned image in the next Agent turn before semantic binding\n",
+          "diagnostic": null
+        },
+        {
+          "round": "round_010",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 10, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: current supported object hypothesis required: {\"failure_code\": \"hypothesis_source_mismatch\", \"reason\": \"current supported object hypothesis required\", \"hypothesis_id\": 15, \"hypothesis_observation_ids\": [\"ob-9-robot0_eye_in_hand\"], \"region_observation_id\": \"ob-9-robot0_agentview_left\", \"current_observation_ids\": [\"ob-9-robot0_agentview_left\", \"ob-9-robot0_agentview_right\", \"ob-9-robot0_eye_in_hand\"], \"recovery\": \"Inspect new clean parent/part images. Reject wrong candidate, or revise hypothesis with actual new evidence using supersedes; update plan.bind_roles. Do not merely relabel old evidence.\"}\n",
+          "diagnostic": {
+            "current_observation_ids": [
+              "ob-9-robot0_agentview_left",
+              "ob-9-robot0_agentview_right",
+              "ob-9-robot0_eye_in_hand"
+            ],
+            "failure_code": "hypothesis_source_mismatch",
+            "hypothesis_id": 15,
+            "hypothesis_observation_ids": [
+              "ob-9-robot0_eye_in_hand"
+            ],
+            "reason": "current supported object hypothesis required",
+            "recovery": "Inspect new clean parent/part images. Reject wrong candidate, or revise hypothesis with actual new evidence using supersedes; update plan.bind_roles. Do not merely relabel old evidence.",
+            "region_observation_id": "ob-9-robot0_agentview_left"
+          }
+        },
+        {
+          "round": "round_011",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 35, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: review.alternatives must cite actual visible competing objects/regions and why they were excluded: {\"failure_code\": \"alternatives_missing\", \"reason\": \"review.alternatives must cite actual visible competing objects/regions and why they were excluded\", \"alternatives\": \"None\"}\n",
+          "diagnostic": {
+            "alternatives": "None",
+            "failure_code": "alternatives_missing",
+            "reason": "review.alternatives must cite actual visible competing objects/regions and why they were excluded"
+          }
+        },
+        {
+          "round": "round_012",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 6, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: measurement does not qualify for current coarse localization; no target published: {\"failure_code\": \"binding_not_current_or_qualified\", \"reason\": \"measurement does not qualify for current coarse localization; no target published\", \"status\": \"stale_evidence\", \"measurement_reason\": \"target_requires_current_reobservation\", \"uncertainty_m\": 0.014851087038176138, \"max_uncertainty_m\": 0.02, \"observation_id\": \"ob-9-robot0_agentview_left\", \"region_id\": \"2e5e34fab0ba4ba0ba5bb9ff1b879659\", \"recovery\": \"inspect quality and current clean views; improve support or reobserve, then revise evidence; do not replay unchanged binding\"}\n",
+          "diagnostic": {
+            "failure_code": "binding_not_current_or_qualified",
+            "max_uncertainty_m": 0.02,
+            "measurement_reason": "target_requires_current_reobservation",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "reason": "measurement does not qualify for current coarse localization; no target published",
+            "recovery": "inspect quality and current clean views; improve support or reobserve, then revise evidence; do not replay unchanged binding",
+            "region_id": "2e5e34fab0ba4ba0ba5bb9ff1b879659",
+            "status": "stale_evidence",
+            "uncertainty_m": 0.014851087038176138
+          }
+        },
+        {
+          "round": "round_013",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 25, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: display this region overlay and inspect the returned image in the next Agent turn before semantic binding\n",
+          "diagnostic": null
+        },
+        {
+          "round": "round_014",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 6, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: measurement does not qualify for current coarse localization; no target published: {\"failure_code\": \"binding_not_current_or_qualified\", \"reason\": \"measurement does not qualify for current coarse localization; no target published\", \"status\": \"stale_evidence\", \"measurement_reason\": \"target_requires_current_reobservation\", \"uncertainty_m\": 0.015066365781624088, \"max_uncertainty_m\": 0.02, \"observation_id\": \"ob-9-robot0_agentview_left\", \"region_id\": \"e6f4d5049e7f49c7bf9c19ecd0952d8b\", \"recovery\": \"inspect quality and current clean views; improve support or reobserve, then revise evidence; do not replay unchanged binding\"}\n",
+          "diagnostic": {
+            "failure_code": "binding_not_current_or_qualified",
+            "max_uncertainty_m": 0.02,
+            "measurement_reason": "target_requires_current_reobservation",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "reason": "measurement does not qualify for current coarse localization; no target published",
+            "recovery": "inspect quality and current clean views; improve support or reobserve, then revise evidence; do not replay unchanged binding",
+            "region_id": "e6f4d5049e7f49c7bf9c19ecd0952d8b",
+            "status": "stale_evidence",
+            "uncertainty_m": 0.015066365781624088
+          }
+        },
+        {
+          "round": "round_016",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 10, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: measurement does not qualify for current coarse localization; no target published: {\"failure_code\": \"binding_not_current_or_qualified\", \"reason\": \"measurement does not qualify for current coarse localization; no target published\", \"status\": \"stale_evidence\", \"measurement_reason\": \"target_requires_current_reobservation\", \"uncertainty_m\": 0.015066365781624088, \"max_uncertainty_m\": 0.02, \"observation_id\": \"ob-9-robot0_agentview_left\", \"region_id\": \"e6f4d5049e7f49c7bf9c19ecd0952d8b\", \"recovery\": \"inspect quality and current clean views; improve support or reobserve, then revise evidence; do not replay unchanged binding\"}\n",
+          "diagnostic": {
+            "failure_code": "binding_not_current_or_qualified",
+            "max_uncertainty_m": 0.02,
+            "measurement_reason": "target_requires_current_reobservation",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "reason": "measurement does not qualify for current coarse localization; no target published",
+            "recovery": "inspect quality and current clean views; improve support or reobserve, then revise evidence; do not replay unchanged binding",
+            "region_id": "e6f4d5049e7f49c7bf9c19ecd0952d8b",
+            "status": "stale_evidence",
+            "uncertainty_m": 0.015066365781624088
+          }
+        }
+      ],
+      "projections": {
+        "baseline": {
+          "estimated_tokens": 30155,
+          "text_bytes": 72423,
+          "current_cameras_identical": true,
+          "assistant_cells": 16
+        },
+        "candidate": {
+          "estimated_tokens": 29838,
+          "text_bytes": 71587,
+          "current_cameras_identical": true,
+          "assistant_cells": 16
+        }
+      },
+      "regions": [
+        {
+          "record_id": 13,
+          "observation_id": "ob-9-robot0_agentview_left",
+          "method": "sam3_box",
+          "details": {
+            "connectivity": 4,
+            "component_count": 4,
+            "components": [
+              {
+                "component_id": 1,
+                "area_pixels": 24728,
+                "box": [
+                  4,
+                  353,
+                  319,
+                  480
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0659113758737575,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.4123665480427046,
+                "visible_reference_coverage": 0.9751362723534475
+              },
+              {
+                "component_id": 2,
+                "area_pixels": 1,
+                "box": [
+                  72,
+                  382,
+                  73,
+                  383
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.10410200959437,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 3,
+                "area_pixels": 2,
+                "box": [
+                  75,
+                  382,
+                  77,
+                  383
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.1009945062954638,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 4,
+                "area_pixels": 1,
+                "box": [
+                  74,
+                  383,
+                  75,
+                  384
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.1093494784251998,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              }
+            ],
+            "point_component_id": null,
+            "bbox_fill_ratio": 0.6182227221597301,
+            "semantic_status": "unknown; component membership and point location do not prove object or part identity"
+          },
+          "binding": null
+        },
+        {
+          "record_id": 14,
+          "observation_id": "ob-9-robot0_eye_in_hand",
+          "method": "sam3_box",
+          "details": {
+            "connectivity": 4,
+            "component_count": 23,
+            "components": [
+              {
+                "component_id": 1,
+                "area_pixels": 11405,
+                "box": [
+                  225,
+                  404,
+                  415,
+                  480
+                ],
+                "valid_depth_fraction": 0.40604997807978954,
+                "median_depth_m": 0.05381532487806603,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 2,
+                "area_pixels": 2,
+                "box": [
+                  377,
+                  412,
+                  379,
+                  413
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.0574279710686686,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 3,
+                "area_pixels": 1,
+                "box": [
+                  372,
+                  417,
+                  373,
+                  418
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05589002757925388,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 4,
+                "area_pixels": 4,
+                "box": [
+                  377,
+                  418,
+                  380,
+                  420
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05529043578150538,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 5,
+                "area_pixels": 1,
+                "box": [
+                  374,
+                  419,
+                  375,
+                  420
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05524942455498792,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 6,
+                "area_pixels": 1,
+                "box": [
+                  225,
+                  427,
+                  226,
+                  428
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05299215310397881,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 7,
+                "area_pixels": 1,
+                "box": [
+                  221,
+                  434,
+                  222,
+                  435
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.051153104783865665,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 8,
+                "area_pixels": 14,
+                "box": [
+                  228,
+                  446,
+                  231,
+                  453
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 9,
+                "area_pixels": 2,
+                "box": [
+                  225,
+                  447,
+                  227,
+                  448
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 10,
+                "area_pixels": 1,
+                "box": [
+                  405,
+                  452,
+                  406,
+                  453
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 11,
+                "area_pixels": 16,
+                "box": [
+                  408,
+                  455,
+                  412,
+                  463
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 12,
+                "area_pixels": 1,
+                "box": [
+                  234,
+                  460,
+                  235,
+                  461
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 13,
+                "area_pixels": 1,
+                "box": [
+                  405,
+                  462,
+                  406,
+                  463
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 14,
+                "area_pixels": 4,
+                "box": [
+                  251,
+                  466,
+                  254,
+                  468
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 15,
+                "area_pixels": 4,
+                "box": [
+                  234,
+                  467,
+                  236,
+                  469
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 16,
+                "area_pixels": 1,
+                "box": [
+                  234,
+                  470,
+                  235,
+                  471
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 17,
+                "area_pixels": 1,
+                "box": [
+                  245,
+                  472,
+                  246,
+                  473
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 18,
+                "area_pixels": 2,
+                "box": [
+                  238,
+                  473,
+                  239,
+                  475
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 19,
+                "area_pixels": 1,
+                "box": [
+                  234,
+                  474,
+                  235,
+                  475
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 20,
+                "area_pixels": 9,
+                "box": [
+                  418,
+                  474,
+                  422,
+                  478
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 21,
+                "area_pixels": 2,
+                "box": [
+                  234,
+                  477,
+                  236,
+                  478
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 22,
+                "area_pixels": 1,
+                "box": [
+                  238,
+                  477,
+                  239,
+                  478
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 23,
+                "area_pixels": 1,
+                "box": [
+                  243,
+                  477,
+                  244,
+                  478
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              }
+            ],
+            "point_component_id": null,
+            "bbox_fill_ratio": 0.7512437810945274,
+            "semantic_status": "unknown; component membership and point location do not prove object or part identity"
+          },
+          "binding": null
+        },
+        {
+          "record_id": 16,
+          "observation_id": "ob-9-robot0_agentview_left",
+          "method": "sam3_box",
+          "details": {
+            "connectivity": 4,
+            "component_count": 25,
+            "components": [
+              {
+                "component_id": 1,
+                "area_pixels": 2,
+                "box": [
+                  191,
+                  439,
+                  193,
+                  440
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.1146089605731468,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 2,
+                "area_pixels": 1802,
+                "box": [
+                  95,
+                  440,
+                  196,
+                  476
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8776238819240935,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.9567147613762487,
+                "visible_reference_coverage": 0.1648656402409869
+              },
+              {
+                "component_id": 3,
+                "area_pixels": 3,
+                "box": [
+                  189,
+                  440,
+                  191,
+                  442
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.1024482843529122,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 4,
+                "area_pixels": 1,
+                "box": [
+                  194,
+                  447,
+                  195,
+                  448
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8980387843555382,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 5,
+                "area_pixels": 1,
+                "box": [
+                  94,
+                  452,
+                  95,
+                  453
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.074275112855689,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 6,
+                "area_pixels": 1,
+                "box": [
+                  103,
+                  452,
+                  104,
+                  453
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0749046389261656,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 7,
+                "area_pixels": 1,
+                "box": [
+                  112,
+                  452,
+                  113,
+                  453
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0672833869772695,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 8,
+                "area_pixels": 1,
+                "box": [
+                  196,
+                  452,
+                  197,
+                  453
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8810033117772349,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 9,
+                "area_pixels": 1,
+                "box": [
+                  101,
+                  454,
+                  102,
+                  455
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0689526853671487,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 10,
+                "area_pixels": 1,
+                "box": [
+                  85,
+                  455,
+                  86,
+                  456
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0722395192653362,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 11,
+                "area_pixels": 1,
+                "box": [
+                  87,
+                  457,
+                  88,
+                  458
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0628455152990453,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 12,
+                "area_pixels": 1,
+                "box": [
+                  185,
+                  457,
+                  186,
+                  458
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8824452602523583,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 13,
+                "area_pixels": 3,
+                "box": [
+                  185,
+                  460,
+                  187,
+                  462
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.892208981834787,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0002868891651525294
+              },
+              {
+                "component_id": 14,
+                "area_pixels": 1,
+                "box": [
+                  183,
+                  462,
+                  184,
+                  463
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8945527011784732,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 15,
+                "area_pixels": 4,
+                "box": [
+                  176,
+                  463,
+                  178,
+                  465
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8873432112080366,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0003825188868700392
+              },
+              {
+                "component_id": 16,
+                "area_pixels": 2,
+                "box": [
+                  180,
+                  464,
+                  182,
+                  465
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8934159338937205,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0001912594434350196
+              },
+              {
+                "component_id": 17,
+                "area_pixels": 1,
+                "box": [
+                  185,
+                  464,
+                  186,
+                  465
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8954957834853707,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 18,
+                "area_pixels": 11,
+                "box": [
+                  175,
+                  465,
+                  180,
+                  469
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8957925806313168,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0010519269388926079
+              },
+              {
+                "component_id": 19,
+                "area_pixels": 7,
+                "box": [
+                  180,
+                  466,
+                  186,
+                  468
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.9024094612273527,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0006694080520225686
+              },
+              {
+                "component_id": 20,
+                "area_pixels": 1,
+                "box": [
+                  174,
+                  469,
+                  175,
+                  470
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8969475846324042,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 21,
+                "area_pixels": 1,
+                "box": [
+                  105,
+                  470,
+                  106,
+                  471
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8569150200417417,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 22,
+                "area_pixels": 1,
+                "box": [
+                  172,
+                  470,
+                  173,
+                  471
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.896749874003002,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 23,
+                "area_pixels": 2,
+                "box": [
+                  176,
+                  470,
+                  178,
+                  471
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.9062395038619233,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0001912594434350196
+              },
+              {
+                "component_id": 24,
+                "area_pixels": 1,
+                "box": [
+                  134,
+                  472,
+                  135,
+                  473
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8787338532667656,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 25,
+                "area_pixels": 4,
+                "box": [
+                  131,
+                  473,
+                  133,
+                  475
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8779462765175239,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0003825188868700392
+              }
+            ],
+            "point_component_id": null,
+            "bbox_fill_ratio": 0.44763513513513514,
+            "semantic_status": "unknown; component membership and point location do not prove object or part identity"
+          },
+          "binding": null
+        },
+        {
+          "record_id": 17,
+          "observation_id": "ob-9-robot0_eye_in_hand",
+          "method": "sam3_box",
+          "details": {
+            "connectivity": 4,
+            "component_count": 95,
+            "components": [
+              {
+                "component_id": 1,
+                "area_pixels": 2,
+                "box": [
+                  145,
+                  387,
+                  147,
+                  388
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.08633459880127936,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 2,
+                "area_pixels": 16,
+                "box": [
+                  148,
+                  387,
+                  153,
+                  391
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.0869468439816585,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 3,
+                "area_pixels": 1,
+                "box": [
+                  163,
+                  387,
+                  164,
+                  388
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.08854905598047247,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 4,
+                "area_pixels": 8,
+                "box": [
+                  143,
+                  390,
+                  146,
+                  394
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.08554937980533128,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 5,
+                "area_pixels": 3,
+                "box": [
+                  144,
+                  397,
+                  146,
+                  399
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.08565205853956492,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 6,
+                "area_pixels": 3,
+                "box": [
+                  150,
+                  397,
+                  153,
+                  398
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.08715712342032948,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 7,
+                "area_pixels": 1,
+                "box": [
+                  176,
+                  397,
+                  177,
+                  398
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.08856651739876292,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 8,
+                "area_pixels": 1,
+                "box": [
+                  203,
+                  397,
+                  204,
+                  398
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.10319228613810602,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 9,
+                "area_pixels": 4,
+                "box": [
+                  162,
+                  400,
+                  165,
+                  402
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.08853669035960686,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 10,
+                "area_pixels": 1,
+                "box": [
+                  167,
+                  400,
+                  168,
+                  401
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.08856932042969616,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 11,
+                "area_pixels": 4,
+                "box": [
+                  314,
+                  400,
+                  316,
+                  403
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8752886927107446,
+                "robot_fraction": 0.25,
+                "uncertain_fraction": 0.75
+              },
+              {
+                "component_id": 12,
+                "area_pixels": 5,
+                "box": [
+                  317,
+                  400,
+                  320,
+                  402
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8809963397753834,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.6
+              },
+              {
+                "component_id": 13,
+                "area_pixels": 6,
+                "box": [
+                  322,
+                  400,
+                  325,
+                  402
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8827588197855849,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.5
+              },
+              {
+                "component_id": 14,
+                "area_pixels": 18,
+                "box": [
+                  326,
+                  400,
+                  333,
+                  405
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.0620948709834917,
+                "robot_fraction": 0.6666666666666666,
+                "uncertain_fraction": 0.2222222222222222
+              },
+              {
+                "component_id": 15,
+                "area_pixels": 2,
+                "box": [
+                  173,
+                  402,
+                  175,
+                  403
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.06271142400413501,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 16,
+                "area_pixels": 20524,
+                "box": [
+                  160,
+                  402,
+                  498,
+                  480
+                ],
+                "valid_depth_fraction": 0.44747612551159616,
+                "median_depth_m": 0.054112939496489654,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 9.744689144416293e-05
+              },
+              {
+                "component_id": 17,
+                "area_pixels": 3,
+                "box": [
+                  171,
+                  403,
+                  173,
+                  405
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.062071232975679964,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 18,
+                "area_pixels": 2,
+                "box": [
+                  176,
+                  403,
+                  177,
+                  405
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.06179281973545264,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 19,
+                "area_pixels": 2,
+                "box": [
+                  197,
+                  404,
+                  199,
+                  405
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.06150438605919302,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 20,
+                "area_pixels": 1,
+                "box": [
+                  270,
+                  404,
+                  271,
+                  405
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.061491653612923275,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 21,
+                "area_pixels": 68,
+                "box": [
+                  167,
+                  406,
+                  178,
+                  415
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05817462753866811,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 22,
+                "area_pixels": 2,
+                "box": [
+                  140,
+                  407,
+                  142,
+                  408
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.0598066197314336,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 23,
+                "area_pixels": 26,
+                "box": [
+                  152,
+                  407,
+                  160,
+                  412
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.058988113486644136,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 24,
+                "area_pixels": 1,
+                "box": [
+                  163,
+                  407,
+                  164,
+                  408
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05977463434449685,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 25,
+                "area_pixels": 57,
+                "box": [
+                  180,
+                  407,
+                  196,
+                  415
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05871868264011005,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 26,
+                "area_pixels": 9,
+                "box": [
+                  198,
+                  407,
+                  204,
+                  410
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05975063142484975,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 27,
+                "area_pixels": 1,
+                "box": [
+                  465,
+                  407,
+                  466,
+                  408
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.0597576346256565,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 28,
+                "area_pixels": 3,
+                "box": [
+                  165,
+                  408,
+                  167,
+                  410
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05922665320908672,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 29,
+                "area_pixels": 4,
+                "box": [
+                  484,
+                  408,
+                  486,
+                  410
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05894203818286814,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 30,
+                "area_pixels": 6,
+                "box": [
+                  163,
+                  410,
+                  167,
+                  413
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.057456540799184,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 31,
+                "area_pixels": 7,
+                "box": [
+                  198,
+                  410,
+                  202,
+                  413
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05774601679914109,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 32,
+                "area_pixels": 2,
+                "box": [
+                  203,
+                  410,
+                  204,
+                  412
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05797585155603394,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 33,
+                "area_pixels": 2,
+                "box": [
+                  194,
+                  413,
+                  195,
+                  415
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05699212010155504,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 34,
+                "area_pixels": 1,
+                "box": [
+                  145,
+                  414,
+                  146,
+                  415
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.056788136761294156,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 35,
+                "area_pixels": 2,
+                "box": [
+                  158,
+                  417,
+                  160,
+                  418
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05589059894695708,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 36,
+                "area_pixels": 1,
+                "box": [
+                  163,
+                  417,
+                  164,
+                  418
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05586497863403456,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 37,
+                "area_pixels": 1,
+                "box": [
+                  176,
+                  417,
+                  177,
+                  418
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05588975197632373,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 38,
+                "area_pixels": 2,
+                "box": [
+                  469,
+                  417,
+                  471,
+                  418
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05587871264285431,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 39,
+                "area_pixels": 1,
+                "box": [
+                  474,
+                  417,
+                  475,
+                  418
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.055860410041901974,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 40,
+                "area_pixels": 1,
+                "box": [
+                  172,
+                  420,
+                  173,
+                  421
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.0549865946692669,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 41,
+                "area_pixels": 2,
+                "box": [
+                  176,
+                  420,
+                  177,
+                  422
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.054846462745837696,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 42,
+                "area_pixels": 2,
+                "box": [
+                  474,
+                  420,
+                  475,
+                  422
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05483593433490817,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 43,
+                "area_pixels": 1,
+                "box": [
+                  174,
+                  422,
+                  175,
+                  423
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05441679238542983,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 44,
+                "area_pixels": 1,
+                "box": [
+                  476,
+                  422,
+                  477,
+                  423
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05440116962259991,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 45,
+                "area_pixels": 1,
+                "box": [
+                  490,
+                  422,
+                  491,
+                  423
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05434523219779022,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 46,
+                "area_pixels": 2,
+                "box": [
+                  493,
+                  422,
+                  495,
+                  423
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05436728327255866,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 47,
+                "area_pixels": 3,
+                "box": [
+                  167,
+                  423,
+                  169,
+                  425
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.0538397740124182,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 48,
+                "area_pixels": 5,
+                "box": [
+                  176,
+                  423,
+                  178,
+                  426
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05386202016004076,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 49,
+                "area_pixels": 5,
+                "box": [
+                  179,
+                  423,
+                  182,
+                  425
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05384286862496003,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 50,
+                "area_pixels": 4,
+                "box": [
+                  491,
+                  423,
+                  493,
+                  425
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05394075071742044,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 51,
+                "area_pixels": 2,
+                "box": [
+                  171,
+                  424,
+                  173,
+                  425
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05383495617599825,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 52,
+                "area_pixels": 2,
+                "box": [
+                  487,
+                  424,
+                  489,
+                  425
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05382532004273542,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 53,
+                "area_pixels": 4,
+                "box": [
+                  475,
+                  425,
+                  478,
+                  427
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.053537520575459144,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 54,
+                "area_pixels": 3,
+                "box": [
+                  480,
+                  425,
+                  483,
+                  426
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.053542474832736935,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 55,
+                "area_pixels": 1,
+                "box": [
+                  485,
+                  425,
+                  486,
+                  426
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.053520237910992884,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 56,
+                "area_pixels": 6,
+                "box": [
+                  179,
+                  426,
+                  183,
+                  428
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.0530162708371109,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 57,
+                "area_pixels": 2,
+                "box": [
+                  158,
+                  427,
+                  160,
+                  428
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05299206059000107,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 58,
+                "area_pixels": 2,
+                "box": [
+                  176,
+                  427,
+                  178,
+                  428
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.0529855934361311,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 59,
+                "area_pixels": 5,
+                "box": [
+                  184,
+                  427,
+                  187,
+                  429
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05298788463702996,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 60,
+                "area_pixels": 1,
+                "box": [
+                  183,
+                  429,
+                  184,
+                  430
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05244877722371954,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 61,
+                "area_pixels": 1,
+                "box": [
+                  179,
+                  432,
+                  180,
+                  433
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.051651660218538495,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 62,
+                "area_pixels": 1,
+                "box": [
+                  489,
+                  432,
+                  490,
+                  433
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.051627133790077696,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 63,
+                "area_pixels": 3,
+                "box": [
+                  198,
+                  433,
+                  200,
+                  435
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05137878020992501,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 64,
+                "area_pixels": 3,
+                "box": [
+                  202,
+                  433,
+                  204,
+                  435
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.051148840886033144,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 65,
+                "area_pixels": 5,
+                "box": [
+                  197,
+                  437,
+                  200,
+                  439
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.050166930504340033,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 66,
+                "area_pixels": 1,
+                "box": [
+                  203,
+                  437,
+                  204,
+                  438
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.050396643691121144,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 67,
+                "area_pixels": 2,
+                "box": [
+                  496,
+                  437,
+                  498,
+                  438
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05039732538150158,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 68,
+                "area_pixels": 1,
+                "box": [
+                  500,
+                  437,
+                  501,
+                  438
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.05038281872243753,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 69,
+                "area_pixels": 5,
+                "box": [
+                  171,
+                  440,
+                  174,
+                  442
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 70,
+                "area_pixels": 8,
+                "box": [
+                  174,
+                  440,
+                  178,
+                  443
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 71,
+                "area_pixels": 1,
+                "box": [
+                  194,
+                  441,
+                  195,
+                  442
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 72,
+                "area_pixels": 2,
+                "box": [
+                  182,
+                  442,
+                  184,
+                  443
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 73,
+                "area_pixels": 2,
+                "box": [
+                  176,
+                  443,
+                  177,
+                  445
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 74,
+                "area_pixels": 2,
+                "box": [
+                  194,
+                  443,
+                  195,
+                  445
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 75,
+                "area_pixels": 1,
+                "box": [
+                  181,
+                  444,
+                  182,
+                  445
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 76,
+                "area_pixels": 76,
+                "box": [
+                  176,
+                  446,
+                  192,
+                  455
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 77,
+                "area_pixels": 4,
+                "box": [
+                  198,
+                  446,
+                  200,
+                  449
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 78,
+                "area_pixels": 6,
+                "box": [
+                  201,
+                  447,
+                  205,
+                  449
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 79,
+                "area_pixels": 1,
+                "box": [
+                  207,
+                  447,
+                  208,
+                  448
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 80,
+                "area_pixels": 2,
+                "box": [
+                  491,
+                  447,
+                  493,
+                  448
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 81,
+                "area_pixels": 2,
+                "box": [
+                  174,
+                  449,
+                  176,
+                  450
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 82,
+                "area_pixels": 1,
+                "box": [
+                  196,
+                  449,
+                  197,
+                  450
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 83,
+                "area_pixels": 2,
+                "box": [
+                  167,
+                  450,
+                  168,
+                  452
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 84,
+                "area_pixels": 1,
+                "box": [
+                  172,
+                  450,
+                  173,
+                  451
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 85,
+                "area_pixels": 2,
+                "box": [
+                  176,
+                  450,
+                  178,
+                  451
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 86,
+                "area_pixels": 3,
+                "box": [
+                  171,
+                  453,
+                  173,
+                  455
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 87,
+                "area_pixels": 4,
+                "box": [
+                  189,
+                  453,
+                  191,
+                  455
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 88,
+                "area_pixels": 1,
+                "box": [
+                  194,
+                  454,
+                  195,
+                  455
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 89,
+                "area_pixels": 1,
+                "box": [
+                  491,
+                  454,
+                  492,
+                  455
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 90,
+                "area_pixels": 1,
+                "box": [
+                  172,
+                  467,
+                  173,
+                  468
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 91,
+                "area_pixels": 3,
+                "box": [
+                  499,
+                  467,
+                  502,
+                  468
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 92,
+                "area_pixels": 5,
+                "box": [
+                  486,
+                  473,
+                  489,
+                  475
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 93,
+                "area_pixels": 2,
+                "box": [
+                  494,
+                  475,
+                  495,
+                  477
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 94,
+                "area_pixels": 3,
+                "box": [
+                  491,
+                  477,
+                  494,
+                  478
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 95,
+                "area_pixels": 1,
+                "box": [
+                  487,
+                  479,
+                  488,
+                  480
+                ],
+                "valid_depth_fraction": 0.0,
+                "median_depth_m": null,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              }
+            ],
+            "point_component_id": null,
+            "bbox_fill_ratio": 0.624279688706707,
+            "semantic_status": "unknown; component membership and point location do not prove object or part identity"
+          },
+          "binding": null
+        },
+        {
+          "record_id": 19,
+          "observation_id": "ob-9-robot0_eye_in_hand",
+          "method": "sam3_box",
+          "details": {
+            "connectivity": 4,
+            "component_count": 2,
+            "components": [
+              {
+                "component_id": 1,
+                "area_pixels": 4991,
+                "box": [
+                  226,
+                  425,
+                  412,
+                  460
+                ],
+                "valid_depth_fraction": 0.3754758565417752,
+                "median_depth_m": 0.0513950271555772,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              },
+              {
+                "component_id": 2,
+                "area_pixels": 6,
+                "box": [
+                  220,
+                  434,
+                  222,
+                  437
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.050879771561798785,
+                "robot_fraction": 1.0,
+                "uncertain_fraction": 0.0
+              }
+            ],
+            "point_component_id": null,
+            "bbox_fill_ratio": 0.7436011904761904,
+            "semantic_status": "unknown; component membership and point location do not prove object or part identity"
+          },
+          "binding": null
+        },
+        {
+          "record_id": 20,
+          "observation_id": "ob-9-robot0_agentview_left",
+          "method": "sam3_box",
+          "details": {
+            "connectivity": 4,
+            "component_count": 13,
+            "components": [
+              {
+                "component_id": 1,
+                "area_pixels": 25,
+                "box": [
+                  63,
+                  442,
+                  71,
+                  448
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.9936377351948437,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 2,
+                "area_pixels": 2,
+                "box": [
+                  186,
+                  444,
+                  188,
+                  445
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8976856572946227,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0001912594434350196
+              },
+              {
+                "component_id": 3,
+                "area_pixels": 2,
+                "box": [
+                  74,
+                  446,
+                  75,
+                  448
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0315345754930347,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 4,
+                "area_pixels": 3956,
+                "box": [
+                  4,
+                  447,
+                  195,
+                  480
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8705360549576924,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.9479271991911021,
+                "visible_reference_coverage": 0.3586114564406618
+              },
+              {
+                "component_id": 5,
+                "area_pixels": 2,
+                "box": [
+                  180,
+                  447,
+                  182,
+                  448
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8953875706560254,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0001912594434350196
+              },
+              {
+                "component_id": 6,
+                "area_pixels": 1,
+                "box": [
+                  72,
+                  449,
+                  73,
+                  450
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0129167141311513,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 7,
+                "area_pixels": 1,
+                "box": [
+                  76,
+                  449,
+                  77,
+                  450
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0325016404293959,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 8,
+                "area_pixels": 4,
+                "box": [
+                  73,
+                  450,
+                  75,
+                  452
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.026779439322355,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 9,
+                "area_pixels": 1,
+                "box": [
+                  72,
+                  452,
+                  73,
+                  453
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0179286676475967,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 10,
+                "area_pixels": 2,
+                "box": [
+                  75,
+                  452,
+                  77,
+                  453
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.04031241194596,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 11,
+                "area_pixels": 2,
+                "box": [
+                  193,
+                  457,
+                  195,
+                  458
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8923060397196978,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0001912594434350196
+              },
+              {
+                "component_id": 12,
+                "area_pixels": 15,
+                "box": [
+                  40,
+                  461,
+                  43,
+                  467
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.9205961274591107,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 13,
+                "area_pixels": 1,
+                "box": [
+                  196,
+                  472,
+                  197,
+                  473
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.9220307714095252,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              }
+            ],
+            "point_component_id": null,
+            "bbox_fill_ratio": 0.547313880556313,
+            "semantic_status": "unknown; component membership and point location do not prove object or part identity"
+          },
+          "binding": null
+        },
+        {
+          "record_id": 29,
+          "observation_id": "ob-9-robot0_agentview_left",
+          "method": "sam3_box",
+          "details": {
+            "connectivity": 4,
+            "component_count": 12,
+            "components": [
+              {
+                "component_id": 1,
+                "area_pixels": 4044,
+                "box": [
+                  4,
+                  442,
+                  195,
+                  480
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8715283887041956,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.9248269040553907,
+                "visible_reference_coverage": 0.3576551592234867
+              },
+              {
+                "component_id": 2,
+                "area_pixels": 3,
+                "box": [
+                  186,
+                  444,
+                  189,
+                  445
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8896202022325839,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0002868891651525294
+              },
+              {
+                "component_id": 3,
+                "area_pixels": 1,
+                "box": [
+                  78,
+                  447,
+                  79,
+                  448
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0518500308745526,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 4,
+                "area_pixels": 2,
+                "box": [
+                  180,
+                  447,
+                  182,
+                  448
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8953875706560254,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0001912594434350196
+              },
+              {
+                "component_id": 5,
+                "area_pixels": 1,
+                "box": [
+                  78,
+                  450,
+                  79,
+                  451
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0551761020732588,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 6,
+                "area_pixels": 1,
+                "box": [
+                  100,
+                  454,
+                  101,
+                  455
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.075375822525132,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 7,
+                "area_pixels": 1,
+                "box": [
+                  76,
+                  455,
+                  77,
+                  456
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.037997594949525,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 8,
+                "area_pixels": 1,
+                "box": [
+                  74,
+                  457,
+                  75,
+                  458
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 1.0182054213653513,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 9,
+                "area_pixels": 1,
+                "box": [
+                  194,
+                  457,
+                  195,
+                  458
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8908433753198303,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              },
+              {
+                "component_id": 10,
+                "area_pixels": 16,
+                "box": [
+                  40,
+                  461,
+                  43,
+                  467
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.9202804902439545,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 11,
+                "area_pixels": 1,
+                "box": [
+                  45,
+                  462,
+                  46,
+                  463
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.9242535549247459,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 12,
+                "area_pixels": 1,
+                "box": [
+                  196,
+                  472,
+                  197,
+                  473
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.9220307714095252,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 9.56297217175098e-05
+              }
+            ],
+            "point_component_id": null,
+            "bbox_fill_ratio": 0.5553586037632943,
+            "semantic_status": "unknown; component membership and point location do not prove object or part identity"
+          },
+          "binding": null
+        }
+      ]
+    },
+    {
+      "run": "OpenMicrowave_seed3_20261211T082214Z_79c07e",
+      "errors": [
+        {
+          "round": "round_002",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 56, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: display this region overlay and inspect the returned image in the next Agent turn before semantic binding\n",
+          "diagnostic": null
+        }
+      ],
+      "projections": {
+        "baseline": {
+          "estimated_tokens": 23466,
+          "text_bytes": 51489,
+          "current_cameras_identical": true,
+          "assistant_cells": 2
+        },
+        "candidate": {
+          "estimated_tokens": 23466,
+          "text_bytes": 51489,
+          "current_cameras_identical": true,
+          "assistant_cells": 2
+        }
+      },
+      "regions": [
+        {
+          "record_id": 13,
+          "observation_id": "ob-9-robot0_agentview_right",
+          "method": "sam3_box",
+          "details": {
+            "connectivity": 4,
+            "component_count": 6,
+            "components": [
+              {
+                "component_id": 1,
+                "area_pixels": 1,
+                "box": [
+                  303,
+                  2,
+                  304,
+                  3
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.769817610810581,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.00037383177570093456
+              },
+              {
+                "component_id": 2,
+                "area_pixels": 1,
+                "box": [
+                  305,
+                  4,
+                  306,
+                  5
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.7740142905976051,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.00037383177570093456
+              },
+              {
+                "component_id": 3,
+                "area_pixels": 4,
+                "box": [
+                  302,
+                  5,
+                  304,
+                  7
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.7761431186627193,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.0014953271028037382
+              },
+              {
+                "component_id": 4,
+                "area_pixels": 2279,
+                "box": [
+                  298,
+                  7,
+                  324,
+                  125
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.8332581038295668,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.9697235629662132,
+                "visible_reference_coverage": 0.8261682242990654
+              },
+              {
+                "component_id": 5,
+                "area_pixels": 1,
+                "box": [
+                  305,
+                  7,
+                  306,
+                  8
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.7790097026900074,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.00037383177570093456
+              },
+              {
+                "component_id": 6,
+                "area_pixels": 1,
+                "box": [
+                  314,
+                  7,
+                  315,
+                  8
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.767346174616656,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 1.0,
+                "visible_reference_coverage": 0.00037383177570093456
+              }
+            ],
+            "point_component_id": 4,
+            "bbox_fill_ratio": 0.7151344590368981,
+            "semantic_status": "unknown; component membership and point location do not prove object or part identity"
+          },
+          "binding": {
+            "hypothesis_id": 14,
+            "interaction": "grasp and pull",
+            "interaction_ready": true,
+            "measurement_id": "target-1",
+            "method": "reviewed_target_binding",
+            "normal": [
+              -0.29581744633365065,
+              -0.9522554361796511,
+              -0.07550909025369382
+            ],
+            "part_role": "handle",
+            "position": [
+              2.789642615075446,
+              -0.8088420238952652,
+              1.5915113611601528
+            ],
+            "previous_target_ref": null,
+            "purpose": "open the microwave door",
+            "region_id": "1a32e95b8ef34dfba4b595de32becbe3",
+            "role_revision": 1,
+            "source_record_id": 13,
+            "source_record_ids": [
+              13
+            ],
+            "subgoal_id": "locate",
+            "target_ref": "target-1",
+            "target_snapshot": {
+              "geometry_method": null,
+              "normal": [
+                -0.29581744633365065,
+                -0.9522554361796511,
+                -0.07550909025369382
+              ],
+              "observation_id": "ob-9-robot0_agentview_right",
+              "position": [
+                2.789642615075446,
+                -0.8088420238952652,
+                1.5915113611601528
+              ],
+              "semantic_evidence": {
+                "goal_id": "hypothesis-14",
+                "goal_revision": 0,
+                "hypothesis_id": 14,
+                "interaction": "grasp and pull",
+                "observation_id": "ob-9-robot0_agentview_right",
+                "part_role": "handle",
+                "purpose": "open the microwave door",
+                "region_id": "1a32e95b8ef34dfba4b595de32becbe3",
+                "review": {
+                  "alternatives": "Toaster oven handle (horizontal, different appliance), stove knobs (below, round).",
+                  "evidence": "Vertical handle mask verified in previous turn display (region 1a32e95b8ef34dfba4b595de32becbe3). Centroid projects correctly on handle in inspect_target view. Depth consistent across views.",
+                  "identity_evidence": "Wall-mounted microwave with keypad on right; handle is the vertical metallic bar segmented.",
+                  "mask_matches_part": true,
+                  "object_matches_task": true,
+                  "part_belongs_to_object": true,
+                  "part_relationship": "Handle attached to the right edge of the microwave door.",
+                  "remaining_uncertainties": [],
+                  "verdict": "accepted"
+                },
+                "role_revision": 1,
+                "source": "workbench_mask_review",
+                "subgoal_id": "locate"
+              },
+              "status": "localized",
+              "uncertainty_m": 0.008128049316812299,
+              "usable_for": [
+                "observation",
+                "coarse_approach"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "TurnOnSinkFaucet_seed3_20261211T082419Z_352d09",
+      "errors": [
+        {
+          "round": "round_003",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 22, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: interaction point must project inside clean source part mask: {\"failure_code\": \"outside_mask\", \"reason\": \"outside_mask\", \"projected_uv\": [344.8932566412154, 225.48730526389545], \"pixel\": [345, 225], \"observation_id\": \"ob-9-robot0_agentview_right\", \"frame\": \"world\", \"position\": [2.0616319512123527, -4.303443174291652, 0.9474182742600504], \"inside_image\": true, \"inside_mask\": false, \"robot_self_mask\": false, \"uncertain_boundary\": false, \"clean_mask_bbox\": [336, 210, 363, 233], \"clean_mask_bbox_convention\": \"inclusive integer pixel centers\", \"recovery\": \"query perception.measure source_pixels/points, compute and display another supported point; or reobserve\", \"region_id\": \"3e5e6c63ac904bd9a28ef50bfff07fe1\", \"nearest_clean_point_dist_m\": 0.02011783489369662}\n",
+          "diagnostic": {
+            "clean_mask_bbox": [
+              336,
+              210,
+              363,
+              233
+            ],
+            "clean_mask_bbox_convention": "inclusive integer pixel centers",
+            "failure_code": "outside_mask",
+            "frame": "world",
+            "inside_image": true,
+            "inside_mask": false,
+            "nearest_clean_point_dist_m": 0.02011783489369662,
+            "observation_id": "ob-9-robot0_agentview_right",
+            "pixel": [
+              345,
+              225
+            ],
+            "position": [
+              2.0616319512123527,
+              -4.303443174291652,
+              0.9474182742600504
+            ],
+            "projected_uv": [
+              344.8932566412154,
+              225.48730526389545
+            ],
+            "reason": "outside_mask",
+            "recovery": "query perception.measure source_pixels/points, compute and display another supported point; or reobserve",
+            "region_id": "3e5e6c63ac904bd9a28ef50bfff07fe1",
+            "robot_self_mask": false,
+            "uncertain_boundary": false
+          }
+        },
+        {
+          "round": "round_004",
+          "error": "Traceback (most recent call last):\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 199, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 16, in <module>\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r9_dev_20261211_04_max/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: small far-view mask lacks independent multi-view or close-range depth support (area=126px, depth=1.56m); move closer (e.g. eye_in_hand view) or confirm from another unoccluded view before binding\n",
+          "diagnostic": null
+        }
+      ],
+      "projections": {
+        "baseline": {
+          "estimated_tokens": 27679,
+          "text_bytes": 65811,
+          "current_cameras_identical": true,
+          "assistant_cells": 5
+        },
+        "candidate": {
+          "estimated_tokens": 27573,
+          "text_bytes": 65533,
+          "current_cameras_identical": true,
+          "assistant_cells": 5
+        }
+      },
+      "regions": [
+        {
+          "record_id": 24,
+          "observation_id": "ob-82-robot0_eye_in_hand",
+          "method": "sam3_box",
+          "details": {
+            "connectivity": 4,
+            "component_count": 22,
+            "components": [
+              {
+                "component_id": 1,
+                "area_pixels": 5,
+                "box": [
+                  298,
+                  3,
+                  301,
+                  5
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2376442528466751,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 2,
+                "area_pixels": 2,
+                "box": [
+                  291,
+                  4,
+                  293,
+                  5
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.236225652489896,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 3,
+                "area_pixels": 15,
+                "box": [
+                  289,
+                  5,
+                  292,
+                  12
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2387248675721429,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 4,
+                "area_pixels": 110,
+                "box": [
+                  294,
+                  7,
+                  309,
+                  30
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.25344989852650623,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 5,
+                "area_pixels": 18,
+                "box": [
+                  297,
+                  8,
+                  302,
+                  14
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2430511602822179,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 6,
+                "area_pixels": 4,
+                "box": [
+                  289,
+                  15,
+                  292,
+                  17
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2441587380662374,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 7,
+                "area_pixels": 1,
+                "box": [
+                  283,
+                  17,
+                  284,
+                  18
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.24641468642465017,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 8,
+                "area_pixels": 1,
+                "box": [
+                  281,
+                  19,
+                  282,
+                  20
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.24986961853678524,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 9,
+                "area_pixels": 3,
+                "box": [
+                  280,
+                  27,
+                  282,
+                  29
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.26072145522881895,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 10,
+                "area_pixels": 8,
+                "box": [
+                  306,
+                  33,
+                  309,
+                  36
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2665468114148851,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 11,
+                "area_pixels": 7,
+                "box": [
+                  283,
+                  34,
+                  284,
+                  41
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.26863369070271825,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 12,
+                "area_pixels": 6,
+                "box": [
+                  296,
+                  35,
+                  299,
+                  37
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2620447346920708,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 13,
+                "area_pixels": 5,
+                "box": [
+                  302,
+                  35,
+                  305,
+                  37
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.26365675449214554,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 14,
+                "area_pixels": 1,
+                "box": [
+                  305,
+                  37,
+                  306,
+                  38
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2663862515935238,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 15,
+                "area_pixels": 10,
+                "box": [
+                  300,
+                  40,
+                  304,
+                  44
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.26783836417216667,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 16,
+                "area_pixels": 22,
+                "box": [
+                  307,
+                  40,
+                  315,
+                  48
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2792897699088252,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 17,
+                "area_pixels": 1,
+                "box": [
+                  285,
+                  42,
+                  286,
+                  43
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2716159593149454,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 18,
+                "area_pixels": 2,
+                "box": [
+                  294,
+                  42,
+                  296,
+                  43
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2668924397089757,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 19,
+                "area_pixels": 263,
+                "box": [
+                  367,
+                  44,
+                  377,
+                  88
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.29706488242634893,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.9429657794676806,
+                "visible_reference_coverage": 0.3139240506329114
+              },
+              {
+                "component_id": 20,
+                "area_pixels": 1,
+                "box": [
+                  305,
+                  55,
+                  306,
+                  56
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.2821362131405132,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 21,
+                "area_pixels": 3,
+                "box": [
+                  296,
+                  62,
+                  299,
+                  63
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.28782219189015984,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              },
+              {
+                "component_id": 22,
+                "area_pixels": 1,
+                "box": [
+                  354,
+                  90,
+                  355,
+                  91
+                ],
+                "valid_depth_fraction": 1.0,
+                "median_depth_m": 0.32288383893875056,
+                "robot_fraction": 0.0,
+                "uncertain_fraction": 0.0,
+                "correct_part_fraction": 0.0,
+                "visible_reference_coverage": 0.0
+              }
+            ],
+            "point_component_id": 19,
+            "bbox_fill_ratio": 0.05728678537956888,
+            "semantic_status": "unknown; component membership and point location do not prove object or part identity"
+          },
+          "binding": {
+            "hypothesis_id": 25,
+            "interaction": "pull or lift the lever handle to turn on water",
+            "interaction_ready": true,
+            "measurement_id": "target-1",
+            "method": "reviewed_target_binding",
+            "normal": [
+              -0.6724427736869449,
+              0.44653147450512004,
+              -0.5902798983469546
+            ],
+            "part_role": "handle",
+            "position": [
+              2.0165443220709967,
+              -4.281438532993483,
+              1.0286302456275023
+            ],
+            "previous_target_ref": null,
+            "purpose": "actuate the faucet valve",
+            "region_id": "5419a05eea3548adbc24b79fdae09784",
+            "role_revision": 2,
+            "source_record_id": 24,
+            "source_record_ids": [
+              24
+            ],
+            "subgoal_id": "locate",
+            "target_ref": "target-1",
+            "target_snapshot": {
+              "geometry_method": null,
+              "normal": [
+                -0.6724427736869449,
+                0.44653147450512004,
+                -0.5902798983469546
+              ],
+              "observation_id": "ob-82-robot0_eye_in_hand",
+              "position": [
+                2.0165443220709967,
+                -4.281438532993483,
+                1.0286302456275023
+              ],
+              "semantic_evidence": {
+                "goal_id": "hypothesis-25",
+                "goal_revision": 0,
+                "hypothesis_id": 25,
+                "interaction": "pull or lift the lever handle to turn on water",
+                "observation_id": "ob-82-robot0_eye_in_hand",
+                "part_role": "handle",
+                "purpose": "actuate the faucet valve",
+                "region_id": "5419a05eea3548adbc24b79fdae09784",
+                "review": {
+                  "alternatives": "Spout (not operable), sink basin.",
+                  "evidence": "Close-range segmentation in eye-in-hand view covers the lever handle. Measurement provides supported 3D point.",
+                  "identity_evidence": "Silver lever with red/blue dots on faucet base.",
+                  "mask_matches_part": true,
+                  "object_matches_task": true,
+                  "part_belongs_to_object": true,
+                  "part_relationship": "Handle mounted on faucet body.",
+                  "remaining_uncertainties": [
+                    "Exact grasp orientation"
+                  ],
+                  "verdict": "accepted"
+                },
+                "role_revision": 2,
+                "source": "workbench_mask_review",
+                "subgoal_id": "locate"
+              },
+              "status": "localized",
+              "uncertainty_m": 0.008782701335673652,
+              "usable_for": [
+                "observation",
+                "coarse_approach"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

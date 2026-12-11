@@ -1,0 +1,46 @@
+[
+  {
+    "record_id": 11,
+    "status": "recovered_exact_rgb_and_mask",
+    "source_observation": "ob-9-robot0_eye_in_hand",
+    "rgb_sha256": "73fbbb44a3c01ae31665ea70ae1a35e8a34df2fc9c19b362629bd23e608b84e1",
+    "image": "region_11.png",
+    "image_sha256": "baf7eb9c6137b42daf08a6bbd55fcd9565a6f9087bfad66e74d2ca9f4d9c8222",
+    "original_batch": "/root/r10_dev_20261211_03/outputs/localization/TurnOnSinkFaucet_seed3_20261211T120024Z_3c3147/workbench/9355f2a2446a466698ee6bd789461f7d",
+    "mask_sha256": "1f1cd0bbd7527cbf05626b957d2bbda5e17ac900e236e52664de07e0db04e047",
+    "limitation": "RGB and original SAM only; missing final checkpoint blob; no recovered projection or depth claimed"
+  },
+  {
+    "record_id": 12,
+    "status": "recovered_exact_rgb_and_mask",
+    "source_observation": "ob-9-robot0_agentview_right",
+    "rgb_sha256": "f5f9dfd2df4ec885a6046b8bad4660ab0636604dae2e0b32c2caca10039a8713",
+    "image": "region_12.png",
+    "image_sha256": "1c4177c6dde8d2ef85e4d12fe35e0d44deb50679f698ad3ad1d2956969767755",
+    "original_batch": "/root/r10_dev_20261211_03/outputs/localization/TurnOnSinkFaucet_seed3_20261211T120024Z_3c3147/workbench/6db6e4ca7255422da9daf27643de68af",
+    "mask_sha256": "eb1f595028203adb842e7363a23f7e41554f40b1e2cb4a1fe357e8935cda831b",
+    "limitation": "RGB and original SAM only; missing final checkpoint blob; no recovered projection or depth claimed"
+  },
+  {
+    "record_id": 16,
+    "status": "recovered_exact_rgb_and_mask",
+    "source_observation": "ob-9-robot0_agentview_left",
+    "rgb_sha256": "700a9609c6021b9151dbcf08e54ab31d197691da9ea032ea677049fbdf620b85",
+    "image": "region_16.png",
+    "image_sha256": "ddd92461aae56740787838c454ca682b4c2ac3da79b303c4cdc1519ba75b9522",
+    "original_batch": "/root/r10_dev_20261211_03/outputs/localization/TurnOnSinkFaucet_seed3_20261211T120024Z_3c3147/workbench/cc4d362d4e994ea0bb4a0847df9d4540",
+    "mask_sha256": "896b4ad858f56640636914efa4e3998ccde3559264c8ae4bffdd5cacd5a9c4cd",
+    "limitation": "RGB and original SAM only; missing final checkpoint blob; no recovered projection or depth claimed"
+  },
+  {
+    "record_id": 17,
+    "status": "recovered_exact_rgb_and_mask",
+    "source_observation": "ob-9-robot0_agentview_left",
+    "rgb_sha256": "700a9609c6021b9151dbcf08e54ab31d197691da9ea032ea677049fbdf620b85",
+    "image": "region_17.png",
+    "image_sha256": "7c6f32953df1f0285117dd7837f220b526de2ee27ec7826c2c5028f4c239adbc",
+    "original_batch": "/root/r10_dev_20261211_03/outputs/localization/TurnOnSinkFaucet_seed3_20261211T120024Z_3c3147/workbench/7752f06219c64eaabd845ab6673b11ea",
+    "mask_sha256": "b82ed0b2bef89ae337488df089a4e4f6abf683ff119af86a99d103e1e86a7828",
+    "limitation": "RGB and original SAM only; missing final checkpoint blob; no recovered projection or depth claimed"
+  }
+]

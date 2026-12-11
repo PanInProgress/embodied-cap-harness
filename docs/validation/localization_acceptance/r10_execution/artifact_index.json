@@ -1,0 +1,51 @@
+[
+  {
+    "local": "outputs\\r10_baseline\\local_source.zip",
+    "bytes": 1216874,
+    "sha256": "5bc10c0cbadae8d33c362bfc3f1c3c90eb6ad5b47a46c395d9f96358a09228c6",
+    "local_verified": true,
+    "binary_in_github": false
+  },
+  {
+    "local": "outputs\\r10_baseline\\review.tar.gz",
+    "bytes": 10306777,
+    "sha256": "9d2ff9312b07c73c260b64950b0f8630f23f2f8cdaaf8bfb49e4475f96040c01",
+    "local_verified": true,
+    "binary_in_github": false
+  },
+  {
+    "local": "outputs\\r10_baseline\\calibration.tar.gz",
+    "bytes": 1890168,
+    "sha256": "c22de79e0c4b60bf784f429ae89c41b18df6c4943b6115d14d3ec9fef7ec9f68",
+    "local_verified": true,
+    "binary_in_github": false
+  },
+  {
+    "local": "outputs\\r10_baseline\\dev03_review.tar.gz",
+    "bytes": 7856682,
+    "sha256": "6b131a13474571f70b66da945c41143a83253c916068d5057a752488e07a8324",
+    "local_verified": true,
+    "binary_in_github": false
+  },
+  {
+    "local": "outputs\\r10_baseline\\dev04_visual.tar.gz",
+    "bytes": 2786021,
+    "sha256": "fbf88bace9a26382f0c5cbbf1da3d1b99087b6fc354e580d5d8d270cb06d8070",
+    "local_verified": true,
+    "binary_in_github": false
+  },
+  {
+    "local": "outputs\\r10_baseline\\recovered.tar.gz",
+    "bytes": 1800752,
+    "sha256": "72e7a026943bc1f7c5e43bfe6afb156629d1e3cc8a1bac5f8fc2d8af5a8078c5",
+    "local_verified": true,
+    "binary_in_github": false
+  },
+  {
+    "remote": "/root/r10_dev04_review.tar.gz",
+    "bytes": 6190066,
+    "sha256": "c5048ad16dbe5ee0f38d47eb33fadc3dcbc10ceee68b1833d27d587a4b56962f",
+    "local_verified": false,
+    "binary_in_github": false
+  }
+]

@@ -156,7 +156,7 @@ def main():
         if isinstance(value,dict) and isinstance(value.get('rgb'),dict):
             displays.append(dict(value['rgb']))
             displays.append(dict(type='text',text=repr({k:value[k] for k in
-                ('observation_id','camera_id','step','timestamp','current') if k in value})))
+                ('observation_id','camera_id','step','timestamp','current','width','height') if k in value})))
             return
         if isinstance(value,dict) and isinstance(value.get('overlay'),dict):
             displays.append(dict(value['overlay']))
@@ -202,6 +202,11 @@ def main():
             response = dict(ok=False, stdout=output.getvalue()[:16000], displays=list(displays), error=traceback.format_exc())
             response['failure_phase']=phase
             response['diagnostic']=getattr(error,'diagnostic',None)
+            if phase=='compile' and isinstance(error,SyntaxError):
+                response['diagnostic']=dict(failure_code='python_syntax_error',message=error.msg,
+                    line=error.lineno,column=error.offset,end_line=error.end_lineno,
+                    source_line=error.text,code_executed=False,
+                    recovery='No statements in this cell ran. Write a complete incremental Python cell correcting this syntax; prior successful variables and committed records remain. Do not replay prior motion or geometry setup.')
             response['available_sdk']=['world','perception','api','plan','EpisodePlan','Subgoal','np','Image','display']
         response['python_state']={k:{'type':type(v).__name__} for k,v in namespace.items()
             if not k.startswith('_') and k not in {'api','world','perception','np','Image','display','plan','EpisodePlan','Subgoal'}}

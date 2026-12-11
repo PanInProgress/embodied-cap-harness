@@ -8,7 +8,7 @@ import hashlib
 import ast
 
 HEAVY = {'points','source_pixels','mask','depth','rgb','overlay','detail','candidate_gallery','data','checks','events_diff','history'}
-STATE = ('eef_position','eef_quaternion','gripper_aperture','base_pose','base_position','torso_position','robot_step','world_step')
+STATE = ('eef_position','eef_quaternion','gripper_aperture','base_pose','base_position','base_forward_xy','base_left_xy','torso_position','torso_limits','robot_step','world_step')
 RESULT = ('ok','name','state','reason','failure_layer','steps','residual','partial_execution','command_id','observation_ids','executed_steps')
 
 
@@ -62,6 +62,19 @@ def record_summary(rows,limit=8):
             state=state if isinstance(state,dict) else {}
             payload={k:deepcopy(p[k]) for k in ('operation','arguments','before','after','error','partial_execution','executed_steps','effect_confirmed') if k in p}
             payload['result']={k:bounded(result[k]) for k in RESULT if k in result}
+            checks=result.get('checks')
+            if isinstance(checks,dict):
+                diag=checks.get('motion_diagnostic')
+                if isinstance(diag,dict):
+                    payload['motion_diagnostic']=bounded(diag)
+                elif not result.get('ok',True):
+                    compact={}
+                    if isinstance(checks.get('limits'),(list,tuple)):compact['limits']=checks['limits']
+                    ev=checks.get('latest_path_evidence') or checks.get('latest_direct_evidence')
+                    if isinstance(ev,dict):
+                        for key in ('state','reason','unknown','occupied','samples'):
+                            if key in ev:compact[key]=ev[key]
+                    if compact:payload['motion_diagnostic']=bounded(compact)
             payload['measured_final_state']={k:bounded(state[k]) for k in STATE if k in state}
             payload['missing_fields']=[k for k in ('ok','state','partial_execution') if k not in result and k not in p]
         else:payload=bounded(p)
@@ -142,14 +155,21 @@ def project_messages(archive):
         return deepcopy(message) # Whole code/JSON units, never character-cut code.
     assistant_round={i:n for n,i in enumerate((j for j,m in enumerate(archive) if m.get('role')=='assistant'),1)}
     def code_summary(i,message):
-        try:value=json.loads(message['content'])
-        except (ValueError,TypeError):value={'summary':str(message.get('content',''))[:160]}
-        code=value.get('code','');definitions=[]
-        try:definitions=[n.name for n in ast.parse(code).body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef))]
-        except SyntaxError:pass
-        return dict(role='assistant',content=json.dumps(dict(summary=value.get('summary','')[:160],
-            code='[whole cell omitted; query world.execution, do not replay]',code_sha256=hashlib.sha256(code.encode()).hexdigest(),
-            defined_names=definitions,source_query={'round_number':assistant_round.get(i)})))
+        raw=str(message.get('content',''))
+        first_line=raw.splitlines()[0].strip() if raw.splitlines() else ''
+        if first_line.startswith('SUMMARY:'):
+            summ=first_line[len('SUMMARY:'):].strip()[:160]
+        else:
+            try:
+                value=json.loads(raw)
+                summ=str(value.get('summary',''))[:160]
+            except (ValueError,TypeError):
+                summ=first_line[:160]
+        rn=assistant_round.get(i)
+        return dict(role='assistant',content=(
+            f'SUMMARY: {summ}\n'
+            f'# (Earlier round {rn} code omitted for context budget; query world.execution(round_number={rn}) if needed.)'
+        ))
     # Preserve chronological multi-turn assistant/feedback dialogue while dropping
     # old per-turn world/camera snapshots and old superseded display images.
     indexed=[]
@@ -201,6 +221,7 @@ def project_messages(archive):
     if estimate['estimated_tokens']>30000:
         # First pass: strip optional candidate galleries & compress queryable current payload details
         # while keeping the full chronological multi-turn dialogue intact.
+        active_region_ids={rid for i in selected_set for rid in regions.get(i,[])}
         current_payload=json.loads(keep[-1]['content'][0]['text'])
         cells=current_payload.get('recent_python_cells',[])
         for cell in cells:
@@ -208,22 +229,62 @@ def project_messages(archive):
             cell['summary']=cell.get('summary','')[:200]
             cell['error']=(cell.get('error') or '').splitlines()[-1:]
             cell['full_cell_query']={'round_number':cell['round'],'method':'world.execution'}
-        for row in current_payload.get('measurements',[])[:-2]:
-            quality=row.get('payload',{}).get('quality',{})
-            if isinstance(quality,dict) and isinstance(quality.get('crossview_support'),list):
-                quality['crossview_support']=[{k:v for k,v in check.items() if k in {
-                    'observation_id','camera_id','classification','is_source','residual_m',
-                    'time_offset_s','camera_baseline_m','independent_view'}} for check in quality['crossview_support']]
-                quality['detail_access']=row.get('full_record_query')
+        meas=current_payload.get('measurements',[])
+        valid_meas_ids={r['id'] for r in meas if r.get('valid',True)}
+        keep_meas_ids=set(sorted(valid_meas_ids)[-3:])
+        compact_meas=[]
+        for row in meas:
+            p=row.get('payload',{})
+            rid=p.get('region_id')
+            if row['id'] in keep_meas_ids or (rid and rid in active_region_ids):
+                quality=p.get('quality',{})
+                if isinstance(quality,dict) and isinstance(quality.get('crossview_support'),list):
+                    quality['crossview_support']=[{k:v for k,v in check.items() if k in {
+                        'observation_id','camera_id','classification','is_source','residual_m',
+                        'time_offset_s','camera_baseline_m','independent_view'}} for check in quality['crossview_support']]
+                    quality['detail_access']=row.get('full_record_query')
+                compact_meas.append(row)
+            else:
+                compact_meas.append(dict(id=row['id'],kind=row.get('kind','Measurement'),valid=row.get('valid',True),
+                    invalid_reason=row.get('invalid_reason'),
+                    payload={k:p[k] for k in ('method','region_id','target_ref','status') if k in p},
+                    full_record_query=row.get('full_record_query')))
+        current_payload['measurements']=compact_meas
+        compact_hyps=[]
         for row in current_payload.get('target_hypotheses',[]):
             p=row.get('payload',{})
-            transform=p.get('coordinate_transform')
-            if isinstance(transform,dict):
-                p['coordinate_transform']={k:v for k,v in transform.items() if k in {
-                    'box','coordinate_space','source_coordinate_space','image_size','observation_id'}}
-            if isinstance(p.get('description'),str) and len(p['description'])>200:
-                p['description']=p['description'][:200]+' [full description: world.query]'
-        current_payload['projection_omissions']='Older cell source/stdout, repeated transforms and older cross-view numeric detail omitted; identities, uncertainties, invalidation, view classifications, current diagnostic and visual evidence retained. Query world.execution/world.query.'
+            if not row.get('valid',True):
+                compact_hyps.append(dict(id=row['id'],kind=row.get('kind','ObjectHypothesis'),valid=False,
+                    invalid_reason=row.get('invalid_reason'),
+                    payload={k:p[k] for k in ('name','object','part','label') if k in p},
+                    full_record_query=row.get('full_record_query')))
+            elif p.get('origin')=='neutral_scene_description_v1':
+                compact_hyps.append(dict(id=row['id'],kind=row.get('kind','ObjectHypothesis'),valid=True,
+                    observation_ids=row.get('observation_ids',[]),
+                    payload={k:p[k] for k in ('name','label','mounting_location','camera_id','box_normalized_999','origin') if k in p},
+                    full_record_query=row.get('full_record_query')))
+            else:
+                transform=p.get('coordinate_transform')
+                if isinstance(transform,dict):
+                    p['coordinate_transform']={k:v for k,v in transform.items() if k in {
+                        'box','coordinate_space','source_coordinate_space','image_size','observation_id'}}
+                if isinstance(p.get('description'),str) and len(p['description'])>200:
+                    p['description']=p['description'][:200]+' [full description: world.query]'
+                compact_hyps.append(row)
+        current_payload['target_hypotheses']=compact_hyps
+        for list_key in ('execution_history','search_memory'):
+            items=current_payload.get(list_key,[])
+            if len(items)>4:
+                head=[]
+                for row in items[:-4]:
+                    p=row.get('payload',{})
+                    brief={k:p[k] for k in ('operation','question','attempted_motion','issue') if k in p}
+                    if isinstance(p.get('result'),dict):
+                        brief['result']={k:p['result'][k] for k in ('ok','reason','steps') if k in p['result']}
+                    head.append(dict(id=row['id'],kind=row.get('kind'),valid=row.get('valid',True),
+                        payload=brief,full_record_query=row.get('full_record_query')))
+                current_payload[list_key]=head+items[-4:]
+        current_payload['projection_omissions']='Older cell source/stdout, invalidated/older records, verbose scene-inventory fields and older cross-view details compacted; active identities, uncertainties, current diagnostic and visual evidence retained. Query world.execution/world.query.'
         keep[-1]['content'][0]['text']=json.dumps(current_payload)
         omitted_galleries+=strip_galleries(keep)
         estimate=estimate_tokens(keep)
@@ -249,7 +310,9 @@ def project_messages(archive):
             if m.get('role')=='assistant':
                 compacted.append(deepcopy(m) if i>=current-2 or assistant_round.get(i) in live_function_rounds else code_summary(i,m))
             else:compacted.append(feedback_message(m,keep_images=i in selected_set,text_cap=800 if i in selected_set or i==current-1 else 160))
-        keep=[keep[0],keep[1]]+compacted+[keep[-1]]
+        # keep[-1] already carries all current cameras; drop stale initial images from keep[1] if still over budget.
+        init_msg=feedback_message(keep[1],keep_images=False,text_cap=600)
+        keep=[keep[0],init_msg]+compacted+[keep[-1]]
         omitted_galleries=strip_galleries(keep) or omitted_galleries
         estimate=estimate_tokens(keep)
     chars=sum(len(json.dumps(m,ensure_ascii=False)) for m in keep if isinstance(m.get('content'),str))

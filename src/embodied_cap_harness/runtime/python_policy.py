@@ -1,4 +1,4 @@
-﻿"""Direct model-written Python policies with bounded interpreter execution.
+"""Direct model-written Python policies with bounded interpreter execution.
 
 This is an API restriction for trusted experiment code, not an OS sandbox.
 """

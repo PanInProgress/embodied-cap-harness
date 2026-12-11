@@ -1,4 +1,4 @@
-﻿"""Persistent surface/coverage world, single writer and snapshot-based queries.
+"""Persistent surface/coverage world, single writer and snapshot-based queries.
 
 Surface hash cells index measured surface patches, NOT occupied/free voxels.
 Current images update a world; they do not replace the world at each action.

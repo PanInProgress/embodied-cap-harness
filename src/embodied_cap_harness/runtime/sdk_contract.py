@@ -10,6 +10,9 @@ CONTRACTS = {
     'perception.to_pixels': 'Coordinate-description DICT, not a box list. Use converted["box"] as the next crop/segment box; retain the transform metadata.',
     'perception.measure': 'Measured geometry dict with points, source_pixels, centroid, normal, quality and integer record_id.',
     'plan.snapshot': 'Definitions, current records and history. Read before repeating add/implement/revise.',
+    'world.robot': 'Robot state including eef_position, base_pose, base_forward_xy, base_left_xy, torso_position, torso_limits.',
+    'world.check_arm_path': 'Read-only arm corridor & IK precheck (position=[x,y,z] or delta=[dx,dy,dz]); returns state, reachable, unknown_fraction, clear_prefix_point.',
+    'world.check_base_path': 'Read-only base collision & corridor precheck (target_pose=[x,y,yaw], delta_pose, or local_delta=[forward,left,dyaw]); returns state, blocking_source, clear_prefix_pose.',
 }
 
 def instructions():

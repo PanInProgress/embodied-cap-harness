@@ -4,16 +4,27 @@ import numpy as np
 
 def image_coordinates(frame, box, coordinate_space='original_pixels'):
     """Explicit box convention; never guess units from numeric magnitude."""
-    values=np.asarray(box,float)
+    from embodied_cap_harness.runtime.sdk_contract import fault
     h,w=frame.depth.shape
+    facts=dict(observation_id=frame.observation_id,camera_id=getattr(frame,'camera_id',None),
+        image_size=[w,h],coordinate_space=coordinate_space,
+        box_convention='xyxy rectangle edges in the declared source image, not resized display pixels')
+    try:values=np.asarray(box,float)
+    except (TypeError,ValueError):
+        raise fault('invalid_box_type','finite xyxy box list required; to_pixels returns a dict, use its box field',
+            actual_type=type(box).__name__,**facts) from None
     if values.shape!=(4,) or not np.isfinite(values).all():
-        raise ValueError('finite xyxy box required')
+        raise fault('invalid_box_shape','finite xyxy box required',actual_shape=list(values.shape),**facts)
     scales={'original_pixels':np.ones(4),'normalized_999':np.array([w,h,w,h])/999.,
             'normalized_1000':np.array([w,h,w,h])/1000.}
-    if coordinate_space not in scales:raise ValueError('unknown coordinate_space')
+    if coordinate_space not in scales:raise fault('unknown_coordinate_space','unknown coordinate_space',supported=list(scales),**facts)
     converted=values*scales[coordinate_space]
     if not (0<=converted[0]<converted[2]<=w and 0<=converted[1]<converted[3]<=h):
-        raise ValueError('box outside declared image coordinate space')
+        limits=[w,h,w,h] if coordinate_space=='original_pixels' else [999 if coordinate_space=='normalized_999' else 1000]*4
+        raise fault('box_out_of_bounds',f'box outside declared image coordinate space; source image is {w} x {h} pixels',
+            source_box=values.tolist(),converted_box=converted.tolist(),maximum_edges=limits,
+            offending_fields=[key for key,v,limit in zip(('x1','y1','x2','y2'),values,limits) if v<0 or v>limit],
+            recovery='Query source width/height and inspect its clean RGB or coordinate_view. Crop pixels require the crop pixel_to_original transform. Do not replay or silently clamp an uncertain target box.',**facts)
     return dict(box=converted.tolist(),coordinate_space='original_pixels',
         source_box=values.tolist(),source_coordinate_space=coordinate_space,
         image_size=[w,h],observation_id=frame.observation_id)

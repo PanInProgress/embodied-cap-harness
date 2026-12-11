@@ -169,6 +169,20 @@ class ContextAndDiagnosticsTests(unittest.TestCase):
             self.assertIn('top', mq['touches_prompt_box_edges'])
             self.assertNotIn('bottom', mq['touches_prompt_box_edges'])
 
+    def test_fenced_python_protocol_parsing_and_legacy_json_compatibility(self):
+        from embodied_cap_harness.runtime.coding_agent import parse_agent_reply
+        fenced = 'SUMMARY: Inspect microwave handle\n```python\nx = "hello"\nprint(x)\n```\n'
+        parsed = parse_agent_reply(fenced)
+        self.assertEqual(parsed['summary'], 'Inspect microwave handle')
+        self.assertIn('print(x)', parsed['code'])
+        stopped = parse_agent_reply('SUMMARY: Occluded\nSTOP_REASON: handle hidden behind arm\n```python\n```')
+        self.assertEqual(stopped['code'], '')
+        self.assertEqual(stopped['stop_reason'], 'handle hidden behind arm')
+        legacy = parse_agent_reply('{"code": "a = 1", "summary": "legacy"}')
+        self.assertEqual(legacy['code'], 'a = 1')
+        with self.assertRaises(ValueError):
+            parse_agent_reply('{"nodes": []}')
+
 
 if __name__ == '__main__':
     unittest.main()

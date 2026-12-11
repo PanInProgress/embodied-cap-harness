@@ -1,6 +1,7 @@
 """Incremental multimodal coding loop. No mandatory boxes or search-state schema."""
 import json
 import os
+import re
 import hashlib
 import time
 from dataclasses import asdict
@@ -17,9 +18,14 @@ setup, or spend rounds on dir(). Read actual previous results and current plan b
 Task -> fact-based subgoals -> executable state machines; Python performs analysis and local
 feedback. VLM chooses goals, identities, uncertainty and recovery. Do not fabricate coordinates,
 evidence or unavailable capabilities. Unknown is a normal result and must not become success.
-Return JSON {"code":"incremental Python statements", "summary":"intent"}. Do not define run(api).
-If needed evidence cannot be obtained, you may add stop_reason='concrete unresolved evidence and why'.
-An otherwise valid cell then exits UNVERIFIED with missing conditions preserved; this never declares success.
+Output a single `SUMMARY: <brief intent>` line followed by ONE fenced ```python ... ``` block of
+incremental Python statements (do NOT wrap Python inside a JSON string; do not define run(api)).
+If needed evidence cannot be obtained, add `STOP_REASON: <concrete unresolved evidence and why>`
+outside the code block (an empty ```python``` block is allowed); this exits UNVERIFIED with missing
+conditions preserved and never declares success. If a required part is occluded or too small/far in
+fixed views, execute a short bounded observation motion (`api.move_arm` / `api.move_base` /
+`api.move_torso`) with a `SearchRecord` stating what question it answers, then inspect the new views
+instead of repeating crops.
 
 PLAN. Global plan is already initialized with measured-world clock, evidence validation and logging.
 Minimal example (adapt goal/roles; not a required task template):
@@ -53,11 +59,13 @@ Labels/associations are revisable hypotheses, not facts. PlanRecord is separate 
 Never append ActionRecord or runtime-authored binding records yourself.
 
 SEARCH. Use ALL current cameras; compare plausible parents and required parts before committing.
-Task expectations, proximity, depth consistency and reachability do not prove identity. If needed,
-perception.describe_scene() gives a task-free inventory: DICT {'hypotheses':[record,...]}; each
-record has integer id, payload {label,camera_id,visible_features,box_normalized_999}, observation_ids.
+Task expectations, proximity, depth consistency and reachability do not prove identity.
+Before committing to a target ObjectHypothesis, call perception.describe_scene() first to get a
+task-free inventory: DICT {'hypotheses':[record,...]}; each record has integer id, payload
+{label,mounting_location,camera_id,visible_features,box_normalized_999}, observation_ids.
 It supplies unverified opinions, not targets or a second plan. Inspect discriminating clean parent
-crops. Target visible -> identity/part/geometry checks; absent but clue -> directed observation;
+crops (e.g. mounting location and control hardware) to rule out look-alike appliances/fixtures.
+Target visible -> identity/part/geometry checks; absent but clue -> directed observation;
 absent without clue -> explore using current-episode search/failed areas. Do not invent a bbox.
 Record observation question, attempted motion, result and unresolved issue in SearchRecord.
 Observation motions are allowed in localization_only to clear occlusion or improve small/far views.
@@ -102,6 +110,11 @@ previous_target_ref=old_ref and review.same_instance_as_previous=True; runtime c
 MOTION. api.observe() refreshes sensors; api.move_arm(position=[world x,y,z] or delta=[dx,dy,dz]);
 api.move_base(target_pose=[world x,y,yaw]); api.move_torso(target_position=metres);
 api.set_eef_orientation(quaternion=[x,y,z,w]); api.set_gripper(closed=True|False).
+Before moving, inspect world.robot() (includes torso_limits, base_forward_xy, base_left_xy) and test
+candidate observation moves with read-only world.check_arm_path(position=... or delta=...) and
+world.check_base_path(target_pose=... or local_delta=[forward,left,dyaw]). If an arm path is
+'unknown', move to its clear_prefix_point and api.observe(), or rotate the wrist with
+api.set_eef_orientation to scan unknown space before translating.
 Use short bounded movements and inspect real request/actual state/partial failure receipts. No action
 or uncertain cell is automatically replayed. Cancellation/collision/evidence gates remain authoritative.
 Observation-only scope forbids contact/gripper interaction. Closing a gripper is not proof of grasp;
@@ -150,6 +163,10 @@ Use Python to preserve the task-to-interaction-role chain. Before binding, set t
  Review also requires identity_evidence, part_relationship, alternatives (plausible competing regions
  and why rejected), remaining_uncertainties (list). These are hypotheses, never ground truth.
 For pulling a door with its handle, localizing door glass does not localize the handle.
+If the required operable part (e.g. handle or lever) is occluded in one camera, switch to another
+camera or move to clear occlusion—NEVER substitute non-operable parent surfaces (door glass, fixture
+base, countertop). Check segment() mask_quality.connected_components and bbox_fill_ratio to spot
+disconnected or bleeding mask pixels on thin parts and refine with a tighter box or derive_region.
 Explain another interaction strategy explicitly if it uses another part. A flat table near a faucet
 is not its control lever; depth and a fitted normal cannot establish identity or part ownership.
 Unknown identity/ownership: do not bind. Inspect the parent object AND candidate part together.
@@ -177,6 +194,46 @@ Full interaction scope:
  For reviewed target geometry: api.move_arm(target_ref=...),
  api.set_eef_orientation(target_ref=...), api.compliant_contact(target_ref=...,intent='engage').
 '''
+
+
+def parse_agent_reply(raw):
+    """Parse fenced Python reply (preferred) or legacy JSON/dict reply without auto-patching code."""
+    if isinstance(raw, dict):
+        if not isinstance(raw.get('code'), str):
+            raise ValueError('Return SUMMARY: <intent> and a fenced ```python ... ``` block (or JSON with string code). Do not return a task graph instead of code.')
+        return raw
+    if not isinstance(raw, str):
+        raise ValueError('Model reply must be a fenced Python string or dict.')
+    fence = re.search(r'```(?:python|py)?[ \t]*\r?\n(.*?)```', raw, re.DOTALL)
+    if fence is not None:
+        code = fence.group(1)
+        outside = (raw[:fence.start()] + '\n' + raw[fence.end():]).splitlines()
+        summary = ''
+        stop_reason = None
+        finish = False
+        for line in outside:
+            s = line.strip()
+            if s.upper().startswith('SUMMARY:'):
+                summary = s.split(':', 1)[1].strip()
+            elif s.upper().startswith('STOP_REASON:'):
+                val = s.split(':', 1)[1].strip()
+                if val and val.lower() not in {'none', 'null', 'false'}:
+                    stop_reason = val
+            elif s.upper().startswith('FINISH:'):
+                finish = s.split(':', 1)[1].strip().lower() in {'true', '1', 'yes'}
+        if not summary:
+            non_empty = [ln.strip() for ln in outside if ln.strip()]
+            summary = non_empty[0][:200] if non_empty else ''
+        out = dict(code=code, summary=summary)
+        if finish:
+            out['finish'] = True
+        if stop_reason:
+            out['stop_reason'] = stop_reason
+        return out
+    parsed = json.loads(raw)
+    if not isinstance(parsed, dict) or not isinstance(parsed.get('code'), str):
+        raise ValueError('Return SUMMARY: <intent> and a fenced ```python ... ``` block (or JSON with string code). Do not return a task graph instead of code.')
+    return parsed
 
 
 def content_image(payload):
@@ -230,8 +287,10 @@ def run_coding(harness, api, final, path):
         mailbox=os.environ.get('HARNESS_MODEL_MAILBOX')
         if mailbox:
             from embodied_cap_harness.runtime.model_mailbox import request as mailbox_request
-            body=mailbox_request(mailbox, dict(model=model,messages=request_messages,max_tokens=6000,
-                enable_thinking=False,response_format={'type':'json_object'}),
+            mb_payload=dict(model=model,messages=request_messages,max_tokens=6000,enable_thinking=False)
+            if context is not None:
+                mb_payload['response_format']={'type':'json_object'}
+            body=mailbox_request(mailbox, mb_payload,
                 seconds=float(os.environ.get('HARNESS_MODEL_WAIT_SECONDS','600')))
             if 'error' in body:raise RuntimeError('local_model_relay:'+body['error'])
             final.setdefault('model_usage',[]).append(body.get('usage'))
@@ -239,8 +298,9 @@ def run_coding(harness, api, final, path):
         from embodied_cap_harness.planning.llm_planner import API
         from embodied_cap_harness.runtime.credentials import model_key
         from embodied_cap_harness.runtime.model_client import complete
-        payload=dict(model=model,messages=request_messages,max_tokens=6000,
-            response_format={'type':'json_object'},enable_thinking=False)
+        payload=dict(model=model,messages=request_messages,max_tokens=6000,enable_thinking=False)
+        if context is not None:
+            payload['response_format']={'type':'json_object'}
         purpose='coding_agent' if context is None else 'neutral_scene_description'
         entry=dict(request_id=request_id,purpose=purpose,requested_model=model,
             estimate=trace if context is None else {'estimated_tokens':__import__('embodied_cap_harness.runtime.context_projection',fromlist=['estimate_tokens']).estimate_tokens(request_messages)['estimated_tokens']},
@@ -264,6 +324,7 @@ def run_coding(harness, api, final, path):
         return choice['message']['content']
     workbench.semantic_client=request
     workbench.semantic_model_version=model
+    workbench.require_scene_inventory=bool(getattr(harness,'require_scene_inventory',getattr(harness,'env',None) is not None))
     session = CodingSession(workbench.handle, seconds=float(os.environ.get('HARNESS_POLICY_MAX_SECONDS','300')),
         journal=getattr(api,'execution_journal',None))
     last_sent_obs_ids = None
@@ -307,9 +368,7 @@ def run_coding(harness, api, final, path):
             harness._json(folder/'model_response.json',raw)
             protocol_error=None
             try:
-                reply = json.loads(raw) if isinstance(raw,str) else raw
-                if not isinstance(reply,dict) or not isinstance(reply.get('code'),str):
-                    raise ValueError('Return code as an incremental Python string; an empty string is allowed for uncertainty. Do not return a task graph instead of code.')
+                reply = parse_agent_reply(raw)
             except (ValueError,TypeError) as error:
                 protocol_error=str(error)
                 reply=dict(code='',summary='model protocol correction required')
@@ -324,10 +383,13 @@ def run_coding(harness, api, final, path):
                 recovery='Query existing state and revise incrementally; never replay this cell automatically.')
             err_sig = None if result['ok'] else (result.get('error') or '').strip().splitlines()[-1][:200]
             if err_sig and err_sig == last_error_sig:
-                result['repeated_failure_warning'] = (
-                    'Same error repeated on consecutive turns. Do NOT resubmit identical arguments; '
-                    'inspect the diagnostic fields, pick a clean interior point from measure()["points"], '
-                    'adjust the prompt box, or move for a clearer viewpoint.')
+                code=(result.get('diagnostic') or {}).get('failure_code')
+                if result.get('failure_phase')=='compile':
+                    result['repeated_failure_warning']='Same compile error repeated. No code in this cell ran. Inspect the exact syntax line and return complete Python; do not repeat the broken print/string or reinitialize previous successful work.'
+                elif code=='box_out_of_bounds':
+                    result['repeated_failure_warning']='Same coordinate failure repeated. Read image_size, maximum_edges, source_box and offending_fields. Inspect the source or coordinate_view; crop pixels need their affine transform. Do not resubmit the same out-of-bounds box or guess a replacement target.'
+                else:
+                    result['repeated_failure_warning']='Same error repeated. Inspect its diagnostic and actual committed state via world.execution/plan.snapshot. Change the unresolved evidence or code; do not replay unchanged arguments or prior motion.'
             last_error_sig = err_sig
             result['evidence_progress']={kind:len(harness.world.episode_records.query(kind))
                 for kind in ('ObjectHypothesis','Measurement','SearchRecord','ActionRecord','PlanRecord')}

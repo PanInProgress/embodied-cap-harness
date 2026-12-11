@@ -9,6 +9,34 @@ from PIL import Image, ImageDraw
 from .sdk_contract import fault
 
 
+def _mask_connected_components(mask):
+    try:
+        from scipy.ndimage import label as nd_label
+        return int(nd_label(mask)[1])
+    except Exception:
+        # Pure-Python 4-connected BFS fallback on bounding-box crop
+        ys, xs = np.where(mask)
+        if not len(ys):
+            return 0
+        sub = mask[int(ys.min()):int(ys.max()) + 1, int(xs.min()):int(xs.max()) + 1]
+        h, w = sub.shape
+        visited = np.zeros_like(sub, dtype=bool)
+        count = 0
+        for r in range(h):
+            for c in range(w):
+                if sub[r, c] and not visited[r, c]:
+                    count += 1
+                    stack = [(r, c)]
+                    visited[r, c] = True
+                    while stack:
+                        cr, cc = stack.pop()
+                        for nr, nc in ((cr - 1, cc), (cr + 1, cc), (cr, cc - 1), (cr, cc + 1)):
+                            if 0 <= nr < h and 0 <= nc < w and sub[nr, nc] and not visited[nr, nc]:
+                                visited[nr, nc] = True
+                                stack.append((nr, nc))
+        return count
+
+
 def image_payload(image):
     buffer = io.BytesIO()
     Image.fromarray(np.asarray(image, dtype=np.uint8)).save(buffer, format='PNG')
@@ -35,8 +63,9 @@ class Workbench:
     MOTION_METHODS=frozenset({'move_arm','set_eef_orientation','set_gripper','move_base',
         'move_torso','compliant_contact','observe','contact_status'})
     METHODS={'world':('clock','latest_observations','observation','query','validate_evidence','append',
-        'reject','get_hypothesis','robot','observation_status','target_status','execution','describe_api'),
-        'perception':('to_pixels','crop','segment','region','derive_region','measure','diagnose','inspect_target','bind_target','assess_geometry','compare_measurements','triangulate','intersect_plane','describe_scene')}
+        'reject','get_hypothesis','robot','observation_status','target_status','execution','describe_api',
+        'check_arm_path','check_base_path'),
+        'perception':('to_pixels','coordinate_view','crop','segment','region','derive_region','measure','diagnose','inspect_target','bind_target','assess_geometry','compare_measurements','triangulate','intersect_plane','describe_scene')}
     def __init__(self, api, root):
         self.api, self.world, self.root = api, api.world, Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
@@ -335,6 +364,74 @@ class Workbench:
                 return rows[-1] if rows else None
             if method == 'robot':
                 return self.api.ctx.perception_frame(self.api.ctx.observe_now(force=True))
+            if method == 'check_arm_path':
+                ctx=self.api.ctx
+                obs=ctx.observe_now(force=True)
+                start=np.asarray(ctx.eef_pos(obs),dtype=float)
+                quat=ctx.eef_quat(obs).copy()
+                if 'position' in kw and kw['position'] is not None:
+                    target=np.asarray(kw['position'],dtype=float)
+                elif 'delta' in kw and kw['delta'] is not None:
+                    target=start+np.asarray(kw['delta'],dtype=float)
+                else:
+                    raise ValueError('check_arm_path requires position=[x,y,z] or delta=[dx,dy,dz]')
+                if target.shape!=(3,) or not np.all(np.isfinite(target)):
+                    raise ValueError('check_arm_path target must be a finite 3D vector')
+                dist=float(np.linalg.norm(target-start))
+                within_budget=dist<=0.45
+                from embodied_cap_harness.motion.reachability import can_reach_pose, pose_configuration
+                from embodied_cap_harness.motion.motion_loop import _clear_prefix
+                reachable_fn=lambda p: (pose_configuration(ctx.env,p,quat) is not None or can_reach_pose(ctx.env,p,quat))
+                reachable=bool(within_budget and reachable_fn(target))
+                if ctx.check_corridor is None:
+                    return dict(state='unknown',reachable=reachable,distance_m=round(dist,4),within_budget=within_budget,
+                        reason='no_motion_evidence',start=start.tolist(),target=target.tolist(),clear_prefix_point=None)
+                ev=ctx.check_corridor(start,target,ctx.step_count)
+                samples=max(1,int(ev.get('samples',0)))
+                unknown=int(ev.get('unknown',0));occupied=int(ev.get('occupied',0))
+                prefix=None if ev.get('state')=='clear' else _clear_prefix(start,target,ctx.check_corridor,ctx.step_count,reachable_fn)
+                return dict(state=ev.get('state','unknown'),reachable=reachable,distance_m=round(dist,4),
+                    within_budget=within_budget,samples=samples,unknown=unknown,occupied=occupied,
+                    unknown_fraction=round(unknown/samples,3),start=start.tolist(),target=target.tolist(),
+                    clear_prefix_point=prefix,
+                    note='read-only precheck; execution gates still run when api.move_arm is called')
+            if method == 'check_base_path':
+                ctx=self.api.ctx
+                obs=ctx.observe_now(force=True)
+                start=np.asarray(ctx.base_pose(obs),dtype=float)
+                yaw=float(start[2])
+                if 'target_pose' in kw and kw['target_pose'] is not None:
+                    target=np.asarray(kw['target_pose'],dtype=float)
+                elif 'delta_pose' in kw and kw['delta_pose'] is not None:
+                    target=start+np.asarray(kw['delta_pose'],dtype=float)
+                elif 'local_delta' in kw and kw['local_delta'] is not None:
+                    ld=np.asarray(kw['local_delta'],dtype=float)
+                    if ld.shape!=(3,) or not np.all(np.isfinite(ld)):
+                        raise ValueError('local_delta must be [forward_m, left_m, delta_yaw_rad]')
+                    fwd=np.array([np.cos(yaw),np.sin(yaw)])
+                    left=np.array([-np.sin(yaw),np.cos(yaw)])
+                    xy=start[:2]+ld[0]*fwd+ld[1]*left
+                    target=np.array([xy[0],xy[1],yaw+ld[2]],dtype=float)
+                else:
+                    raise ValueError('check_base_path requires target_pose=[x,y,yaw], delta_pose=[dx,dy,dyaw], or local_delta=[forward,left,dyaw]')
+                if target.shape!=(3,) or not np.all(np.isfinite(target)):
+                    raise ValueError('check_base_path target must be a finite [x,y,yaw] vector')
+                dist=float(np.linalg.norm(target[:2]-start[:2]))
+                within_budget=dist<=1.0
+                if ctx.check_base_path is None:
+                    return dict(state='unknown',blocking_source='no_base_motion_evidence',distance_m=round(dist,4),
+                        within_budget=within_budget,start=start.tolist(),target=target.tolist(),clear_prefix_pose=None)
+                ev=ctx.check_base_path(start,target,ctx.step_count)
+                prefix=None
+                if ev.get('state')!='clear' and dist>=0.04:
+                    for alpha in (0.75,0.5,0.25):
+                        cand=np.array([start[0]+alpha*(target[0]-start[0]),start[1]+alpha*(target[1]-start[1]),start[2]+alpha*(target[2]-start[2])],dtype=float)
+                        if ctx.check_base_path(start,cand,ctx.step_count).get('state')=='clear':
+                            prefix=cand.tolist();break
+                return dict(state=ev.get('state','unknown'),blocking_source=ev.get('reason') or ev.get('state'),
+                    distance_m=round(dist,4),within_budget=within_budget,start=start.tolist(),target=target.tolist(),
+                    clear_prefix_pose=prefix,
+                    note='read-only precheck; execution gates still run when api.move_base is called')
             if method == 'observation_status':
                 current=self.world.latest_observations()
                 return dict(verdict='true' if current else 'unknown',reason='current observations available' if current else 'observations unavailable',
@@ -485,10 +582,11 @@ class Workbench:
                     if any(r['record_id'] in records.invalid for r in prior['hypotheses']):
                         raise ValueError('scene description rejected; new evidence required')
                     return prior
-                content=[dict(type='text',text='Describe distinct visible objects and fixtures across ALL images. '
-                    'Do not infer any robot task, select an interaction target or give an action plan. '
-                    'Distinguish similar objects using visible controls, construction and text. '
-                    'Return JSON {"objects":[{"label":"...","description":"...","visible_features":[], '
+                content=[dict(type='text',text='Describe ALL distinct visible objects, appliances, and fixtures across ALL images. '
+                    'Do not infer any robot task, select an interaction target, or give an action plan. '
+                    'Explicitly distinguish similar objects by mounting location (wall-mounted / above-stove / countertop / under-counter / sink-mounted) '
+                    'and visible control hardware (numeric keypad, rotary dials/knobs, vertical/horizontal pull handle, lever handle, spout). '
+                    'Return JSON {"objects":[{"label":"...","mounting_location":"...","description":"...","visible_features":[], '
                     '"camera_id":"...","box_normalized_999":[x1,y1,x2,y2],"uncertainties":[]}]}. '
                     'Boxes are optional, normalized to [0,999]; unresolved identity is unknown. '
                     'No task, robot action history or benchmark object information is provided.')]
@@ -517,6 +615,19 @@ class Workbench:
                 return result
             if method == 'to_pixels':
                 return image_coordinates(self.frame(kw['observation_id']),kw['box'],kw['coordinate_space'])
+            if method == 'coordinate_view':
+                f=self.frame(kw['observation_id']);h,w=f.depth.shape
+                image=Image.fromarray(f.rgb).copy();draw=ImageDraw.Draw(image)
+                for x in range(0,w,100):
+                    draw.line((x,0,x,h-1),fill=(220,220,220),width=1)
+                    draw.text((x+2,4),str(x),fill='white',stroke_width=1,stroke_fill='black')
+                for y in range(0,h,100):
+                    draw.line((0,y,w-1,y),fill=(220,220,220),width=1)
+                    draw.text((2,y+15),str(y),fill='white',stroke_width=1,stroke_fill='black')
+                return dict(image_payload(image),kind='coordinate_view',observation_id=f.observation_id,camera_id=f.camera_id,
+                    image_size=[w,h],original_size=[w,h],original_box=[0,0,w,h],
+                    pixel_to_original=[[1,0,0],[0,1,0]],current=f.observation_id in {x.observation_id for x in self.world.latest_observations()},
+                    annotation_legend='Artificial pixel grid on a copy. Coordinates refer to original pixels; no resizing. Clean RGB remains available via world.observation.')
             if method == 'bind_target':
                 f,mask=self.regions[kw['region_id']]
                 if kw['region_id'] not in self.presented_regions:
@@ -541,6 +652,15 @@ class Workbench:
                     review=kw.get('review',{})
                     if any(not review.get(k) for k in ('identity_evidence','part_relationship','alternatives')) or 'remaining_uncertainties' not in review:
                         raise ValueError('review needs identity_evidence, part_relationship, alternatives and remaining_uncertainties; numerical consistency is not identity evidence')
+                    alt_text=str(review.get('alternatives','')).strip().lower()
+                    if alt_text in {'none','n/a','na','nothing','no','no alternatives'}:
+                        raise fault('alternatives_missing','review.alternatives must cite actual visible competing objects/regions and why they were excluded',
+                            alternatives=review.get('alternatives'))
+                    if getattr(self,'require_scene_inventory',False) and getattr(self,'semantic_client',None) is not None and not any(
+                            r['payload'].get('origin')=='neutral_scene_description_v1' for r in hypotheses):
+                        raise fault('scene_inventory_missing',
+                            'Call perception.describe_scene() first to obtain a task-free inventory of visible objects/fixtures before binding a target',
+                            recovery='Call perception.describe_scene(), compare plausible competing parent objects on clean RGB crops, then bind_target with concrete review.alternatives.')
                 unresolved=[r['id'] for r in records.query('Measurement') if r['valid']
                     and r['payload'].get('method')=='geometry_comparison'
                     and r['payload'].get('hypothesis_id')==hypothesis['id'] and r['payload'].get('status')=='conflict']
@@ -570,7 +690,9 @@ class Workbench:
                 if cloud['quality']['self_overlap_fraction']>.05:
                     raise ValueError('SAM region is contaminated by robot pixels ('+
                         format(cloud['quality']['self_overlap_fraction'],'.1%')+
-                        '); inspect another view or refine the region before binding; filtering robot depth does not validate mask identity')
+                        '); repeated crops or box tweaks cannot remove robot self-occlusion. '
+                        'Use world.check_arm_path / world.check_base_path to plan a short occlusion-clearing move '
+                        '(or inspect another unoccluded view), then api.observe() and resegment before binding.')
                 projection=f.world_to_pixel@np.r_[position,1.]
                 if projection[2]<=0:raise ValueError('interaction position behind source camera')
                 u,v=np.rint(projection[:2]/projection[2]).astype(int);height,width=mask.shape
@@ -743,6 +865,9 @@ class Workbench:
                     prompt_mode='instance_box_xyxy_pixels',checkpoint_name='sam3.pt'), [f.observation_id])
                 my,mx=np.where(mask)
                 mask_bbox=[int(mx.min()),int(my.min()),int(mx.max()),int(my.max())] if len(mx) else None
+                bbox_area=((mask_bbox[2]-mask_bbox[0]+1)*(mask_bbox[3]-mask_bbox[1]+1)) if mask_bbox else 0
+                bbox_fill_ratio=round(float(mask.sum())/max(1,bbox_area),4) if mask_bbox else 0.0
+                connected_components=_mask_connected_components(mask)
                 clipped_edges=[]
                 if mask_bbox is not None:
                     bx1,by1,bx2,by2=box.tolist()
@@ -755,6 +880,8 @@ class Workbench:
                               mask_quality=dict(area_pixels=int(mask.sum()),
                                   mask_bbox_pixels=mask_bbox,
                                   mask_bbox_convention='inclusive integer pixel centers',
+                                  bbox_fill_ratio=bbox_fill_ratio,
+                                  connected_components=connected_components,
                                   touches_prompt_box_edges=clipped_edges,
                                   self_overlap_fraction=float((mask&f.self_mask).sum()/max(1,mask.sum())),
                                   uncertain_fraction=float((mask&f.uncertain_mask).sum()/max(1,mask.sum())),

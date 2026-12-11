@@ -81,6 +81,51 @@ def route(start, goal, check, reachable, step, radius=.10,
     return None, direct
 
 
+def _clear_prefix(start, target, check_corridor, step, reachable=None):
+    if check_corridor is None:
+        return None
+    start = np.asarray(start, dtype=float)
+    target = np.asarray(target, dtype=float)
+    dist = float(np.linalg.norm(target - start))
+    if dist < 0.03:
+        return None
+    for alpha in (0.75, 0.5, 0.35, 0.25, 0.15):
+        if dist * alpha < 0.025:
+            continue
+        point = start + alpha * (target - start)
+        if reachable is not None and not reachable(point):
+            continue
+        ev = check_corridor(start, point, step)
+        if _clear(ev):
+            return point.tolist()
+    return None
+
+
+def _arm_diagnostic(reason, start, target, evidence, check_corridor, step, reachable=None):
+    samples = max(1, int(evidence.get("samples", 0))) if isinstance(evidence, dict) else 1
+    unknown = int(evidence.get("unknown", 0)) if isinstance(evidence, dict) else 0
+    occupied = int(evidence.get("occupied", 0)) if isinstance(evidence, dict) else 0
+    prefix = _clear_prefix(start, target, check_corridor, step, reachable)
+    hint = (
+        "Use world.check_arm_path to test clear side/up/prefix moves, or rotate wrist with "
+        "api.set_eef_orientation to scan unknown space before translating."
+        if reason == "path_evidence_insufficient"
+        else "Inspect obstacles or test alternative waypoints with world.check_arm_path."
+    )
+    return {
+        "reason": reason,
+        "state": evidence.get("state") if isinstance(evidence, dict) else None,
+        "unknown": unknown,
+        "occupied": occupied,
+        "samples": samples,
+        "unknown_fraction": round(unknown / samples, 3),
+        "start": np.asarray(start, dtype=float).tolist(),
+        "target": np.asarray(target, dtype=float).tolist(),
+        "clear_prefix_point": prefix,
+        "recovery_hint": hint,
+    }
+
+
 def execute_translation(ctx, target, reachable, target_check=None,
                         tolerance=.012, max_steps=180, max_seconds=90,
                         max_replans=10, wait_budget=15, target_provider=None):
@@ -182,6 +227,9 @@ def execute_translation(ctx, target, reachable, target_check=None,
                             'kind':'active_observation','condition':'unknown_without_progress',
                             'start':position.tolist(),'target':invalidated_target.tolist(),
                             'observed_step':ctx.step_count,'evidence':evidence}
+                        report.checks['motion_diagnostic'] = _arm_diagnostic(
+                            report.reason, position, invalidated_target, evidence,
+                            ctx.check_corridor, ctx.step_count, reachable)
                         break
         if not path:
             if report.replans >= max_replans:
@@ -209,11 +257,17 @@ def execute_translation(ctx, target, reachable, target_check=None,
                         'kind':'active_observation', 'condition':'no_checked_route',
                         'start':position.tolist(), 'target':target.tolist(),
                         'observed_step':ctx.step_count, 'evidence':direct}
+                    report.checks['motion_diagnostic'] = _arm_diagnostic(
+                        report.reason, position, target, direct,
+                        ctx.check_corridor, ctx.step_count, reachable)
                     break
                 if report.waits >= wait_budget:
                     report.reason = ("path_occluded"
                                      if direct.get("state") == "blocked"
                                      else "path_evidence_insufficient")
+                    report.checks['motion_diagnostic'] = _arm_diagnostic(
+                        report.reason, position, target, direct,
+                        ctx.check_corridor, ctx.step_count, reachable)
                     break
                 report.waits += 1
                 obs = ctx.step(arm6=np.zeros(6))
@@ -447,6 +501,13 @@ def execute_base(ctx, target, tolerance_xy=.012, tolerance_yaw=.035,
         if evidence.get("state") == "unknown":
             if report.waits >= wait_budget:
                 report.reason = "base_path_evidence_insufficient"
+                report.checks["motion_diagnostic"] = {
+                    "reason": report.reason,
+                    "blocking_source": evidence.get("reason") or "visual_corridor_unknown",
+                    "current_base_pose": [float(position[0]), float(position[1]), float(yaw)],
+                    "target_pose": [float(target[0]), float(target[1]), float(target[2])],
+                    "recovery_hint": "Use world.check_base_path to test shorter or rotated poses; move away from obstacles or rotate in place to observe.",
+                }
                 break
             report.waits += 1
             obs = ctx.step(base=np.zeros(3), arm6=np.zeros(6))
@@ -457,23 +518,49 @@ def execute_base(ctx, target, tolerance_xy=.012, tolerance_yaw=.035,
         if evidence.get("state") == "blocked":
             if report.replans >= replan_budget:
                 report.reason = "base_route_not_found"
+                report.checks["motion_diagnostic"] = {
+                    "reason": report.reason,
+                    "blocking_source": evidence.get("reason") or "visual_corridor_blocked",
+                    "current_base_pose": [float(position[0]), float(position[1]), float(yaw)],
+                    "target_pose": [float(target[0]), float(target[1]), float(target[2])],
+                    "recovery_hint": "Use world.robot()['base_forward_xy'] and world.check_base_path to find a collision-free retreat or lateral offset.",
+                }
                 break
             report.replans += 1
             direct = target[:2] - position[:2]
             length = float(np.linalg.norm(direct))
             candidates = []
+            tried = 0
+            forward = np.array([math.cos(yaw), math.sin(yaw)])
+            left = np.array([-math.sin(yaw), math.cos(yaw)])
+            probe_points = []
             if length > 1e-6:
                 side = np.array([-direct[1], direct[0]]) / length
                 center = position[:2] + .5 * direct
-                for sign in (-1, 1):
-                    point = center + sign * .25 * side
-                    waypoint = np.array([point[0], point[1], yaw])
-                    first = ctx.check_base_path(position, waypoint, ctx.step_count)
-                    second = ctx.check_base_path(waypoint, target, ctx.step_count)
-                    if _clear(first) and _clear(second):
-                        candidates.append(waypoint)
+                for offset in (.25, -.25, .40, -.40):
+                    probe_points.append(center + offset * side)
+                # Bounded retreat-then-shift waypoints for tight kitchen aisles.
+                for back in (.15, .25):
+                    probe_points.append(position[:2] - back * forward)
+                    for lat in (.20, -.20):
+                        probe_points.append(position[:2] - back * forward + lat * left)
+            for point in probe_points:
+                tried += 1
+                waypoint = np.array([point[0], point[1], yaw])
+                first = ctx.check_base_path(position, waypoint, ctx.step_count)
+                second = ctx.check_base_path(waypoint, target, ctx.step_count)
+                if _clear(first) and _clear(second):
+                    candidates.append(waypoint)
             if not candidates:
                 report.reason = "base_route_not_found"
+                report.checks["motion_diagnostic"] = {
+                    "reason": report.reason,
+                    "blocking_source": evidence.get("reason") or "visual_corridor_blocked",
+                    "tried_candidates": tried,
+                    "current_base_pose": [float(position[0]), float(position[1]), float(yaw)],
+                    "target_pose": [float(target[0]), float(target[1]), float(target[2])],
+                    "recovery_hint": "Target or path collides with furniture/obstacles. Use world.check_base_path with retreat (-base_forward_xy) or lateral (base_left_xy) offsets.",
+                }
                 break
             waypoint = min(candidates, key=lambda p: np.linalg.norm(p[:2]-position[:2]))
             waypoints = [waypoint, target.copy()]

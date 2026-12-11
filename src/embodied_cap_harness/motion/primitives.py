@@ -176,6 +176,12 @@ class PrimitiveContext:
         controller = self.env.robots[0].part_controllers["torso"]
         return float(self.env.sim.data.qpos[np.asarray(controller.qpos_index)][0])
 
+    def _torso_limits(self):
+        controller = self.env.robots[0].part_controllers["torso"]
+        joint_id = int(controller.joint_indexes["joints"][0])
+        low, high = self.env.sim.model.jnt_range[joint_id]
+        return [float(low), float(high)]
+
     def base_pose(self,obs):
         from embodied_cap_harness.motion.reachability import planar_base_pose
         return planar_base_pose(self.env,obs)
@@ -183,6 +189,8 @@ class PrimitiveContext:
     def perception_frame(self, obs):
         snap = self.world.snapshot() if self.world is not None else None
         robot = self.robot_estimator.update(obs, self.step_count)
+        base = self.base_pose(obs)
+        yaw = float(base[2])
         return {
             "robot_step": robot.step,
             "robot_source": robot.source,
@@ -194,10 +202,15 @@ class PrimitiveContext:
             "eef_position": self.eef_pos(obs).copy(),
             "eef_quaternion": self.eef_quat(obs).copy(),
             "base_position": np.asarray(obs["robot0_base_pos"]).copy(),
-            "base_pose": self.base_pose(obs).tolist(),
+            "base_pose": base.tolist(),
             "base_pose_reference": "yaw_joint_axis_world_xy_and_base_yaw",
+            "base_forward_xy": [float(np.cos(yaw)), float(np.sin(yaw))],
+            "base_left_xy": [float(-np.sin(yaw)), float(np.cos(yaw))],
             "gripper_aperture": self._aperture(obs),
             "torso_position": self._torso_qpos(),
+            "torso_limits": self._torso_limits(),
+            "arm_translation_budget_m": 0.45,
+            "base_translation_budget_m": 1.0,
         }
 
     def perception_health(self, frame):
@@ -463,8 +476,17 @@ class PrimitiveContext:
         joint_id = int(controller.joint_indexes["joints"][0])
         low, high = self.env.sim.model.jnt_range[joint_id]
         if not low <= target_position <= high:
+            current = self._torso_qpos()
+            diag = {
+                "reason": "torso_limit_exceeded",
+                "requested": float(target_position),
+                "current": current,
+                "limits": [float(low), float(high)],
+            }
             return self._invalid("move_torso", before, "torso_limit_exceeded",
-                                 FailureLayer.CONSTRAINT)
+                                 FailureLayer.CONSTRAINT,
+                                 checks={"requested": float(target_position), "current": current,
+                                         "limits": [float(low), float(high)], "motion_diagnostic": diag})
         obs, initial = self.observe_now(force=True), None
         initial = self.capture_invariants(obs)
         settled, trace, residual = 0, [], float("inf")

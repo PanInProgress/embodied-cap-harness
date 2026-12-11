@@ -1,0 +1,71 @@
+{
+  "scope": "post-episode raw response vs saved code, no repair/execution",
+  "rows": [
+    {
+      "round": 8,
+      "source": "/root/r8_dev_20261211_07/outputs/localization/TurnOnSinkFaucet_seed3_20261210T230032Z_7d78a6/round_008",
+      "provider_code_sha256": "d2b68dcebcd437f4b41f0aa5a099ed554c1129880f3c014b1f44dfec71fa6af1",
+      "executed_file_sha256": "d2b68dcebcd437f4b41f0aa5a099ed554c1129880f3c014b1f44dfec71fa6af1",
+      "identical": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 18649,
+        "total_tokens": 18764,
+        "completion_tokens": 115,
+        "prompt_tokens_details": {
+          "cached_tokens": 7424,
+          "image_tokens": 1803,
+          "text_tokens": 16846
+        },
+        "completion_tokens_details": {
+          "text_tokens": 115
+        }
+      },
+      "code_tail": "pecifically: approx x=370-410, y=5-25 in original pixels.\n\nhandle_box_px = [365, 0, 415, 30]\nprint(f"
+    },
+    {
+      "round": 9,
+      "source": "/root/r8_dev_20261211_07/outputs/localization/TurnOnSinkFaucet_seed3_20261210T230032Z_7d78a6/round_009",
+      "provider_code_sha256": "b722e53e7ae233891bf8de39fa1e68b753cc0a1c6fec569d829af98aeb00d00b",
+      "executed_file_sha256": "b722e53e7ae233891bf8de39fa1e68b753cc0a1c6fec569d829af98aeb00d00b",
+      "identical": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 19013,
+        "total_tokens": 19061,
+        "completion_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 8192,
+          "image_tokens": 1803,
+          "text_tokens": 17210
+        },
+        "completion_tokens_details": {
+          "text_tokens": 48
+        }
+      },
+      "code_tail": "# Step 8: Segment the faucet handle in eye_in_hand.\n\nhandle_box_px = [365, 0, 415, 30]\nprint(f"
+    },
+    {
+      "round": 18,
+      "source": "/root/r8_dev_20261211_07/outputs/localization/TurnOnSinkFaucet_seed3_20261210T230032Z_7d78a6/round_018",
+      "provider_code_sha256": "577d11a392f6676d379a334152e0384bfd6c25a98b6da6125f73b044f66bc4a1",
+      "executed_file_sha256": "577d11a392f6676d379a334152e0384bfd6c25a98b6da6125f73b044f66bc4a1",
+      "identical": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 22327,
+        "total_tokens": 22374,
+        "completion_tokens": 47,
+        "prompt_tokens_details": {
+          "cached_tokens": 13568,
+          "image_tokens": 1803,
+          "text_tokens": 20524
+        },
+        "completion_tokens_details": {
+          "text_tokens": 47
+        }
+      },
+      "code_tail": "# Step 8: Segment the faucet handle in eye_in_hand.\n\nhandle_box_px = [365, 0, 415, 30]\nprint("
+    }
+  ]
+}

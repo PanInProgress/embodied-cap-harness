@@ -1,0 +1,15 @@
+{
+  "runtime_and_prompt_hashes_identical": true,
+  "changed_files": [
+    "scripts/freeze_acceptance.py"
+  ],
+  "config_difference": {
+    "model": [
+      "qwen3.8-flash",
+      "qwen3.7-plus"
+    ]
+  },
+  "model_documentation": "https://help.aliyun.com/zh/model-studio/text-generation-model",
+  "provider": "same DashScope compatible-mode chat/completions",
+  "formal_acceptance": false
+}

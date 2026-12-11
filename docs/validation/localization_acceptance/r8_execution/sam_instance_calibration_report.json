@@ -1,0 +1,166 @@
+{
+  "scope": "read-only API comparison; unchanged Agent boxes; no semantic correctness certification",
+  "results": [
+    {
+      "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+      "source_boxes": "/root/r8_control_20261211_plus01/outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/workbench/33a9306bbe5e416b9acadedd777f5c06/boxes.json",
+      "source_sha256": "9f20fcf0f5a77df25358a3528d9af6ff1960b94a8aae02763f4d3cc58a867977",
+      "rgb_sha256": "e613d6097867e5435fbf342979edf91f8653b891e31dd3dd0a8ca919b040069c",
+      "original_pixel_box": [
+        83.28328328328328,
+        269.0690690690691,
+        352.35235235235234,
+        408.4084084084084
+      ],
+      "comparisons": [
+        {
+          "mode": "concept",
+          "index": 0,
+          "area": 38082,
+          "fraction_inside_prompt": 0.0,
+          "image": "/root/r8_sam_instance_calibration_01/CloseDrawer_seed3_20261210T215924Z_5d0625/concept_0.png"
+        },
+        {
+          "mode": "concept",
+          "index": 1,
+          "area": 14875,
+          "fraction_inside_prompt": 0.9983193277310924,
+          "image": "/root/r8_sam_instance_calibration_01/CloseDrawer_seed3_20261210T215924Z_5d0625/concept_1.png"
+        },
+        {
+          "mode": "concept",
+          "index": 2,
+          "area": 27155,
+          "fraction_inside_prompt": 0.0,
+          "image": "/root/r8_sam_instance_calibration_01/CloseDrawer_seed3_20261210T215924Z_5d0625/concept_2.png"
+        },
+        {
+          "mode": "instance",
+          "index": 0,
+          "area": 2053,
+          "fraction_inside_prompt": 1.0,
+          "image": "/root/r8_sam_instance_calibration_01/CloseDrawer_seed3_20261210T215924Z_5d0625/instance_0.png"
+        },
+        {
+          "mode": "instance",
+          "index": 1,
+          "area": 23577,
+          "fraction_inside_prompt": 0.9009628027314756,
+          "image": "/root/r8_sam_instance_calibration_01/CloseDrawer_seed3_20261210T215924Z_5d0625/instance_1.png"
+        },
+        {
+          "mode": "instance",
+          "index": 2,
+          "area": 17873,
+          "fraction_inside_prompt": 0.9958596766071728,
+          "image": "/root/r8_sam_instance_calibration_01/CloseDrawer_seed3_20261210T215924Z_5d0625/instance_2.png"
+        }
+      ]
+    },
+    {
+      "run": "OpenMicrowave_seed3_20261210T220526Z_ff8a16",
+      "source_boxes": "/root/r8_control_20261211_plus01/outputs/localization/OpenMicrowave_seed3_20261210T220526Z_ff8a16/workbench/3ef51f97a0e54e7fa54bb6e16e0fc3c9/boxes.json",
+      "source_sha256": "a1ee17bec7d8acb3d43e278dd7030244bc67dac7d3be57f0a813ce3ff5c81d70",
+      "rgb_sha256": "3d7117f0cfee2bd262ec5d35fee8c24cab80fa97ed54b8deaba280b5abc2c5d4",
+      "original_pixel_box": [
+        371.57157157157155,
+        0.0,
+        640.0,
+        216.21621621621622
+      ],
+      "comparisons": [
+        {
+          "mode": "concept",
+          "index": 0,
+          "area": 18694,
+          "fraction_inside_prompt": 0.0,
+          "image": "/root/r8_sam_instance_calibration_01/OpenMicrowave_seed3_20261210T220526Z_ff8a16/concept_0.png"
+        },
+        {
+          "mode": "concept",
+          "index": 1,
+          "area": 591,
+          "fraction_inside_prompt": 0.0,
+          "image": "/root/r8_sam_instance_calibration_01/OpenMicrowave_seed3_20261210T220526Z_ff8a16/concept_1.png"
+        },
+        {
+          "mode": "concept",
+          "index": 2,
+          "area": 43706,
+          "fraction_inside_prompt": 1.0,
+          "image": "/root/r8_sam_instance_calibration_01/OpenMicrowave_seed3_20261210T220526Z_ff8a16/concept_2.png"
+        },
+        {
+          "mode": "instance",
+          "index": 0,
+          "area": 4952,
+          "fraction_inside_prompt": 1.0,
+          "image": "/root/r8_sam_instance_calibration_01/OpenMicrowave_seed3_20261210T220526Z_ff8a16/instance_0.png"
+        },
+        {
+          "mode": "instance",
+          "index": 1,
+          "area": 45578,
+          "fraction_inside_prompt": 0.9991443240159726,
+          "image": "/root/r8_sam_instance_calibration_01/OpenMicrowave_seed3_20261210T220526Z_ff8a16/instance_1.png"
+        },
+        {
+          "mode": "instance",
+          "index": 2,
+          "area": 42136,
+          "fraction_inside_prompt": 0.9996202771976457,
+          "image": "/root/r8_sam_instance_calibration_01/OpenMicrowave_seed3_20261210T220526Z_ff8a16/instance_2.png"
+        }
+      ]
+    },
+    {
+      "run": "TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61",
+      "source_boxes": "/root/r8_control_20261211_plus01/outputs/localization/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/workbench/99567d49b02b470e8b38df958406eaa8/boxes.json",
+      "source_sha256": "2655ee5bd27e7488360d81dd3294f3599ad6a52b891c8eec70c06004f0a97f33",
+      "rgb_sha256": "e3db23e7f8530e5611fb67784b93a240bf7afa62f49619f928243fb3b0300213",
+      "original_pixel_box": [
+        275.4754754754755,
+        0.0,
+        365.16516516516515,
+        134.53453453453454
+      ],
+      "comparisons": [
+        {
+          "mode": "concept",
+          "index": 0,
+          "area": 49622,
+          "fraction_inside_prompt": 0.0,
+          "image": "/root/r8_sam_instance_calibration_01/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/concept_0.png"
+        },
+        {
+          "mode": "concept",
+          "index": 1,
+          "area": 1244,
+          "fraction_inside_prompt": 0.8995176848874598,
+          "image": "/root/r8_sam_instance_calibration_01/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/concept_1.png"
+        },
+        {
+          "mode": "instance",
+          "index": 0,
+          "area": 963,
+          "fraction_inside_prompt": 0.9740394600207685,
+          "image": "/root/r8_sam_instance_calibration_01/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/instance_0.png"
+        },
+        {
+          "mode": "instance",
+          "index": 1,
+          "area": 12876,
+          "fraction_inside_prompt": 0.8343429636533085,
+          "image": "/root/r8_sam_instance_calibration_01/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/instance_1.png"
+        },
+        {
+          "mode": "instance",
+          "index": 2,
+          "area": 10564,
+          "fraction_inside_prompt": 0.942635365391897,
+          "image": "/root/r8_sam_instance_calibration_01/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/instance_2.png"
+        }
+      ]
+    }
+  ]
+}

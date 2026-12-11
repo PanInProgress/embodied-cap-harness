@@ -1,0 +1,63 @@
+{
+  "scope": "host-only offline replay, no model/robot operations",
+  "missing_historical_rgb": [
+    "ob-9-robot0_eye_in_hand"
+  ],
+  "limitation": "Historical RGB absent for listed frames; replay checks record shape/provenance only, not their visual identity.",
+  "checks": [
+    {
+      "check": "point_does_not_override_mask",
+      "run": "OpenMicrowave_seed3_20261210T203359Z_1bdc50",
+      "binding_record_id": 10,
+      "passed": true
+    },
+    {
+      "check": "point_does_not_override_mask",
+      "run": "CloseDrawer_seed3_20261210T203029Z_827fd0",
+      "binding_record_id": 18,
+      "passed": true
+    },
+    {
+      "check": "actual_get_hypothesis_shape",
+      "passed": true
+    },
+    {
+      "check": "actual_old_hypothesis_new_view_rejected",
+      "passed": true,
+      "diagnostic": {
+        "current_observation_ids": [
+          "ob-35-robot0_agentview_right"
+        ],
+        "failure_code": "hypothesis_source_mismatch",
+        "hypothesis_id": 4,
+        "hypothesis_observation_ids": [
+          "ob-9-robot0_eye_in_hand"
+        ],
+        "reason": "current supported object hypothesis required",
+        "recovery": "Inspect new clean parent/part images. Reject wrong candidate, or revise hypothesis with actual new evidence using supersedes; update plan.bind_roles. Do not merely relabel old evidence.",
+        "region_observation_id": "ob-35-robot0_agentview_right"
+      }
+    }
+  ],
+  "projection": [
+    {
+      "run": "OpenMicrowave_seed3_20261210T203359Z_1bdc50",
+      "requests": 10,
+      "max_estimate": 28112,
+      "over_budget": 0
+    },
+    {
+      "run": "CloseDrawer_seed3_20261210T203029Z_827fd0",
+      "requests": 18,
+      "max_estimate": 29853,
+      "over_budget": 0
+    },
+    {
+      "run": "TurnOnSinkFaucet_seed3_20261210T203608Z_9b665d",
+      "requests": 18,
+      "max_estimate": 29603,
+      "over_budget": 0
+    }
+  ],
+  "passed": true
+}

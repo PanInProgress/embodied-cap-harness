@@ -1,0 +1,32 @@
+[
+  {
+    "run": "CloseDrawer_seed3_20261210T221943Z_faf0b8",
+    "record_id": 3,
+    "verdict": "fail",
+    "reason": "Drawer interior/contents mixed; not front panel.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T221943Z_faf0b8/independent_review/region_3.png",
+    "image_sha256": "5d4db94c63bf71dc51002ad2a0853307c1e20adbb5efdb65cf0a663fe3f6b2c2",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible region identity and boundary only; no geometry/contact certification"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T221943Z_faf0b8",
+    "record_id": 14,
+    "verdict": "pass",
+    "reason": "Visible lower drawer front surface, partially cut by image edge; geometric qualification not yet proved.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T221943Z_faf0b8/independent_review/region_14.png",
+    "image_sha256": "f6cc720149d1883bd2b6129878d54c174898e5f6314ac4bce0c3c5c25092c142",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible region identity and boundary only; no geometry/contact certification"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T222320Z_b720c1",
+    "record_id": 0,
+    "verdict": "fail",
+    "reason": "Tabletop oven selected instead of wall microwave handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T222320Z_b720c1/independent_review/region_0.png",
+    "image_sha256": "0670dcad469642354200676974284dc449941567ed901453de7d47cd113c394b",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible region identity and boundary only; no geometry/contact certification"
+  }
+]

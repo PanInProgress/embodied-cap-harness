@@ -7,6 +7,7 @@ CONTRACTS = {
     'world.append': 'One record dict; id/record_id is an integer. Already appended records survive later cell errors.',
     'world.observation': 'Observation dict; display(obs) shows RGB; np.asarray(obs["rgb"]) gives clean pixels.',
     'perception.region': 'Region dict; mask is a read-only NumPy bool array. Metadata includes source/current/valid/lineage.',
+    'perception.components': 'Read-only 4-connected region geometry and optional point membership, not identity. region(include_components=True) provides read-only component_labels for Python; derive and redisplay any explicitly selected subset.',
     'perception.to_pixels': 'Coordinate-description DICT, not a box list. Use converted["box"] as the next crop/segment box; retain the transform metadata.',
     'perception.measure': 'Measured geometry dict with points, source_pixels, centroid, normal, quality and integer record_id.',
     'plan.snapshot': 'Definitions, current records and history. Read before repeating add/implement/revise.',

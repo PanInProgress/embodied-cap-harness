@@ -174,7 +174,14 @@ def mask_cloud(frame, mask):
     valid &= ~frame.self_mask & ~frame.uncertain_mask
     y, x = np.where(valid)
     if len(x) < 3:
-        raise ValueError('insufficient depth support')
+        from embodied_cap_harness.runtime.sdk_contract import fault
+        raise fault('insufficient_depth_support','insufficient depth support',
+            observation_id=frame.observation_id,area_pixels=int(mask.sum()),
+            clean_depth_points=len(x),minimum_points=3,
+            valid_depth_fraction=float(valid.sum()/max(1,mask.sum())),
+            robot_pixels=int((mask&frame.self_mask).sum()),
+            uncertain_pixels=int((mask&frame.uncertain_mask).sum()),
+            recovery='Inspect source RGB, mask and valid depth. Reobserve or choose a supported alternative measurement; do not guess a world point or retry unchanged evidence.')
     z = frame.depth[y, x]
     points = (np.c_[x*z, y*z, z, np.ones(len(z))] @ np.linalg.inv(frame.world_to_pixel).T)[:, :3]
     center = points.mean(axis=0)

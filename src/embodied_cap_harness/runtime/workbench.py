@@ -640,7 +640,9 @@ class Workbench:
             if method == 'bind_target':
                 f,mask=self.regions[kw['region_id']]
                 if kw['region_id'] not in self.presented_regions:
-                    raise ValueError('display this region overlay and inspect the returned image in the next Agent turn before semantic binding')
+                    raise fault('region_not_presented','display this region overlay and inspect the returned image in the next Agent turn before semantic binding',
+                        requested_region_id=kw['region_id'],active_region_ids=sorted(self.presented_regions),
+                        observation_id=f.observation_id,recovery='Redisplay the requested region and clean parent context; binding in the same new-display cell is not visual review.')
                 if f.observation_id not in {v.observation_id for v in self.world.latest_observations()}:
                     raise fault('region_stale_or_rejected','historical region requires reobservation',region_id=kw['region_id'],region_observation_id=f.observation_id,current_observation_ids=[v.observation_id for v in self.world.latest_observations()])
                 hypotheses=records.query('ObjectHypothesis')

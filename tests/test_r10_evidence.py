@@ -9,6 +9,15 @@ from embodied_cap_harness.world.world_model import WorldService
 from embodied_cap_harness.world.world_types import Observation
 
 class R10Evidence(unittest.TestCase):
+    def test_depth_failure_explains_source_support_without_relaxation(self):
+        from dataclasses import replace
+        from embodied_cap_harness.perception.geometry_workbench import mask_cloud
+        from embodied_cap_harness.runtime.sdk_contract import ContractDiagnostic
+        f=replace(self.frame(),depth=np.full((20,20),np.nan));m=np.zeros((20,20),bool);m[1:4,1:4]=True
+        with self.assertRaises(ContractDiagnostic) as caught:mask_cloud(f,m)
+        d=caught.exception.diagnostic
+        self.assertEqual(d['failure_code'],'insufficient_depth_support');self.assertEqual(d['area_pixels'],9)
+        self.assertEqual(d['clean_depth_points'],0);self.assertEqual(d['minimum_points'],3)
     def test_budget_replay_keeps_cameras_role_reference_and_latest_error(self):
         import json
         from embodied_cap_harness.runtime.context_projection import project_messages

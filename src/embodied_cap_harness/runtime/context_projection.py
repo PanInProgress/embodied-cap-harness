@@ -7,7 +7,7 @@ import struct
 import hashlib
 import ast
 
-HEAVY = {'points','source_pixels','mask','depth','rgb','overlay','detail','candidate_gallery','data','checks','events_diff','history'}
+HEAVY = {'points','source_pixels','mask','component_labels','depth','rgb','overlay','detail','candidate_gallery','data','checks','events_diff','history'}
 STATE = ('eef_position','eef_quaternion','gripper_aperture','base_pose','base_position','base_forward_xy','base_left_xy','torso_position','torso_limits','robot_step','world_step')
 RESULT = ('ok','name','state','reason','failure_layer','steps','residual','partial_execution','command_id','observation_ids','executed_steps')
 
@@ -223,15 +223,25 @@ def project_messages(archive):
         # while keeping the full chronological multi-turn dialogue intact.
         active_region_ids={rid for i in selected_set for rid in regions.get(i,[])}
         current_payload=json.loads(keep[-1]['content'][0]['text'])
+        protected_ids=set()
+        def collect_references(value):
+            if isinstance(value,dict):
+                for key,item in value.items():
+                    if key in {'hypothesis_id','source_record_id','geometry_record_id'} and type(item) is int:protected_ids.add(item)
+                    collect_references(item)
+            elif isinstance(value,list):
+                for item in value:collect_references(item)
+        collect_references(current_payload.get('stage_plans',[]))
         cells=current_payload.get('recent_python_cells',[])
         for cell in cells:
             cell.pop('code',None);cell.pop('stdout',None)
             cell['summary']=cell.get('summary','')[:200]
-            cell['error']=(cell.get('error') or '').splitlines()[-1:]
+            lines=(cell.get('error') or '').splitlines()
+            cell['error']=lines[-1][-240:] if lines else ''
             cell['full_cell_query']={'round_number':cell['round'],'method':'world.execution'}
         meas=current_payload.get('measurements',[])
         valid_meas_ids={r['id'] for r in meas if r.get('valid',True)}
-        keep_meas_ids=set(sorted(valid_meas_ids)[-3:])
+        keep_meas_ids=set(sorted(valid_meas_ids)[-3:])|protected_ids
         compact_meas=[]
         for row in meas:
             p=row.get('payload',{})
@@ -258,7 +268,7 @@ def project_messages(archive):
                     invalid_reason=row.get('invalid_reason'),
                     payload={k:p[k] for k in ('name','object','part','label') if k in p},
                     full_record_query=row.get('full_record_query')))
-            elif p.get('origin')=='neutral_scene_description_v1':
+            elif p.get('origin')=='neutral_scene_description_v1' and row['id'] not in protected_ids:
                 compact_hyps.append(dict(id=row['id'],kind=row.get('kind','ObjectHypothesis'),valid=True,
                     observation_ids=row.get('observation_ids',[]),
                     payload={k:p[k] for k in ('name','label','mounting_location','camera_id','box_normalized_999','origin') if k in p},

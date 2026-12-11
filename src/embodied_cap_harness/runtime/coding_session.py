@@ -91,7 +91,7 @@ def main():
             return repr({k:v for k,v in self.items() if k!='data'})+' [image pixels: np.asarray(value)]'
     class ImageResult(PublicRecord):
         def __repr__(self):
-            summary={k:v for k,v in self.items() if k not in {'rgb','depth','overlay','detail','candidate_gallery','data','points','mask','support_mask'}}
+            summary={k:v for k,v in self.items() if k not in {'rgb','depth','overlay','detail','candidate_gallery','data','points','mask','support_mask','component_labels'}}
             summary['display_hint']='Image not displayed by print(). Call display(result) to inspect actual RGB/masks before review.'
             return repr(summary)
     class MeasurementResult(PublicRecord):
@@ -127,8 +127,9 @@ def main():
                     kwargs['mask']=pack_mask(kwargs.get('mask'))
                 value=api.workbench(domain=self.domain, method=method, **kwargs)
                 if self.domain=='perception' and method=='region':
-                    for field in ('mask','support_mask'):
-                        value[field]=np.asarray(value[field],dtype=bool);value[field].setflags(write=False)
+                    for field in ('mask','support_mask','component_labels'):
+                        if field in value:
+                            value[field]=np.asarray(value[field],dtype=int if field=='component_labels' else bool);value[field].setflags(write=False)
                     return ImageResult(value)
                 if isinstance(value,dict):
                     for field in ('rgb','overlay','detail','candidate_gallery'):
@@ -165,7 +166,7 @@ def main():
             displays.append(dict(type='text',text=repr({k:v for k,v in value.items() if k not in {'overlay','detail','candidate_gallery'}})[:12000]))
             return
         if isinstance(value,dict):
-            summary={k:v for k,v in value.items() if k not in {'points','source_pixels','depth','mask','support_mask','rgb'}}
+            summary={k:v for k,v in value.items() if k not in {'points','source_pixels','depth','mask','support_mask','component_labels','rgb'}}
             if 'points' in value:summary['point_count']=len(value['points'])
             displays.append(dict(type='text',text=repr(summary)[:12000]))
             return

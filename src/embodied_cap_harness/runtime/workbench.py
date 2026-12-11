@@ -65,7 +65,7 @@ class Workbench:
     METHODS={'world':('clock','latest_observations','observation','query','validate_evidence','append',
         'reject','get_hypothesis','robot','observation_status','target_status','execution','describe_api',
         'check_arm_path','check_base_path'),
-        'perception':('to_pixels','coordinate_view','crop','segment','region','derive_region','measure','diagnose','inspect_target','bind_target','assess_geometry','compare_measurements','triangulate','intersect_plane','describe_scene')}
+        'perception':('to_pixels','coordinate_view','crop','segment','region','components','derive_region','measure','diagnose','inspect_target','bind_target','assess_geometry','compare_measurements','triangulate','intersect_plane','describe_scene')}
     def __init__(self, api, root):
         self.api, self.world, self.root = api, api.world, Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
@@ -455,15 +455,24 @@ class Workbench:
                     contact_geometry_supported=bool(ready and state.get('contact_geometry_supported',False)))
         if domain == 'perception':
             from embodied_cap_harness.perception.geometry_workbench import mask_cloud, intersect_plane, triangulate, image_coordinates, crossview_support
-            if method in {'region','derive_region'}:
+            if method in {'region','components','derive_region'}:
                 uid=kw.get('region_id',kw.get('source_region_id'));source=self.region_record(uid)
                 if source is None or uid not in self.regions:raise fault('region_missing','known region_id required',region_id=uid)
                 f,mask=self.regions[uid];current=f.observation_id in {v.observation_id for v in self.world.latest_observations()}
+                if method=='components':
+                    from embodied_cap_harness.perception.mask_components import describe_components
+                    _,description=describe_components(f,mask,kw.get('position'))
+                    return dict(description,region_id=uid,record_id=source['id'],observation_id=f.observation_id,current=current,valid=source['valid'])
                 if method=='region':
-                    return dict(region_id=uid,record_id=source['id'],observation_id=f.observation_id,current=current,
+                    result=dict(region_id=uid,record_id=source['id'],observation_id=f.observation_id,current=current,
                         valid=source['valid'],invalid_reason=source.get('invalid_reason'),candidate_index=source['payload'].get('candidate_index'),
                         mask=mask.tolist(),support_mask=(mask&~f.self_mask&~f.uncertain_mask).tolist(),
                         lineage=source['payload'],meaning='part_mask is a claim; support_mask only filters known invalid geometric support; neither proves identity')
+                    if kw.get('include_components'):
+                        from embodied_cap_harness.perception.mask_components import describe_components
+                        labels,description=describe_components(f,mask)
+                        result.update(component_labels=labels.tolist(),component_summary=description)
+                    return result
                 if not source['valid'] or not current:
                     raise fault('region_stale_or_rejected','current valid parent region required',source_record_id=source['id'],current=current,invalid_reason=source.get('invalid_reason'))
                 from .mask_wire import unpack_mask
@@ -783,6 +792,7 @@ class Workbench:
                     raise fault('binding_not_current_or_qualified',
                         'measurement does not qualify for current coarse localization; no target published',
                         status=current.get('status'),measurement_reason=current.get('reason'),
+                        currentness_diagnostic=current.get('currentness_diagnostic'),
                         uncertainty_m=current.get('uncertainty_m'),
                         max_uncertainty_m=current.get('max_uncertainty_m',.02),
                         observation_id=f.observation_id,region_id=kw['region_id'],

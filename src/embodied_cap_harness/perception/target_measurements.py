@@ -99,7 +99,12 @@ def resolve_measurement(world,target_ref):
         evidence=np.array([frame.classify(points)[0] for frame in snap.current])
         age=snap.timestamp-timestamp
         if age<0 or age>2. or not (np.any(evidence==2) or geometric_support) or np.any(evidence==1):
-            return dict(record,status='stale_evidence',reason='target_requires_current_reobservation')
+            return dict(record,status='stale_evidence',reason='target_requires_current_reobservation',
+                currentness_diagnostic=dict(source_observation_id=record['observation_id'],age_seconds=float(age),
+                    max_age_seconds=2.,age_invalid=bool(age<0 or age>2.),
+                    no_current_surface_support=bool(not (np.any(evidence==2) or geometric_support)),
+                    free_space_conflict=bool(np.any(evidence==1)),
+                    views=[f.explain(points)[0] for f in snap.current]))
         if association.get('status')=='ambiguous':
             return dict(record,status='ambiguous',reason='identity_ambiguous')
         if association.get('status')=='bound':

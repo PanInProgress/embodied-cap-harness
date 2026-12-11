@@ -167,6 +167,13 @@ If the required operable part (e.g. handle or lever) is occluded in one camera, 
 camera or move to clear occlusion—NEVER substitute non-operable parent surfaces (door glass, fixture
 base, countertop). Check segment() mask_quality.connected_components and bbox_fill_ratio to spot
 disconnected or bleeding mask pixels on thin parts and refine with a tighter box or derive_region.
+perception.components(region_id=...,position=optional_world_point) reports source-linked 4-connected
+regions and depth support. perception.region(region_id=...,include_components=True) exposes read-only
+component_labels for NumPy. Choose evidence-supported subsets explicitly via derive_region, redisplay
+and remeasure. Never assume the largest or point-containing component is the right part. Preserve
+visible part extent; a tiny clean patch does not certify the full part. On stale_evidence inspect
+currentness_diagnostic (age, current surface support, free-space conflict) and acquire the missing
+evidence instead of replaying the same binding or replacing source IDs without visual review.
 Explain another interaction strategy explicitly if it uses another part. A flat table near a faucet
 is not its control lever; depth and a fitted normal cannot establish identity or part ownership.
 Unknown identity/ownership: do not bind. Inspect the parent object AND candidate part together.

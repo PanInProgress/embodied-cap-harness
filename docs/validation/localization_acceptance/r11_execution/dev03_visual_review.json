@@ -1,0 +1,218 @@
+[
+  {
+    "run": "CloseDrawer_seed3_20261211T135359Z_114ff5",
+    "kind": "candidate",
+    "record_id": 14,
+    "region_record_id": 14,
+    "image": "CloseDrawer_seed3_20261211T135359Z_114ff5_candidate_14.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/CloseDrawer_seed3_20261211T135359Z_114ff5/independent_review/region_14.png",
+    "original_sha256": "b12321a94a3dc5d5461b267c7c428cd20884fc08c4855fcafc6263c653fe8e88",
+    "derived_sha256": "446e8f67b6e7f154f559cbbc412867710252b9e80be44c4a07c467452a7f092f",
+    "bounds": [
+      6,
+      304,
+      366,
+      480
+    ],
+    "visual_review": "reviewed",
+    "reason": "掩码覆盖内侧及前板，不能将整体视作前板。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T135359Z_114ff5",
+    "kind": "candidate",
+    "record_id": 15,
+    "region_record_id": 15,
+    "image": "CloseDrawer_seed3_20261211T135359Z_114ff5_candidate_15.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/CloseDrawer_seed3_20261211T135359Z_114ff5/independent_review/region_15.png",
+    "original_sha256": "437faccf3cf445bf5196692e0cd1408cd613654025e3f484171378a2469565dc",
+    "derived_sha256": "d36fc0a63a22d7268483f68b7201f013bee0c3a8091b935b471f2af3d3ef7490",
+    "bounds": [
+      2,
+      382,
+      369,
+      480
+    ],
+    "visual_review": "reviewed",
+    "reason": "candidate14混入抽屉内侧；candidate15与publication19对应外侧前板，点在前板。独立数值裁决另记。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T135359Z_114ff5",
+    "kind": "publication",
+    "record_id": 19,
+    "region_record_id": 15,
+    "image": "CloseDrawer_seed3_20261211T135359Z_114ff5_publication_19.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/CloseDrawer_seed3_20261211T135359Z_114ff5/independent_review/binding_19.png",
+    "original_sha256": "437faccf3cf445bf5196692e0cd1408cd613654025e3f484171378a2469565dc",
+    "derived_sha256": "d36fc0a63a22d7268483f68b7201f013bee0c3a8091b935b471f2af3d3ef7490",
+    "bounds": [
+      2,
+      382,
+      369,
+      480
+    ],
+    "visual_review": "reviewed",
+    "reason": "candidate14混入抽屉内侧；candidate15与publication19对应外侧前板，点在前板。独立数值裁决另记。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T135638Z_26f130",
+    "kind": "candidate",
+    "record_id": 8,
+    "region_record_id": 8,
+    "image": "OpenMicrowave_seed3_20261211T135638Z_26f130_candidate_8.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/OpenMicrowave_seed3_20261211T135638Z_26f130/independent_review/region_8.png",
+    "original_sha256": "2dfe6c94e754ac39aa450b6522f41d5ef3912987b49ec5acd73195afba3638d9",
+    "derived_sha256": "83640dd0ee8ec5e9b5bba661f07a1893417f9bb20d1500bd21438f3e2025cde0",
+    "bounds": [
+      387,
+      0,
+      535,
+      241
+    ],
+    "visual_review": "reviewed",
+    "reason": "反复落在微波炉右侧墙面/面板外边缘，没有隔离门把手；无成功发布。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T135638Z_26f130",
+    "kind": "candidate",
+    "record_id": 9,
+    "region_record_id": 9,
+    "image": "OpenMicrowave_seed3_20261211T135638Z_26f130_candidate_9.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/OpenMicrowave_seed3_20261211T135638Z_26f130/independent_review/region_9.png",
+    "original_sha256": "a868dad2b74224eb3e705027ca87e213c9501e1ad06c8770ef7ac7fdc2e7f27e",
+    "derived_sha256": "71e9d1cfd76e21ee1e954d129a6d15042f6b04e7b5440ab821c5a9b1e0ce1e97",
+    "bounds": [
+      362,
+      0,
+      484,
+      217
+    ],
+    "visual_review": "reviewed",
+    "reason": "反复落在微波炉右侧墙面/面板外边缘，没有隔离门把手；无成功发布。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T135638Z_26f130",
+    "kind": "candidate",
+    "record_id": 10,
+    "region_record_id": 10,
+    "image": "OpenMicrowave_seed3_20261211T135638Z_26f130_candidate_10.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/OpenMicrowave_seed3_20261211T135638Z_26f130/independent_review/region_10.png",
+    "original_sha256": "ee5d1b18b3408fc7d4ac0c4989e9fbf83186a960e0c9952db73c3fc770fbe79c",
+    "derived_sha256": "f9ab835bd3ba5ec91162139320528fb6b7024899f10c0a1aa5e1a1423cec1475",
+    "bounds": [
+      355,
+      0,
+      478,
+      217
+    ],
+    "visual_review": "reviewed",
+    "reason": "反复落在微波炉右侧墙面/面板外边缘，没有隔离门把手；无成功发布。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T135638Z_26f130",
+    "kind": "candidate",
+    "record_id": 11,
+    "region_record_id": 11,
+    "image": "OpenMicrowave_seed3_20261211T135638Z_26f130_candidate_11.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/OpenMicrowave_seed3_20261211T135638Z_26f130/independent_review/region_11.png",
+    "original_sha256": "97cac8a544a468b4cdcae3e85fa95553d1cba0b2bc58cfe5a5b56c9dcd0d25bc",
+    "derived_sha256": "cce0f9dd543bfa3bd832b8259b3bd29d8c198c8feabc81a99de5f204e7659a83",
+    "bounds": [
+      355,
+      0,
+      478,
+      217
+    ],
+    "visual_review": "reviewed",
+    "reason": "反复落在微波炉右侧墙面/面板外边缘，没有隔离门把手；无成功发布。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T135638Z_26f130",
+    "kind": "candidate",
+    "record_id": 21,
+    "region_record_id": 21,
+    "image": "OpenMicrowave_seed3_20261211T135638Z_26f130_candidate_21.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/OpenMicrowave_seed3_20261211T135638Z_26f130/independent_review/region_21.png",
+    "original_sha256": "8e1464b71129fae6e02d935c556374a108965751fc3da749caec4450d0fc7b5a",
+    "derived_sha256": "dece561c8b44cf8b4c45d91e6fe95872c8ba40c5e9114fec144e55540cd518ca",
+    "bounds": [
+      355,
+      0,
+      478,
+      217
+    ],
+    "visual_review": "reviewed",
+    "reason": "反复落在微波炉右侧墙面/面板外边缘，没有隔离门把手；无成功发布。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38",
+    "kind": "candidate",
+    "record_id": 11,
+    "region_record_id": 11,
+    "image": "TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38_candidate_11.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38/independent_review/region_11.png",
+    "original_sha256": "50860aeb40c1ec861d6b1b228ed2886931b61f280fbf393a0007ce2530e3bfe8",
+    "derived_sha256": "aad321d4d278323f8c758b21f898618ed12aa1d2598fa175bf06e8dfcc46af98",
+    "bounds": [
+      277,
+      152,
+      409,
+      279
+    ],
+    "visual_review": "reviewed",
+    "reason": "区域混入台面/龙头本体或立管；后两张沿上边缘包含大块非控制部件。publication27点也不在正确参考部件。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38",
+    "kind": "candidate",
+    "record_id": 18,
+    "region_record_id": 18,
+    "image": "TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38_candidate_18.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38/independent_review/region_18.png",
+    "original_sha256": "439976fbe2bf17dea316e649f04a34f4f52870a15ab7330181d84044d726fddc",
+    "derived_sha256": "f3c233a63cb5140603f23662b07c65e0d13ddb69d6a12effffc907f8679e391a",
+    "bounds": [
+      336,
+      0,
+      640,
+      145
+    ],
+    "visual_review": "reviewed",
+    "reason": "区域混入台面/龙头本体或立管；后两张沿上边缘包含大块非控制部件。publication27点也不在正确参考部件。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38",
+    "kind": "candidate",
+    "record_id": 22,
+    "region_record_id": 22,
+    "image": "TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38_candidate_22.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38/independent_review/region_22.png",
+    "original_sha256": "45ab04d23e7ffeaf8cfcdfdd4ddbaf2bdc442330ee808c52779855dbcb3b5870",
+    "derived_sha256": "5d43f50ff1b6b926be552d35f45f526244698999c3e7484167cc171e7410e1d9",
+    "bounds": [
+      336,
+      0,
+      640,
+      145
+    ],
+    "visual_review": "reviewed",
+    "reason": "区域混入台面/龙头本体或立管；后两张沿上边缘包含大块非控制部件。publication27点也不在正确参考部件。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38",
+    "kind": "publication",
+    "record_id": 27,
+    "region_record_id": 22,
+    "image": "TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38_publication_27.jpg",
+    "original_image": "/root/r11_dev_20261211_03/outputs/localization/TurnOnSinkFaucet_seed3_20261211T140156Z_c39f38/independent_review/binding_27.png",
+    "original_sha256": "45ab04d23e7ffeaf8cfcdfdd4ddbaf2bdc442330ee808c52779855dbcb3b5870",
+    "derived_sha256": "5d43f50ff1b6b926be552d35f45f526244698999c3e7484167cc171e7410e1d9",
+    "bounds": [
+      336,
+      0,
+      640,
+      145
+    ],
+    "visual_review": "reviewed",
+    "reason": "区域混入台面/龙头本体或立管；后两张沿上边缘包含大块非控制部件。publication27点也不在正确参考部件。"
+  }
+]

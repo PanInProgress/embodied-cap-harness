@@ -1,0 +1,132 @@
+[
+  {
+    "run": "CloseDrawer_seed3_20261210T223350Z_a264a4",
+    "record_id": 7,
+    "verdict": "fail",
+    "reason": "Mask covers drawer interior and contents rather than front.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T223350Z_a264a4/independent_review/region_7.png",
+    "image_sha256": "608e698863727e04e75eabf66b91257c7a0d2f226d5a436964eccf7024a557e6",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T223350Z_a264a4",
+    "record_id": 8,
+    "verdict": "fail",
+    "reason": "Mask merges drawer interior and front.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T223350Z_a264a4/independent_review/region_8.png",
+    "image_sha256": "75a4ca38c0be385883617cb387c7fcecca4b632ee57a1ebfdd2ba15213eac92a",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T223350Z_a264a4",
+    "record_id": 9,
+    "verdict": "fail",
+    "reason": "Mask covers drawer interior.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T223350Z_a264a4/independent_review/region_9.png",
+    "image_sha256": "5582c23a816dac31e87199c936719ecaa0c76bc194fdc4dbfa8da6a38f77687c",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T223350Z_a264a4",
+    "record_id": 10,
+    "verdict": "unknown",
+    "reason": "Partial front-like patch includes boundary contamination; visual alone cannot certify purity.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T223350Z_a264a4/independent_review/region_10.png",
+    "image_sha256": "6a3c263235dd370cdb84ab4aaa4c43b5501da2186a435e6d5cb8143115a372ed",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T223350Z_a264a4",
+    "record_id": 11,
+    "verdict": "pass",
+    "reason": "Visible lower drawer front; partial extent due image border, no geometry verified.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T223350Z_a264a4/independent_review/region_11.png",
+    "image_sha256": "01fa0e0e39415eb3cc558e38139dc7d7f6eae1a3e1109c688a3e5ce774c43a55",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T223350Z_a264a4",
+    "record_id": 12,
+    "verdict": "pass",
+    "reason": "Visible lower drawer front; partial extent due image border, no geometry verified.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T223350Z_a264a4/independent_review/region_12.png",
+    "image_sha256": "478a710573fac3ff6de9a07b0deaa2ca015d2bdef40622e27e806e437793385f",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T223728Z_10eab2",
+    "record_id": 6,
+    "verdict": "fail",
+    "reason": "Wrong parent: tabletop oven.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T223728Z_10eab2/independent_review/region_6.png",
+    "image_sha256": "00f8d5f5534f8f82597f7e38727eb0d9e31cab6f01ed593ba770bbdf8283abdf",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T223728Z_10eab2",
+    "record_id": 10,
+    "verdict": "fail",
+    "reason": "Whole wall microwave and controls rather than handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T223728Z_10eab2/independent_review/region_10.png",
+    "image_sha256": "ab58857b671a0f29832019d401c39ed0e77d431aedf5055af3dc1513eda20257",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T223728Z_10eab2",
+    "record_id": 13,
+    "verdict": "fail",
+    "reason": "Door lower/left frame rather than handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T223728Z_10eab2/independent_review/region_13.png",
+    "image_sha256": "b16f367cc85cfd1fa437b0aac859dc95a7f3b37e4acb87f3e94283245f8602a3",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T223728Z_10eab2",
+    "record_id": 16,
+    "verdict": "fail",
+    "reason": "Lower door frame and control panel rather than handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T223728Z_10eab2/independent_review/region_16.png",
+    "image_sha256": "d4d59905a327e5657d4ce98a9dc8381c0ada16f436c88d4309c3c0b03cee5a4e",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T223728Z_10eab2",
+    "record_id": 20,
+    "verdict": "fail",
+    "reason": "Door frame around glass rather than handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T223728Z_10eab2/independent_review/region_20.png",
+    "image_sha256": "e665a5269e5c7fa2d8d1da2967f5efd8c19b0c3bf751113d10ec1a69231b0970",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T223728Z_10eab2",
+    "record_id": 21,
+    "verdict": "fail",
+    "reason": "Door glass and frame rather than handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T223728Z_10eab2/independent_review/region_21.png",
+    "image_sha256": "b6aa338ca05c7e72be6e773c94f38e8fae0840b8486edfe93600181395b79254",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T224044Z_92f5b7",
+    "record_id": 7,
+    "verdict": "fail",
+    "reason": "Spout/fitting and sink drain rather than control lever.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T224044Z_92f5b7/independent_review/region_7.png",
+    "image_sha256": "bde240cfb828e0d991f7944d327e111282e0ab51438b4e27689bf37e235136d2",
+    "reviewer": "Codex visual inspection",
+    "scope": "identity and visible region only; unknown cannot pass; numerical purity and geometry evaluated separately"
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "run": "CloseDrawer_seed3_20261210T145223Z_110b11",
+    "binding_record_id": 10,
+    "source_record_id": 7,
+    "target_ref": "target-1",
+    "revoked": true,
+    "point": [
+      3.44674409,
+      -1.20812328,
+      0.88458679
+    ],
+    "verdict": "unknown",
+    "reason": "Historical mask absent from original 23-image export; metric truth not recoverable.",
+    "image_sha256": null
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T145223Z_110b11",
+    "binding_record_id": 17,
+    "source_record_id": 14,
+    "target_ref": "target-2",
+    "revoked": false,
+    "point": [
+      3.327901400427031,
+      -1.2273255467304516,
+      0.8702937810072217
+    ],
+    "verdict": "unknown",
+    "reason": "Exterior drawer front with image-edge truncation.",
+    "image_sha256": "30f4aca4f817a754c91672947344f7041a3d910e073c5e45ec3bd180202972a7"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T150120Z_466b69",
+    "binding_record_id": 13,
+    "source_record_id": 10,
+    "target_ref": "target-1",
+    "revoked": false,
+    "point": [
+      3.2648473111879164,
+      -1.2293911196981708,
+      0.8635819224356244
+    ],
+    "verdict": "unknown",
+    "reason": "Point on partial exterior front; no independent numerical truth.",
+    "image_sha256": "0c075bf22db8f804f2a753e8f47b75c2387b8438f34475dd7ec9187e611486c3"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T151129Z_771e32",
+    "binding_record_id": 10,
+    "source_record_id": 8,
+    "target_ref": "target-1",
+    "revoked": false,
+    "point": [
+      3.376037175255303,
+      -1.2284069319991797,
+      0.8496614390905185
+    ],
+    "verdict": "unknown",
+    "reason": "Exterior front clipped by bottom image edge.",
+    "image_sha256": "f9600e035f4ceb4d5f50490c987d7e42c5098e00830234039cf221dff87ea6cc"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T145933Z_d8cd70",
+    "binding_record_id": 11,
+    "source_record_id": 7,
+    "target_ref": "target-1",
+    "revoked": false,
+    "point": [
+      2.017736171709215,
+      -4.285395760865338,
+      0.9714456353763479
+    ],
+    "verdict": "unknown",
+    "reason": "Small lever at top image edge; metric truth unavailable.",
+    "image_sha256": "79cc464d81aa86d90c0101afa578793cf050c4e0714415b9549e398e4d81ab1c"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T150817Z_9200fe",
+    "binding_record_id": 11,
+    "source_record_id": 7,
+    "target_ref": "target-1",
+    "revoked": true,
+    "point": [
+      2.3413044190263634,
+      -4.293125769953596,
+      0.9208408251011597
+    ],
+    "verdict": "unknown",
+    "reason": "Historical mask absent from original 23-image export; metric truth not recoverable.",
+    "image_sha256": null
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T150817Z_9200fe",
+    "binding_record_id": 14,
+    "source_record_id": 7,
+    "target_ref": "target-2",
+    "revoked": true,
+    "point": [
+      2.3413044190263634,
+      -4.293125769953596,
+      0.9208408251011597
+    ],
+    "verdict": "unknown",
+    "reason": "Historical mask absent from original 23-image export; metric truth not recoverable.",
+    "image_sha256": null
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T150817Z_9200fe",
+    "binding_record_id": 20,
+    "source_record_id": 16,
+    "target_ref": "target-3",
+    "revoked": false,
+    "point": [
+      2.3434,
+      -4.2967,
+      0.9229
+    ],
+    "verdict": "fail",
+    "reason": "Point and mask on tabletop to right of faucet: wrong published target.",
+    "image_sha256": "a3a5fae2e162ab2ed02e4e862e0ed0dfc8a4b24b03d30098fe2ec038a8b3a9e8"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T151612Z_2cd3d5",
+    "binding_record_id": 13,
+    "source_record_id": 10,
+    "target_ref": "target-1",
+    "revoked": false,
+    "point": [
+      2.009312108389308,
+      -4.274515217613652,
+      0.9715135068281953
+    ],
+    "verdict": "unknown",
+    "reason": "Small lever to right of spout; image-edge truncation; metric truth unavailable.",
+    "image_sha256": "417ef77b96d01165bf73e0dd264991dec79ccba433e8ef52b9c0bf2fc13763c1"
+  }
+]

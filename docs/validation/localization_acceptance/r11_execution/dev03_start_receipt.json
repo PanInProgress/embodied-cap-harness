@@ -1,0 +1,9 @@
+{
+  "pid": 454051,
+  "transport": "cloud_direct",
+  "credential_mode": "stdin_process_memory",
+  "output": "outputs/localization",
+  "phase": "diagnostic",
+  "fingerprint": "8c7d7e6ceadab19214a11b8cc9e8a6ed6272d9e3289c43da547c618c56c0b69d",
+  "cloud_root": "/root/r11_dev_20261211_03"
+}

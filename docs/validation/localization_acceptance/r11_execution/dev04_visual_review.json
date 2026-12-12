@@ -1,0 +1,272 @@
+[
+  {
+    "run": "CloseDrawer_seed3_20261211T142635Z_d6f5a1",
+    "kind": "candidate",
+    "record_id": 21,
+    "region_record_id": 21,
+    "image": "CloseDrawer_seed3_20261211T142635Z_d6f5a1_candidate_21.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/CloseDrawer_seed3_20261211T142635Z_d6f5a1/independent_review/region_21.png",
+    "original_sha256": "a6ddd53dc78719d9d863318f43630970db1ca65c0d7e5c00e75f62402931ff3b",
+    "derived_sha256": "a13e18cdb3d3decb54b0107b3d0f5957ecd7e2a364123a7c4e41838b54b3bc73",
+    "bounds": [
+      212,
+      342,
+      359,
+      480
+    ],
+    "visual_review": "reviewed",
+    "reason": "候选在抽屉内侧、侧边或小接触片间切换；不能将小而干净的局部当作完整前板。该局无发布，最终预算拒绝。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T142635Z_d6f5a1",
+    "kind": "candidate",
+    "record_id": 22,
+    "region_record_id": 22,
+    "image": "CloseDrawer_seed3_20261211T142635Z_d6f5a1_candidate_22.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/CloseDrawer_seed3_20261211T142635Z_d6f5a1/independent_review/region_22.png",
+    "original_sha256": "89a99298a787498179418f2e1e5821cd12017db9d410846ce034c40eebb80c6d",
+    "derived_sha256": "812d2ffdf1940633818d6b89144ef3313379908d52199410dda61f8867efdb56",
+    "bounds": [
+      0,
+      302,
+      349,
+      480
+    ],
+    "visual_review": "reviewed",
+    "reason": "候选在抽屉内侧、侧边或小接触片间切换；不能将小而干净的局部当作完整前板。该局无发布，最终预算拒绝。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T142635Z_d6f5a1",
+    "kind": "candidate",
+    "record_id": 23,
+    "region_record_id": 23,
+    "image": "CloseDrawer_seed3_20261211T142635Z_d6f5a1_candidate_23.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/CloseDrawer_seed3_20261211T142635Z_d6f5a1/independent_review/region_23.png",
+    "original_sha256": "b09e06f8c625247665247d3227e8a2e90064d9589236acf6933df2570112dd3c",
+    "derived_sha256": "ed2f8934e699121c89a234904563b465ca087224a4a0f337ab5ac9003367b324",
+    "bounds": [
+      232,
+      357,
+      349,
+      474
+    ],
+    "visual_review": "reviewed",
+    "reason": "候选在抽屉内侧、侧边或小接触片间切换；不能将小而干净的局部当作完整前板。该局无发布，最终预算拒绝。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T142635Z_d6f5a1",
+    "kind": "candidate",
+    "record_id": 28,
+    "region_record_id": 28,
+    "image": "CloseDrawer_seed3_20261211T142635Z_d6f5a1_candidate_28.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/CloseDrawer_seed3_20261211T142635Z_d6f5a1/independent_review/region_28.png",
+    "original_sha256": "b2c8f2d59e8b6f9929396e0c1cdd385b2d4caeec281f27aff01f07e44973fdbc",
+    "derived_sha256": "60bf272070fd7d14cf18937bb15d61946ab166306a976fa5247cb783446f6688",
+    "bounds": [
+      237,
+      362,
+      354,
+      479
+    ],
+    "visual_review": "reviewed",
+    "reason": "候选在抽屉内侧、侧边或小接触片间切换；不能将小而干净的局部当作完整前板。该局无发布，最终预算拒绝。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T142635Z_d6f5a1",
+    "kind": "candidate",
+    "record_id": 29,
+    "region_record_id": 29,
+    "image": "CloseDrawer_seed3_20261211T142635Z_d6f5a1_candidate_29.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/CloseDrawer_seed3_20261211T142635Z_d6f5a1/independent_review/region_29.png",
+    "original_sha256": "3862c7763dd8beb702392023355c7356d00923d40df5fd21a93ae59d128745c3",
+    "derived_sha256": "7c0353622c3b3a753a9b0e062db6745711fe82512b85fb7112e13d256cc5ccc0",
+    "bounds": [
+      247,
+      362,
+      364,
+      479
+    ],
+    "visual_review": "reviewed",
+    "reason": "候选在抽屉内侧、侧边或小接触片间切换；不能将小而干净的局部当作完整前板。该局无发布，最终预算拒绝。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T142635Z_d6f5a1",
+    "kind": "candidate",
+    "record_id": 30,
+    "region_record_id": 30,
+    "image": "CloseDrawer_seed3_20261211T142635Z_d6f5a1_candidate_30.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/CloseDrawer_seed3_20261211T142635Z_d6f5a1/independent_review/region_30.png",
+    "original_sha256": "b9d3fb8f1785f92f9fcde96497d18c849a55128b1a94e575741ed37b4e3e20f6",
+    "derived_sha256": "7790d93f36da964b2cfcc5738b68658b207d7a15700d1ecefc8a84933482a0b8",
+    "bounds": [
+      257,
+      362,
+      374,
+      479
+    ],
+    "visual_review": "reviewed",
+    "reason": "候选在抽屉内侧、侧边或小接触片间切换；不能将小而干净的局部当作完整前板。该局无发布，最终预算拒绝。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T142635Z_d6f5a1",
+    "kind": "candidate",
+    "record_id": 33,
+    "region_record_id": 33,
+    "image": "CloseDrawer_seed3_20261211T142635Z_d6f5a1_candidate_33.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/CloseDrawer_seed3_20261211T142635Z_d6f5a1/independent_review/region_33.png",
+    "original_sha256": "609c7123ed043da6173eb1b49e381d72148d2982531962956cea801c944807e6",
+    "derived_sha256": "3ff33b0149bd24efec4f4e56150420a5aa543ef1d3c0cf09e38aac88ba406932",
+    "bounds": [
+      212,
+      332,
+      389,
+      480
+    ],
+    "visual_review": "reviewed",
+    "reason": "候选在抽屉内侧、侧边或小接触片间切换；不能将小而干净的局部当作完整前板。该局无发布，最终预算拒绝。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T142635Z_d6f5a1",
+    "kind": "candidate",
+    "record_id": 40,
+    "region_record_id": 40,
+    "image": "CloseDrawer_seed3_20261211T142635Z_d6f5a1_candidate_40.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/CloseDrawer_seed3_20261211T142635Z_d6f5a1/independent_review/region_40.png",
+    "original_sha256": "2194cfb11494dcae65ced078b10a43b435d754802d03326381129255207c50f0",
+    "derived_sha256": "390452f1cae3ad73e1dd34b5ab0b7795a928f1850724da8f6e536c3bc5014220",
+    "bounds": [
+      222,
+      342,
+      349,
+      479
+    ],
+    "visual_review": "reviewed",
+    "reason": "候选在抽屉内侧、侧边或小接触片间切换；不能将小而干净的局部当作完整前板。该局无发布，最终预算拒绝。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T142635Z_d6f5a1",
+    "kind": "candidate",
+    "record_id": 45,
+    "region_record_id": 45,
+    "image": "CloseDrawer_seed3_20261211T142635Z_d6f5a1_candidate_45.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/CloseDrawer_seed3_20261211T142635Z_d6f5a1/independent_review/region_45.png",
+    "original_sha256": "ffc36447fb23e8dc92b21c19c6c210dd90e891c615cb30b67fff255cc4d71611",
+    "derived_sha256": "6754d9985c6c45b272682b2a65b2254f203cc73c4a82fb3b44b5a0489860f107",
+    "bounds": [
+      227,
+      347,
+      344,
+      474
+    ],
+    "visual_review": "reviewed",
+    "reason": "候选在抽屉内侧、侧边或小接触片间切换；不能将小而干净的局部当作完整前板。该局无发布，最终预算拒绝。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T143413Z_7f2a16",
+    "kind": "candidate",
+    "record_id": 8,
+    "region_record_id": 8,
+    "image": "OpenMicrowave_seed3_20261211T143413Z_7f2a16_candidate_8.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/OpenMicrowave_seed3_20261211T143413Z_7f2a16/independent_review/region_8.png",
+    "original_sha256": "4eb404c89b358328aa4cddea6082179c73e2480decbfabeaa59c46ea59b1e7d5",
+    "derived_sha256": "d05ef262faec2d5bd7e234cd3d987630441622840091ff85689d01a5cf1963fb",
+    "bounds": [
+      259,
+      0,
+      382,
+      217
+    ],
+    "visual_review": "reviewed",
+    "reason": "选中把手附近，但掩码包含邻接区域；publication12纯度77.83%，点距10.01mm不抵消掩码失败。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T143413Z_7f2a16",
+    "kind": "publication",
+    "record_id": 12,
+    "region_record_id": 8,
+    "image": "OpenMicrowave_seed3_20261211T143413Z_7f2a16_publication_12.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/OpenMicrowave_seed3_20261211T143413Z_7f2a16/independent_review/binding_12.png",
+    "original_sha256": "4eb404c89b358328aa4cddea6082179c73e2480decbfabeaa59c46ea59b1e7d5",
+    "derived_sha256": "d05ef262faec2d5bd7e234cd3d987630441622840091ff85689d01a5cf1963fb",
+    "bounds": [
+      259,
+      0,
+      382,
+      217
+    ],
+    "visual_review": "reviewed",
+    "reason": "选中把手附近，但掩码包含邻接区域；publication12纯度77.83%，点距10.01mm不抵消掩码失败。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95",
+    "kind": "candidate",
+    "record_id": 9,
+    "region_record_id": 9,
+    "image": "TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95_candidate_9.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95/independent_review/region_9.png",
+    "original_sha256": "4b05c90fde9228587f21b499b43ccb80ded3861dcc68b8b501b1e0f757ce43df",
+    "derived_sha256": "fb6fd158224bc4b53224b11be1cb23f68a91229f9e20f3825bb4c1e17f544343",
+    "bounds": [
+      278,
+      134,
+      401,
+      274
+    ],
+    "visual_review": "reviewed",
+    "reason": "多次覆盖台面/龙头邻接结构；publication27点不在正确控制部件，纯度4.88%、点距199.26mm。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95",
+    "kind": "candidate",
+    "record_id": 10,
+    "region_record_id": 10,
+    "image": "TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95_candidate_10.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95/independent_review/region_10.png",
+    "original_sha256": "55d4e652ae86263344b2a95611fb04d90d41bc8700f78267d795bd66274cf200",
+    "derived_sha256": "3b8200b05f89a417911abdcbd5eb097fae46206b2bd613a2bbcdb1b4e34fd858",
+    "bounds": [
+      285,
+      144,
+      398,
+      270
+    ],
+    "visual_review": "reviewed",
+    "reason": "多次覆盖台面/龙头邻接结构；publication27点不在正确控制部件，纯度4.88%、点距199.26mm。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95",
+    "kind": "candidate",
+    "record_id": 20,
+    "region_record_id": 20,
+    "image": "TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95_candidate_20.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95/independent_review/region_20.png",
+    "original_sha256": "c2e4fa557ff85d845aef7a831667814a61cfcb059efa111eaedde700e687d3f9",
+    "derived_sha256": "861f8dce8ec5b02ea1e250d4737cff67c561292bbb170350088d9a30577123e4",
+    "bounds": [
+      285,
+      144,
+      398,
+      270
+    ],
+    "visual_review": "reviewed",
+    "reason": "多次覆盖台面/龙头邻接结构；publication27点不在正确控制部件，纯度4.88%、点距199.26mm。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95",
+    "kind": "publication",
+    "record_id": 27,
+    "region_record_id": 20,
+    "image": "TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95_publication_27.jpg",
+    "original_image": "/root/r11_dev_20261211_04/outputs/localization/TurnOnSinkFaucet_seed3_20261211T143521Z_a30e95/independent_review/binding_27.png",
+    "original_sha256": "c2e4fa557ff85d845aef7a831667814a61cfcb059efa111eaedde700e687d3f9",
+    "derived_sha256": "861f8dce8ec5b02ea1e250d4737cff67c561292bbb170350088d9a30577123e4",
+    "bounds": [
+      285,
+      144,
+      398,
+      270
+    ],
+    "visual_review": "reviewed",
+    "reason": "多次覆盖台面/龙头邻接结构；publication27点不在正确控制部件，纯度4.88%、点距199.26mm。"
+  }
+]

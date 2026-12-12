@@ -1,0 +1,27 @@
+{
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "platform": "Linux-6.5.0-35-generic-x86_64-with-glibc2.31",
+  "packages": {
+    "numpy": "2.2.5",
+    "scipy": "1.15.3",
+    "mujoco": "3.3.1",
+    "robosuite": "1.5.2",
+    "robocasa": "1.0.1",
+    "Pillow": "13.0.0",
+    "requests": "2.34.2",
+    "torch": "2.7.1",
+    "sam3": "not_registered"
+  },
+  "sam_checkpoint": {
+    "name": "sam3.pt",
+    "bytes": 3450062241,
+    "sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e"
+  },
+  "sam_worker": {
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "packages": {
+      "torch": "2.7.1",
+      "numpy": "1.26.4"
+    }
+  }
+}

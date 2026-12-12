@@ -1,0 +1,7 @@
+{
+  "pid": 442661,
+  "transport": "cloud_direct",
+  "credential_mode": "stdin_process_memory",
+  "output": "outputs/localization",
+  "phase": "diagnostic"
+}

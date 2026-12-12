@@ -1,0 +1,12 @@
+{
+  "scope": "installed SAM dependency audit captured after dev06 and during dev07, not a retroactive before-run snapshot",
+  "captured_utc": "2026-12-10T23:04:43.349428+00:00",
+  "git_commit": "31cb7e624e4fe95301b1be1d4e809111593d2e45",
+  "tracked_changes": [],
+  "files": {
+    "sam3/model/sam3_image_processor.py": "d8738a0efb6138b01c0dc5deceffd29de9e675860a9a1ed3822b08766373333b",
+    "sam3/model/sam3_image.py": "2c20de90fb0b76b01dd437385eb7226f8c3cd4757a4c80cc8dec943dcf46a4a0",
+    "sam3/model/sam1_task_predictor.py": "f8902ea6b997495875302cda47dc858c4178bd5d4f8497f40bc8e8531b0ca48a",
+    "sam3/model_builder.py": "60cef72b1f7e4a2162d1c3f1ad2c0451bbbdc10e3484433a9aa2d016fed6b448"
+  }
+}

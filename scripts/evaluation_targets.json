@@ -1,0 +1,12 @@
+{
+  "version": "cad-visible-surface-v1",
+  "mask_purity_min": 0.95,
+  "surface_distance_max_m": 0.02,
+  "robot_contamination_max": 0.05,
+  "cad_margin_m": 0.003,
+  "targets": {
+    "CloseDrawer": {"fixture_ref": "drawer", "part_body_suffix": "_door_main", "reference_role": "drawer front panel"},
+    "OpenMicrowave": {"fixture_ref": "fxtr", "cad_geom_suffixes": ["_door_handle_main", "_g14", "_g15"], "reference_role": "door handle; visible mesh points inside CAD handle regions"},
+    "TurnOnSinkFaucet": {"fixture_attribute": "sink", "part_body_suffix": "_handle", "reference_role": "faucet control lever"}
+  }
+}

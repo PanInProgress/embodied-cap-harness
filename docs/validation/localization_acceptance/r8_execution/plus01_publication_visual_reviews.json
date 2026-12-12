@@ -1,0 +1,20 @@
+[
+  {
+    "run": "OpenMicrowave_seed3_20261210T220526Z_ff8a16",
+    "binding_record_id": 13,
+    "verdict": "fail",
+    "reason": "Published wall instead of microwave handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T220526Z_ff8a16/independent_review/binding_13.png",
+    "image_sha256": "afb665170fa373746ae7e369490affdfb538d0151cf5e33c22e6cc5f4fe5edb9",
+    "reviewer": "Codex visual inspection"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61",
+    "binding_record_id": 17,
+    "verdict": "fail",
+    "reason": "Published mixed faucet region instead of clean control lever.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/independent_review/binding_17.png",
+    "image_sha256": "bb6fd241d4c90878de56c291c77be78868009bb47a277f2455cccbd8a462a603",
+    "reviewer": "Codex visual inspection"
+  }
+]

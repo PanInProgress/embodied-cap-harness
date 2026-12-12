@@ -1,0 +1,152 @@
+[
+  {
+    "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "record_id": 9,
+    "verdict": "fail",
+    "reason": "Mask covers upper cabinet, not open drawer front.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/independent_review/region_9.png",
+    "image_sha256": "5f33c79761646a4109c65a664abe15841fed10268573ee5749232157f7867b76",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "record_id": 10,
+    "verdict": "fail",
+    "reason": "Mask covers countertop.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/independent_review/region_10.png",
+    "image_sha256": "456d1f62a8935e0656ac819fab653f3004fe0a0e325bb72c7ff0bf7281ece423",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "record_id": 11,
+    "verdict": "fail",
+    "reason": "Mask covers upper cabinet away from robot-occluded prompt.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/independent_review/region_11.png",
+    "image_sha256": "bb8ab355ecae8e26186d27a0ec71d84af9b9b1dc2c28122a3569c94e41179560",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "record_id": 12,
+    "verdict": "fail",
+    "reason": "Sparse interior/contents and neighboring cabinet pixels, not drawer front.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/independent_review/region_12.png",
+    "image_sha256": "3e92341736b574561639688ccc63fa2c94ee39b5848eace76bb0c570d32ddf83",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "record_id": 13,
+    "verdict": "fail",
+    "reason": "Mask covers upper cabinet.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/independent_review/region_13.png",
+    "image_sha256": "92ee822960b9331f9cff1e0bfcf587a97bab2792925ef3ed861d2b7e48314b94",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "record_id": 14,
+    "verdict": "fail",
+    "reason": "Mask covers upper cabinet despite changed drawer prompt.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/independent_review/region_14.png",
+    "image_sha256": "be33b5bac737d75659b17103dc4c33a367c83e10c3934985d1b566dbcc4c7c59",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "record_id": 15,
+    "verdict": "fail",
+    "reason": "Mask covers upper cabinet while prompt is on robot.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/independent_review/region_15.png",
+    "image_sha256": "3207b49285a8478e06aed215cbe0afee7226409c8a89799a31912cb614288e6a",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "record_id": 16,
+    "verdict": "fail",
+    "reason": "Mask covers upper cabinet while prompt is on robot.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/independent_review/region_16.png",
+    "image_sha256": "2cd0aa2787a80b2b4973d52931917ff047e0028ce4ecca72ec6189c7a5bd25b9",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "record_id": 17,
+    "verdict": "fail",
+    "reason": "Mask covers upper cabinet while prompt is on robot.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625/independent_review/region_17.png",
+    "image_sha256": "13c3356e618235466ff807ecc2aedb2aaf330897c91222dc4d1b64c86d947530",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T220526Z_ff8a16",
+    "record_id": 6,
+    "verdict": "fail",
+    "reason": "Mask covers wall beside microwave, not door handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T220526Z_ff8a16/independent_review/region_6.png",
+    "image_sha256": "afb665170fa373746ae7e369490affdfb538d0151cf5e33c22e6cc5f4fe5edb9",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61",
+    "record_id": 0,
+    "verdict": "fail",
+    "reason": "Mask selects upper background edge.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/independent_review/region_0.png",
+    "image_sha256": "d3e32752c1c046e6cb6eefa060f17b2b8a245e205add7024e7286a23c40d9345",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61",
+    "record_id": 1,
+    "verdict": "fail",
+    "reason": "Mask selects faucet spout instead of control lever.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/independent_review/region_1.png",
+    "image_sha256": "9d67f231ba1c2076417455fc5ee23c094fde95bf71b22c99bdb1913b55c0c55d",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61",
+    "record_id": 2,
+    "verdict": "fail",
+    "reason": "Mask selects spout and central fitting instead of control lever.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/independent_review/region_2.png",
+    "image_sha256": "4896392bd2c1ee72b74b72b51c416675f3dd8e745e17634ab4c62629d4083aef",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61",
+    "record_id": 7,
+    "verdict": "fail",
+    "reason": "Mask selects occluding robot surface.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/independent_review/region_7.png",
+    "image_sha256": "dfc16104bdefe90f673af55550c301d94965caf683a1916345fa97fe4895a551",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61",
+    "record_id": 13,
+    "verdict": "fail",
+    "reason": "Mask mixes faucet spout/base and background; not a clean control lever.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61/independent_review/region_13.png",
+    "image_sha256": "bb6fd241d4c90878de56c291c77be78868009bb47a277f2455cccbd8a462a603",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible object/part/mask; numerical geometry evaluated separately"
+  }
+]

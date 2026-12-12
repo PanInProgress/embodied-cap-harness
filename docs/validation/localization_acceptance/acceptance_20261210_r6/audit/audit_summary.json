@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "52de983ba29411a8df31681a5ba691e0dc701098020762fb748e13d7061f22a8",
+  "candidates": 23,
+  "publications": 9,
+  "revoked_publications": 3,
+  "known_wrong_publications": 1,
+  "unknown_publications": 8,
+  "contact_unlocked": false,
+  "limitation": "Historical missing masks and state-matched metric truth remain unknown; no unsupported passes."
+}

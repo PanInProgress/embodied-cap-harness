@@ -1,0 +1,95 @@
+{
+  "scope": "verified local files; raw cloud world indexed separately; binary archives are not included in Git",
+  "files": [
+    {
+      "path": "docs/validation/localization_acceptance/r8_execution/dev04_review.tar.gz",
+      "bytes": 4173412,
+      "sha256": "72f0f173f902c7da47bb3cd5f5b055096eb81c371fd76f30549558d53a8c80a5"
+    },
+    {
+      "path": "docs/validation/localization_acceptance/r8_execution/dev05_review.tar.gz",
+      "bytes": 2670742,
+      "sha256": "b2d79feb887fd383b6627856b716479a51c65aa065e387022bca46307f536b29"
+    },
+    {
+      "path": "docs/validation/localization_acceptance/r8_execution/dev06_review.tar.gz",
+      "bytes": 5556068,
+      "sha256": "b00a651e8b5986a67116dc428d378e18e62d19152703b4f454228c372eb5d4c4"
+    },
+    {
+      "path": "docs/validation/localization_acceptance/r8_execution/dev07_review.tar.gz",
+      "bytes": 3488017,
+      "sha256": "10403d11172331a5af453ca1701f4856eeb184493d8c594b8977dbcf2b505f95"
+    },
+    {
+      "path": "docs/validation/localization_acceptance/r8_execution/plus01_visual_review.tar.gz",
+      "bytes": 8566972,
+      "sha256": "78cb6f2fd4b074671156aa7c752b7e65e4db39b0c4598ea7b3620e0bc6f0ffcd"
+    },
+    {
+      "path": "docs/validation/localization_acceptance/r8_execution/sam_instance_calibration_01.tar.gz",
+      "bytes": 2876757,
+      "sha256": "6107eef3da585203a296372087c2da8233064329525ebc7120f418be61124e15"
+    },
+    {
+      "path": "docs/validation/localization_acceptance/r7_execution/development_remaining_verified.tar.gz",
+      "bytes": 12719946,
+      "sha256": "ce819de6a642b6a02a994922766569329a291e811b0d8a080d39af592ed0bbc1"
+    },
+    {
+      "path": "r8_control_20261211_plus01.tar.gz",
+      "bytes": 307531,
+      "sha256": "e51fba2cc2617534d71b9ac1afd02b59d9867fc3e39e31a5e066b7bff9c030d5"
+    },
+    {
+      "path": "r8_dev_20261211_01.tar.gz",
+      "bytes": 305458,
+      "sha256": "fb83a598ed37b4e74627f45856bb0b155218b7b70f4b497e56f2f75c9d016cc9"
+    },
+    {
+      "path": "r8_dev_20261211_02.tar.gz",
+      "bytes": 307269,
+      "sha256": "d04a8025ac1347d6fce3cd54a9681b5b0db7b136d42d1f0999ff54447139da8b"
+    },
+    {
+      "path": "r8_dev_20261211_03.tar.gz",
+      "bytes": 307353,
+      "sha256": "33decc3c26135b3a1d282eaf0461d737540e4da76523b5a73883a1e569b25d98"
+    },
+    {
+      "path": "r8_dev_20261211_04.tar.gz",
+      "bytes": 307500,
+      "sha256": "0b278b1aebef8b53fc13106a25be4d0c7b5e9717924d21b3cc12b4a537c7b4d5"
+    },
+    {
+      "path": "r8_dev_20261211_05.tar.gz",
+      "bytes": 309535,
+      "sha256": "cc074a5753230c5e37aac7209e8b6bd0d1112307c2873dce18728a0037732ff9"
+    },
+    {
+      "path": "r8_dev_20261211_06.tar.gz",
+      "bytes": 312421,
+      "sha256": "ae8377d6658783a702896e141b33f98b590c87bc36d245bf198a5f4ef0acda7b"
+    },
+    {
+      "path": "r8_dev_20261211_07.tar.gz",
+      "bytes": 313770,
+      "sha256": "6544c57e9bd1caded15b137ede9d9a4ac77860f182a7f6db31e451a91f2f13ea"
+    },
+    {
+      "path": "docs/validation/localization_acceptance/r8_execution/final_cohort_metrics.json",
+      "bytes": 998969,
+      "sha256": "ff53be9df081bfac698ae19ee7d68ebbd8efabf16fa1b60df3503baedb2a8f46"
+    },
+    {
+      "path": "docs/validation/localization_acceptance/r8_execution/sam_dependency_audit.json",
+      "bytes": 696,
+      "sha256": "fbf02d6166dcfd648170d72bb7576e6fb3d7a514bc8aebb818b996b680247d31"
+    },
+    {
+      "path": "docs/validation/localization_acceptance/r8_execution/raw_response_audit.json",
+      "bytes": 2697,
+      "sha256": "61f0b0bbcf42b87d40853b1ffad2763c0e134846069f637a0cacb7482a18baef"
+    }
+  ]
+}

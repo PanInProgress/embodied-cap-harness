@@ -1,0 +1,20 @@
+[
+  {
+    "run": "OpenMicrowave_seed3_20261210T214658Z_416760",
+    "binding_record_id": 14,
+    "verdict": "fail",
+    "reason": "Door glass selected instead of handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T214658Z_416760/independent_review/binding_14.png",
+    "image_sha256": "deb54260d75a1d2da9fdc7185a17ea180955a6b5972a51c57a8ec0d42a9a92e9",
+    "reviewer": "Codex visual inspection"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T215026Z_be9392",
+    "binding_record_id": 6,
+    "verdict": "fail",
+    "reason": "Spout selected instead of control lever; tint is artificial.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T215026Z_be9392/independent_review/binding_6.png",
+    "image_sha256": "330365a5b6cf859e5e2c4f217e76cf8b62efc007114da35cafce862ac95ca7c1",
+    "reviewer": "Codex visual inspection"
+  }
+]

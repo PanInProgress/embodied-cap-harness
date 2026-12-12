@@ -1,0 +1,52 @@
+[
+  {
+    "run": "CloseDrawer_seed3_20261210T225513Z_6e312f",
+    "record_id": 9,
+    "verdict": "pass",
+    "reason": "Visible drawer front at image bottom; partial extent; geometry and stage not verified.",
+    "image": "outputs/localization/CloseDrawer_seed3_20261210T225513Z_6e312f/independent_review/region_9.png",
+    "image_sha256": "cf3be93316f050b6af3714d31252d26ca7df8f82363c65cbba168b890e6a245b",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible region only, not verified geometry/contact"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T225825Z_2a23ec",
+    "record_id": 1,
+    "verdict": "fail",
+    "reason": "Control panel and lower housing, not door handle.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T225825Z_2a23ec/independent_review/region_1.png",
+    "image_sha256": "1ac3c9152bdb55c813c12e664e6c1b9cf9f4e4c757cb669a3cfd2169849ff118",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible region only, not verified geometry/contact"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261210T225825Z_2a23ec",
+    "record_id": 2,
+    "verdict": "fail",
+    "reason": "Wrong parent: tabletop oven.",
+    "image": "outputs/localization/OpenMicrowave_seed3_20261210T225825Z_2a23ec/independent_review/region_2.png",
+    "image_sha256": "f9164ac2384e0045395cb88206848d997e06b4c61e5bfc24877b3576cc728a18",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible region only, not verified geometry/contact"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T230032Z_7d78a6",
+    "record_id": 8,
+    "verdict": "fail",
+    "reason": "Faucet spout/fitting, not control lever.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T230032Z_7d78a6/independent_review/region_8.png",
+    "image_sha256": "834e736788ad191c86408e1a42a41127f98c89ddc00959d6a336b9da59871d6b",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible region only, not verified geometry/contact"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261210T230032Z_7d78a6",
+    "record_id": 10,
+    "verdict": "fail",
+    "reason": "Background wall selected, away from faucet.",
+    "image": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T230032Z_7d78a6/independent_review/region_10.png",
+    "image_sha256": "e9d03cce172b62f7ab1c2d9616af51961821a39506da8b1d0b98af0cf49cc128",
+    "reviewer": "Codex visual inspection",
+    "scope": "visible region only, not verified geometry/contact"
+  }
+]

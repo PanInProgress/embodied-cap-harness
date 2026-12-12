@@ -4,10 +4,23 @@ import os
 import json
 
 import numpy as np
-import torch
 from PIL import Image
-from sam3.model_builder import build_sam3_image_model
-from sam3.model.sam3_image_processor import Sam3Processor
+
+
+def predict_boxes(processor,state,detections,width,height):
+    """SAM instance segmentation: absolute pixel XYXY, never visual concept search."""
+    masks,indices,scores=[],[],[]
+    for index,detection in enumerate(detections):
+        box=np.clip(np.asarray(detection['xyxy_pixels'],dtype=np.float32),
+            0,[width,height,width,height]).astype(np.float32)
+        if box.shape!=(4,) or not np.isfinite(box).all():raise ValueError('finite XYXY pixel box required')
+        if box[2]<=box[0] or box[3]<=box[1]:continue
+        predicted,quality,_=processor.model.predict_inst(state,box=box,multimask_output=True)
+        for mask,score in zip(predicted,quality):
+            mask=np.asarray(mask,dtype=bool)
+            if mask.shape!=(height,width):raise ValueError('SAM instance mask dimensions mismatch')
+            masks.append(mask);indices.append(index);scores.append(float(score))
+    return masks,indices,scores
 
 
 def main():
@@ -21,31 +34,22 @@ def main():
     width, height = image.size
     masks, indices, scores = [], [], []
     if detections["detections"]:
+        import torch
+        from sam3.model_builder import build_sam3_image_model
+        from sam3.model.sam3_image_processor import Sam3Processor
         import builtins
-        processor=getattr(builtins,'_harness_sam_processor',None)
+        processor=getattr(builtins,'_harness_sam_instance_processor',None)
         if processor is None:
             model = build_sam3_image_model(
-                checkpoint_path=os.environ['SAM3_CHECKPOINT'],load_from_HF=False)
+                checkpoint_path=os.environ['SAM3_CHECKPOINT'],load_from_HF=False,enable_inst_interactivity=True)
             processor = Sam3Processor(model)
-            builtins._harness_sam_processor=processor
+            builtins._harness_sam_instance_processor=processor
         with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
             state = processor.set_image(image)
-            for index, detection in enumerate(detections["detections"]):
-                x1, y1, x2, y2 = np.clip(
-                    detection["xyxy_pixels"], 0, [width, height, width, height]
-                )
-                if x2 <= x1 or y2 <= y1:
-                    continue
-                processor.reset_all_prompts(state)
-                box = [(x1+x2)/(2*width), (y1+y2)/(2*height),
-                       (x2-x1)/width, (y2-y1)/height]
-                result = processor.add_geometric_prompt(box, True, state)
-                for mask, score in zip(result["masks"], result["scores"]):
-                    masks.append(mask.cpu().numpy().reshape(height, width))
-                    indices.append(index)
-                    scores.append(float(score))
+            masks,indices,scores=predict_boxes(processor,state,detections['detections'],width,height)
     np.savez_compressed(args.output, masks=np.asarray(masks, dtype=bool).reshape(-1,height,width),
-                        detection_indices=np.asarray(indices, dtype=int), scores=scores)
+                        detection_indices=np.asarray(indices, dtype=int), scores=scores,
+                        prompt_mode=np.array('instance_box_xyxy_pixels_v2'))
     print(json.dumps({"detections": len(detections["detections"]), "masks": len(masks)}))
 
 

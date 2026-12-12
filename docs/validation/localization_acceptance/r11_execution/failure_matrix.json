@@ -1,0 +1,1366 @@
+{
+  "scope": "post-Agent host-only; no world writes, model calls or robot motion",
+  "reference_sam": true,
+  "runs": [
+    {
+      "cohort": "r10_dev_20261211_04",
+      "run": "CloseDrawer_seed3_20261211T121007Z_60b004",
+      "record_id": 13,
+      "source": "ob-9-robot0_agentview_left",
+      "independent": {
+        "record_id": 13,
+        "region_id": "c691a94732a4469da3024380331154ff",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_agentview_left",
+        "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.01453571770106149,
+        "candidate_area_pixels": 13564,
+        "reference_area_pixels": 10457,
+        "correct_part_fraction": 0.011206133883810086,
+        "parent_fraction": 0.9999262754349749,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": false,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+      "box": [
+        32.032032032032035,
+        360.36036036036035,
+        288.2882882882883,
+        470.8708708708709
+      ],
+      "coordinate_transform": {
+        "box": [
+          32.032032032032035,
+          360.36036036036035,
+          288.2882882882883,
+          470.8708708708709
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_left",
+        "source_box": [
+          32.032032032032035,
+          360.36036036036035,
+          288.2882882882883,
+          470.8708708708709
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        2,
+        419,
+        319,
+        480
+      ],
+      "reference_inside_prompt_fraction": 0.5916610882662331,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.87109375,
+          "area": 12352,
+          "part_purity": 0.0025097150259067356,
+          "visible_reference_coverage": 0.0029645213732428038
+        },
+        {
+          "index": 1,
+          "score": 0.53515625,
+          "area": 22453,
+          "part_purity": 0.3446310069923841,
+          "visible_reference_coverage": 0.7399827866500909
+        },
+        {
+          "index": 2,
+          "score": 0.921875,
+          "area": 13564,
+          "part_purity": 0.011206133883810086,
+          "visible_reference_coverage": 0.01453571770106149
+        }
+      ]
+    },
+    {
+      "cohort": "r10_dev_20261211_04",
+      "run": "CloseDrawer_seed3_20261211T121007Z_60b004",
+      "record_id": 14,
+      "source": "ob-9-robot0_agentview_left",
+      "independent": {
+        "record_id": 14,
+        "region_id": "a971989731e649b4a01a0c8a65c72ea7",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_agentview_left",
+        "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "pass",
+        "object_review": "pass",
+        "part_review": "pass",
+        "mask_review": "pass",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.7722100028688916,
+        "candidate_area_pixels": 8075,
+        "reference_area_pixels": 10457,
+        "correct_part_fraction": 1.0,
+        "parent_fraction": 1.0,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": true,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+      "box": [
+        64.06406406406407,
+        422.82282282282284,
+        288.2882882882883,
+        480.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          64.06406406406407,
+          422.82282282282284,
+          288.2882882882883,
+          480.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_left",
+        "source_box": [
+          64.06406406406407,
+          422.82282282282284,
+          288.2882882882883,
+          480.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        2,
+        419,
+        319,
+        480
+      ],
+      "reference_inside_prompt_fraction": 0.7711580759299991,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.828125,
+          "area": 7429,
+          "part_purity": 0.9998653923812088,
+          "visible_reference_coverage": 0.7103375729176629
+        },
+        {
+          "index": 1,
+          "score": 0.6640625,
+          "area": 8659,
+          "part_purity": 0.9997690264464719,
+          "visible_reference_coverage": 0.8278665009084824
+        },
+        {
+          "index": 2,
+          "score": 0.90625,
+          "area": 8075,
+          "part_purity": 1.0,
+          "visible_reference_coverage": 0.7722100028688916
+        }
+      ],
+      "reference_box_counterfactual": {
+        "box": [
+          0,
+          413,
+          325,
+          480
+        ],
+        "scope": "offline diagnostic, not autonomous success",
+        "candidates": [
+          {
+            "index": 0,
+            "score": 0.95703125,
+            "area": 9835,
+            "part_purity": 0.9986781901372649,
+            "visible_reference_coverage": 0.9392751267093813
+          },
+          {
+            "index": 1,
+            "score": 0.48828125,
+            "area": 18467,
+            "part_purity": 0.555098283424487,
+            "visible_reference_coverage": 0.980300277326193
+          },
+          {
+            "index": 2,
+            "score": 0.96875,
+            "area": 10442,
+            "part_purity": 0.9798889101704654,
+            "visible_reference_coverage": 0.9784833126135603
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "r10_dev_20261211_04",
+      "run": "OpenMicrowave_seed3_20261211T121226Z_87f271",
+      "record_id": 8,
+      "source": "ob-9-robot0_agentview_right",
+      "independent": {
+        "record_id": 8,
+        "region_id": "8cd5e13dc1ae4f9c9f6242f9b04d9655",
+        "candidate_index": 0,
+        "observation_id": "ob-9-robot0_agentview_right",
+        "rgb_sha256": "028f0ade0add1021ec1e7458afa1c0fb4ac66eea2b4245c2e232635a04621303",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.11439252336448598,
+        "candidate_area_pixels": 693,
+        "reference_area_pixels": 2675,
+        "correct_part_fraction": 0.44155844155844154,
+        "parent_fraction": 1.0,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": true,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "028f0ade0add1021ec1e7458afa1c0fb4ac66eea2b4245c2e232635a04621303",
+      "box": [
+        295.0,
+        20.0,
+        315.0,
+        140.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          295.0,
+          20.0,
+          315.0,
+          140.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_right",
+        "source_box": [
+          295.0,
+          20.0,
+          315.0,
+          140.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 0,
+      "reference_bbox": [
+        299,
+        0,
+        326,
+        125
+      ],
+      "reference_inside_prompt_fraction": 0.5233644859813084,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.69921875,
+          "area": 693,
+          "part_purity": 0.44155844155844154,
+          "visible_reference_coverage": 0.11439252336448598
+        },
+        {
+          "index": 1,
+          "score": 0.5546875,
+          "area": 2162,
+          "part_purity": 0.8487511563367253,
+          "visible_reference_coverage": 0.685981308411215
+        },
+        {
+          "index": 2,
+          "score": 0.68359375,
+          "area": 2023,
+          "part_purity": 0.9476025704399407,
+          "visible_reference_coverage": 0.7166355140186916
+        }
+      ],
+      "reference_box_counterfactual": {
+        "box": [
+          293,
+          0,
+          332,
+          131
+        ],
+        "scope": "offline diagnostic, not autonomous success",
+        "candidates": [
+          {
+            "index": 0,
+            "score": 0.86328125,
+            "area": 2503,
+            "part_purity": 0.9884139033160207,
+            "visible_reference_coverage": 0.9248598130841121
+          },
+          {
+            "index": 1,
+            "score": 0.58203125,
+            "area": 4078,
+            "part_purity": 0.6557135850907307,
+            "visible_reference_coverage": 0.9996261682242991
+          },
+          {
+            "index": 2,
+            "score": 0.91796875,
+            "area": 2880,
+            "part_purity": 0.9121527777777778,
+            "visible_reference_coverage": 0.9820560747663551
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "r10_dev_20261211_04",
+      "run": "TurnOnSinkFaucet_seed3_20261211T121413Z_d72261",
+      "record_id": 8,
+      "source": "ob-9-robot0_agentview_right",
+      "independent": {
+        "record_id": 8,
+        "region_id": "64747db158d943dd93275fbed4fae4ae",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_agentview_right",
+        "rgb_sha256": "36bb55aaeb432b3705df47c0696d8b9f0cffab88f14fab9411af4eded160c43e",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "fail",
+        "object_review": "fail",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.8133333333333334,
+        "candidate_area_pixels": 297,
+        "reference_area_pixels": 75,
+        "correct_part_fraction": 0.2053872053872054,
+        "parent_fraction": 0.8855218855218855,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": false,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "36bb55aaeb432b3705df47c0696d8b9f0cffab88f14fab9411af4eded160c43e",
+      "box": [
+        325.0,
+        210.0,
+        350.0,
+        250.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          325.0,
+          210.0,
+          350.0,
+          250.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_right",
+        "source_box": [
+          325.0,
+          210.0,
+          350.0,
+          250.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        194,
+        211,
+        341,
+        301
+      ],
+      "reference_inside_prompt_fraction": 0.8133333333333334,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.392578125,
+          "area": 51,
+          "part_purity": 0.6862745098039216,
+          "visible_reference_coverage": 0.4666666666666667
+        },
+        {
+          "index": 1,
+          "score": 0.3203125,
+          "area": 347,
+          "part_purity": 0.11527377521613832,
+          "visible_reference_coverage": 0.5333333333333333
+        },
+        {
+          "index": 2,
+          "score": 0.482421875,
+          "area": 297,
+          "part_purity": 0.2053872053872054,
+          "visible_reference_coverage": 0.8133333333333334
+        }
+      ]
+    },
+    {
+      "cohort": "r10_dev_20261211_04",
+      "run": "TurnOnSinkFaucet_seed3_20261211T121413Z_d72261",
+      "record_id": 14,
+      "source": "ob-9-robot0_eye_in_hand",
+      "independent": {
+        "record_id": 14,
+        "region_id": "ff9d6245a2d04c29bd104b6eeb3a37cc",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_eye_in_hand",
+        "rgb_sha256": "0d674f5e61a51cc4fa1940b3a46ab8c18fac77b29321e0da9415b6839f1dd399",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.992619926199262,
+        "candidate_area_pixels": 2080,
+        "reference_area_pixels": 271,
+        "correct_part_fraction": 0.1293269230769231,
+        "parent_fraction": 0.9692307692307692,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": false,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "0d674f5e61a51cc4fa1940b3a46ab8c18fac77b29321e0da9415b6839f1dd399",
+      "box": [
+        370.0,
+        0.0,
+        430.0,
+        50.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          370.0,
+          0.0,
+          430.0,
+          50.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_eye_in_hand",
+        "source_box": [
+          370.0,
+          0.0,
+          430.0,
+          50.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        417,
+        0,
+        432,
+        28
+      ],
+      "reference_inside_prompt_fraction": 0.9077490774907749,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.76171875,
+          "area": 609,
+          "part_purity": 0.42857142857142855,
+          "visible_reference_coverage": 0.9630996309963099
+        },
+        {
+          "index": 1,
+          "score": 0.9453125,
+          "area": 2127,
+          "part_purity": 0.12693935119887165,
+          "visible_reference_coverage": 0.996309963099631
+        },
+        {
+          "index": 2,
+          "score": 0.9609375,
+          "area": 2080,
+          "part_purity": 0.1293269230769231,
+          "visible_reference_coverage": 0.992619926199262
+        }
+      ]
+    },
+    {
+      "cohort": "r10_dev_20261211_04",
+      "run": "TurnOnSinkFaucet_seed3_20261211T121413Z_d72261",
+      "record_id": 16,
+      "source": "ob-9-robot0_eye_in_hand",
+      "independent": {
+        "record_id": 16,
+        "region_id": "2c7ac50a5cca422397c38fc1bc3a3a30",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_eye_in_hand",
+        "rgb_sha256": "0d674f5e61a51cc4fa1940b3a46ab8c18fac77b29321e0da9415b6839f1dd399",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.996309963099631,
+        "candidate_area_pixels": 542,
+        "reference_area_pixels": 271,
+        "correct_part_fraction": 0.4981549815498155,
+        "parent_fraction": 0.955719557195572,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": true,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "0d674f5e61a51cc4fa1940b3a46ab8c18fac77b29321e0da9415b6839f1dd399",
+      "box": [
+        405.0,
+        0.0,
+        435.0,
+        30.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          405.0,
+          0.0,
+          435.0,
+          30.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_eye_in_hand",
+        "source_box": [
+          405.0,
+          0.0,
+          435.0,
+          30.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        417,
+        0,
+        432,
+        28
+      ],
+      "reference_inside_prompt_fraction": 1.0,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.8515625,
+          "area": 422,
+          "part_purity": 0.6303317535545023,
+          "visible_reference_coverage": 0.981549815498155
+        },
+        {
+          "index": 1,
+          "score": 0.6328125,
+          "area": 873,
+          "part_purity": 0.30584192439862545,
+          "visible_reference_coverage": 0.985239852398524
+        },
+        {
+          "index": 2,
+          "score": 0.90234375,
+          "area": 542,
+          "part_purity": 0.4981549815498155,
+          "visible_reference_coverage": 0.996309963099631
+        }
+      ],
+      "reference_box_counterfactual": {
+        "box": [
+          411,
+          0,
+          438,
+          34
+        ],
+        "scope": "offline diagnostic, not autonomous success",
+        "candidates": [
+          {
+            "index": 0,
+            "score": 0.79296875,
+            "area": 338,
+            "part_purity": 0.7899408284023669,
+            "visible_reference_coverage": 0.985239852398524
+          },
+          {
+            "index": 1,
+            "score": 0.6953125,
+            "area": 587,
+            "part_purity": 0.454855195911414,
+            "visible_reference_coverage": 0.985239852398524
+          },
+          {
+            "index": 2,
+            "score": 0.85546875,
+            "area": 453,
+            "part_purity": 0.5960264900662252,
+            "visible_reference_coverage": 0.996309963099631
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "r9_dev_20261211_04_max",
+      "run": "CloseDrawer_seed3_20261211T081425Z_07b3f0",
+      "record_id": 13,
+      "source": "ob-9-robot0_agentview_left",
+      "independent": {
+        "record_id": 13,
+        "region_id": "91e5dc0b812d4809bdc8cef742fcd20f",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_agentview_left",
+        "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.9751362723534475,
+        "candidate_area_pixels": 24732,
+        "reference_area_pixels": 10457,
+        "correct_part_fraction": 0.41229985443959244,
+        "parent_fraction": 0.9997169658741711,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": false,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+      "box": [
+        0.0,
+        349.7897897897898,
+        319.03903903903904,
+        480.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          0.0,
+          349.7897897897898,
+          319.03903903903904,
+          480.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_left",
+        "source_box": [
+          0.0,
+          349.7897897897898,
+          319.03903903903904,
+          480.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        2,
+        419,
+        319,
+        480
+      ],
+      "reference_inside_prompt_fraction": 1.0,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.6875,
+          "area": 12237,
+          "part_purity": 0.8086132221949824,
+          "visible_reference_coverage": 0.9462560963947595
+        },
+        {
+          "index": 1,
+          "score": 0.890625,
+          "area": 25723,
+          "part_purity": 0.3990203319986005,
+          "visible_reference_coverage": 0.9815434637085206
+        },
+        {
+          "index": 2,
+          "score": 0.9140625,
+          "area": 24732,
+          "part_purity": 0.41229985443959244,
+          "visible_reference_coverage": 0.9751362723534475
+        }
+      ]
+    },
+    {
+      "cohort": "r9_dev_20261211_04_max",
+      "run": "CloseDrawer_seed3_20261211T081425Z_07b3f0",
+      "record_id": 14,
+      "source": "ob-9-robot0_eye_in_hand",
+      "independent": {
+        "record_id": 14,
+        "region_id": "859c9e46e3d74d7889dea7392090cdc1",
+        "verdict": "unknown",
+        "reason": "restored render does not match source RGB"
+      },
+      "published": false,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "unknown",
+      "reason": "missing exact RGB/batch/reference"
+    },
+    {
+      "cohort": "r9_dev_20261211_04_max",
+      "run": "CloseDrawer_seed3_20261211T081425Z_07b3f0",
+      "record_id": 16,
+      "source": "ob-9-robot0_agentview_left",
+      "independent": {
+        "record_id": 16,
+        "region_id": "a86eb9d824cd431da84bbbbda9af7700",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_agentview_left",
+        "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "pass",
+        "object_review": "pass",
+        "part_review": "pass",
+        "mask_review": "pass",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.1688820885531223,
+        "candidate_area_pixels": 1855,
+        "reference_area_pixels": 10457,
+        "correct_part_fraction": 0.952021563342318,
+        "parent_fraction": 0.9789757412398922,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": false,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+      "box": [
+        96.09609609609609,
+        432.43243243243245,
+        192.19219219219218,
+        470.8708708708709
+      ],
+      "coordinate_transform": {
+        "box": [
+          96.09609609609609,
+          432.43243243243245,
+          192.19219219219218,
+          470.8708708708709
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_left",
+        "source_box": [
+          96.09609609609609,
+          432.43243243243245,
+          192.19219219219218,
+          470.8708708708709
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        2,
+        419,
+        319,
+        480
+      ],
+      "reference_inside_prompt_fraction": 0.19584967007746007,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.3046875,
+          "area": 681,
+          "part_purity": 0.19383259911894274,
+          "visible_reference_coverage": 0.012623123266711294
+        },
+        {
+          "index": 1,
+          "score": 0.41015625,
+          "area": 2530,
+          "part_purity": 0.7972332015810276,
+          "visible_reference_coverage": 0.19288514870421727
+        },
+        {
+          "index": 2,
+          "score": 0.58984375,
+          "area": 1855,
+          "part_purity": 0.952021563342318,
+          "visible_reference_coverage": 0.1688820885531223
+        }
+      ]
+    },
+    {
+      "cohort": "r9_dev_20261211_04_max",
+      "run": "CloseDrawer_seed3_20261211T081425Z_07b3f0",
+      "record_id": 20,
+      "source": "ob-9-robot0_agentview_left",
+      "independent": {
+        "record_id": 20,
+        "region_id": "2e5e34fab0ba4ba0ba5bb9ff1b879659",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_agentview_left",
+        "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.3592808644926843,
+        "candidate_area_pixels": 4014,
+        "reference_area_pixels": 10457,
+        "correct_part_fraction": 0.9359740906826108,
+        "parent_fraction": 1.0,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": false,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+      "box": [
+        0.0,
+        432.43243243243245,
+        192.19219219219218,
+        480.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          0.0,
+          432.43243243243245,
+          192.19219219219218,
+          480.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_left",
+        "source_box": [
+          0.0,
+          432.43243243243245,
+          192.19219219219218,
+          480.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        2,
+        419,
+        319,
+        480
+      ],
+      "reference_inside_prompt_fraction": 0.4000191259443435,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.7421875,
+          "area": 747,
+          "part_purity": 0.7617135207496654,
+          "visible_reference_coverage": 0.054413311657263076
+        },
+        {
+          "index": 1,
+          "score": 0.53515625,
+          "area": 6152,
+          "part_purity": 0.5921651495448634,
+          "visible_reference_coverage": 0.3483790762168882
+        },
+        {
+          "index": 2,
+          "score": 0.7890625,
+          "area": 4014,
+          "part_purity": 0.9359740906826108,
+          "visible_reference_coverage": 0.3592808644926843
+        }
+      ]
+    },
+    {
+      "cohort": "r9_dev_20261211_04_max",
+      "run": "CloseDrawer_seed3_20261211T081425Z_07b3f0",
+      "record_id": 29,
+      "source": "ob-9-robot0_agentview_left",
+      "independent": {
+        "record_id": 29,
+        "region_id": "e6f4d5049e7f49c7bf9c19ecd0952d8b",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_agentview_left",
+        "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.3583245672755092,
+        "candidate_area_pixels": 4073,
+        "reference_area_pixels": 10457,
+        "correct_part_fraction": 0.9199607169162779,
+        "parent_fraction": 1.0,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": false,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "e49552d62fd32e94eb9a05ecf848cc63179220dfdd6045d5b53ae307647bcc8b",
+      "box": [
+        0.0,
+        432.0,
+        192.0,
+        480.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          0.0,
+          432.0,
+          192.0,
+          480.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_left",
+        "source_box": [
+          0.0,
+          432.0,
+          192.0,
+          480.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        2,
+        419,
+        319,
+        480
+      ],
+      "reference_inside_prompt_fraction": 0.3962895667973606,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.75390625,
+          "area": 815,
+          "part_purity": 0.7595092024539877,
+          "visible_reference_coverage": 0.059194797743138565
+        },
+        {
+          "index": 1,
+          "score": 0.55078125,
+          "area": 6214,
+          "part_purity": 0.5856131316382363,
+          "visible_reference_coverage": 0.34799655733001816
+        },
+        {
+          "index": 2,
+          "score": 0.7890625,
+          "area": 4073,
+          "part_purity": 0.9199607169162779,
+          "visible_reference_coverage": 0.3583245672755092
+        }
+      ]
+    },
+    {
+      "cohort": "r9_dev_20261211_04_max",
+      "run": "OpenMicrowave_seed3_20261211T082214Z_79c07e",
+      "record_id": 13,
+      "source": "ob-9-robot0_agentview_right",
+      "independent": {
+        "record_id": 13,
+        "region_id": "1a32e95b8ef34dfba4b595de32becbe3",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_agentview_right",
+        "rgb_sha256": "028f0ade0add1021ec1e7458afa1c0fb4ac66eea2b4245c2e232635a04621303",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "pass",
+        "object_review": "pass",
+        "part_review": "pass",
+        "mask_review": "pass",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.8291588785046728,
+        "candidate_area_pixels": 2287,
+        "reference_area_pixels": 2675,
+        "correct_part_fraction": 0.9698294709226061,
+        "parent_fraction": 1.0,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": true,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "028f0ade0add1021ec1e7458afa1c0fb4ac66eea2b4245c2e232635a04621303",
+      "box": [
+        295.0,
+        20.0,
+        320.0,
+        140.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          295.0,
+          20.0,
+          320.0,
+          140.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_right",
+        "source_box": [
+          295.0,
+          20.0,
+          320.0,
+          140.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 2,
+      "reference_bbox": [
+        299,
+        0,
+        326,
+        125
+      ],
+      "reference_inside_prompt_fraction": 0.7170093457943926,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.7890625,
+          "area": 751,
+          "part_purity": 0.6671105193075899,
+          "visible_reference_coverage": 0.18728971962616822
+        },
+        {
+          "index": 1,
+          "score": 0.7890625,
+          "area": 2775,
+          "part_purity": 0.8068468468468468,
+          "visible_reference_coverage": 0.8370093457943926
+        },
+        {
+          "index": 2,
+          "score": 0.828125,
+          "area": 2287,
+          "part_purity": 0.9698294709226061,
+          "visible_reference_coverage": 0.8291588785046728
+        }
+      ],
+      "reference_box_counterfactual": {
+        "box": [
+          293,
+          0,
+          332,
+          131
+        ],
+        "scope": "offline diagnostic, not autonomous success",
+        "candidates": [
+          {
+            "index": 0,
+            "score": 0.86328125,
+            "area": 2503,
+            "part_purity": 0.9884139033160207,
+            "visible_reference_coverage": 0.9248598130841121
+          },
+          {
+            "index": 1,
+            "score": 0.58203125,
+            "area": 4078,
+            "part_purity": 0.6557135850907307,
+            "visible_reference_coverage": 0.9996261682242991
+          },
+          {
+            "index": 2,
+            "score": 0.91796875,
+            "area": 2880,
+            "part_purity": 0.9121527777777778,
+            "visible_reference_coverage": 0.9820560747663551
+          }
+        ]
+      }
+    },
+    {
+      "cohort": "r9_dev_20261211_04_max",
+      "run": "TurnOnSinkFaucet_seed3_20261211T082419Z_352d09",
+      "record_id": 16,
+      "source": "ob-9-robot0_agentview_right",
+      "independent": {
+        "record_id": 16,
+        "region_id": "3e5e6c63ac904bd9a28ef50bfff07fe1",
+        "candidate_index": 0,
+        "observation_id": "ob-9-robot0_agentview_right",
+        "rgb_sha256": "36bb55aaeb432b3705df47c0696d8b9f0cffab88f14fab9411af4eded160c43e",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": true,
+        "verdict": "fail",
+        "object_review": "fail",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.6,
+        "candidate_area_pixels": 126,
+        "reference_area_pixels": 75,
+        "correct_part_fraction": 0.35714285714285715,
+        "parent_fraction": 0.7777777777777778,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": false,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "36bb55aaeb432b3705df47c0696d8b9f0cffab88f14fab9411af4eded160c43e",
+      "box": [
+        335.0,
+        195.0,
+        365.0,
+        245.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          335.0,
+          195.0,
+          365.0,
+          245.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-9-robot0_agentview_right",
+        "source_box": [
+          335.0,
+          195.0,
+          365.0,
+          245.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 0,
+      "reference_bbox": [
+        194,
+        211,
+        341,
+        301
+      ],
+      "reference_inside_prompt_fraction": 0.8133333333333334,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.38671875,
+          "area": 126,
+          "part_purity": 0.35714285714285715,
+          "visible_reference_coverage": 0.6
+        },
+        {
+          "index": 1,
+          "score": 0.212890625,
+          "area": 568,
+          "part_purity": 0.04753521126760563,
+          "visible_reference_coverage": 0.36
+        },
+        {
+          "index": 2,
+          "score": 0.330078125,
+          "area": 257,
+          "part_purity": 0.22957198443579765,
+          "visible_reference_coverage": 0.7866666666666666
+        }
+      ]
+    },
+    {
+      "cohort": "r9_dev_20261211_04_max",
+      "run": "TurnOnSinkFaucet_seed3_20261211T082419Z_352d09",
+      "record_id": 24,
+      "source": "ob-82-robot0_eye_in_hand",
+      "independent": {
+        "record_id": 24,
+        "region_id": "5419a05eea3548adbc24b79fdae09784",
+        "candidate_index": 0,
+        "observation_id": "ob-82-robot0_eye_in_hand",
+        "rgb_sha256": "22ca9820f3715050d7a5236f2d297d274fe67a579d5d80c9d5947dc604a3a1c8",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "not_bound",
+        "visible_reference_coverage": 0.3139240506329114,
+        "candidate_area_pixels": 489,
+        "reference_area_pixels": 790,
+        "correct_part_fraction": 0.5071574642126789,
+        "parent_fraction": 0.9713701431492843,
+        "robot_fraction": 0.0,
+        "point_inside_reference": null,
+        "point_to_visible_surface_m": null,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      },
+      "published": true,
+      "exact_sent_model_input": "unknown: r10 archived conversation is not exact sent payload",
+      "status": "audited",
+      "rgb_sha256": "22ca9820f3715050d7a5236f2d297d274fe67a579d5d80c9d5947dc604a3a1c8",
+      "box": [
+        290.0,
+        10.0,
+        370.0,
+        90.0
+      ],
+      "coordinate_transform": {
+        "box": [
+          290.0,
+          10.0,
+          370.0,
+          90.0
+        ],
+        "coordinate_space": "original_pixels",
+        "image_size": [
+          640,
+          480
+        ],
+        "observation_id": "ob-82-robot0_eye_in_hand",
+        "source_box": [
+          290.0,
+          10.0,
+          370.0,
+          90.0
+        ],
+        "source_coordinate_space": "original_pixels"
+      },
+      "selected_index": 0,
+      "reference_bbox": [
+        287,
+        44,
+        378,
+        114
+      ],
+      "reference_inside_prompt_fraction": 0.1949367088607595,
+      "original_candidates": [
+        {
+          "index": 0,
+          "score": 0.75,
+          "area": 489,
+          "part_purity": 0.5071574642126789,
+          "visible_reference_coverage": 0.3139240506329114
+        },
+        {
+          "index": 1,
+          "score": 0.578125,
+          "area": 3587,
+          "part_purity": 0.07527181488709228,
+          "visible_reference_coverage": 0.34177215189873417
+        },
+        {
+          "index": 2,
+          "score": 0.74609375,
+          "area": 1968,
+          "part_purity": 0.133130081300813,
+          "visible_reference_coverage": 0.33164556962025316
+        }
+      ],
+      "reference_box_counterfactual": {
+        "box": [
+          281,
+          38,
+          384,
+          120
+        ],
+        "scope": "offline diagnostic, not autonomous success",
+        "candidates": [
+          {
+            "index": 0,
+            "score": 0.7890625,
+            "area": 2235,
+            "part_purity": 0.3364653243847875,
+            "visible_reference_coverage": 0.9518987341772152
+          },
+          {
+            "index": 1,
+            "score": 0.55078125,
+            "area": 4582,
+            "part_purity": 0.049978175469227414,
+            "visible_reference_coverage": 0.289873417721519
+          },
+          {
+            "index": 2,
+            "score": 0.91796875,
+            "area": 4063,
+            "part_purity": 0.1909918779227172,
+            "visible_reference_coverage": 0.9822784810126582
+          }
+        ]
+      }
+    }
+  ],
+  "semantic_identity": "requires visual review; numeric oracle is not a deployable gate"
+}

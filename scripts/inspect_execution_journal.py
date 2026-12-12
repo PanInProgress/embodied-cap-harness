@@ -3,11 +3,12 @@ import argparse
 import json
 from pathlib import Path
 import sqlite3
+from contextlib import closing
 
 
 def inspect(path, command_id=None):
     uri = Path(path).resolve().as_uri() + '?mode=ro'
-    with sqlite3.connect(uri, uri=True) as db:
+    with closing(sqlite3.connect(uri, uri=True)) as db:
         if command_id is None:
             rows = db.execute('SELECT record FROM commands ORDER BY rowid')
         else:

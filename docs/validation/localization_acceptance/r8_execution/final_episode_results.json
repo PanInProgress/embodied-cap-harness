@@ -1,0 +1,1221 @@
+[
+  {
+    "snapshot": "r8_dev_20261211_04",
+    "task": "CloseDrawer",
+    "run": "outputs/localization/CloseDrawer_seed3_20261210T214448Z_66a542",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_008",
+        "failure_phase": null,
+        "diagnostic": null,
+        "error_tail": "Return code as an incremental Python string; an empty string is allowed for uncertainty. Do not return a task graph instead of code."
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 0,
+    "publications": [],
+    "tokens": {
+      "calls": 19,
+      "max_prompt_tokens": 19919,
+      "total_prompt_tokens": 258092,
+      "total_tokens": 261710
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_04",
+    "task": "OpenMicrowave",
+    "run": "outputs/localization/OpenMicrowave_seed3_20261210T214658Z_416760",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_008",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_04/src/embodied_cap_harness/runtime/coding_session.py\", line 197, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 24, in <module>\nTypeError: list indices must be integers or slices, not list\n"
+      },
+      {
+        "round": "round_015",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "state_already_implemented",
+          "reason": "use revise() to replace existing or completed strategy",
+          "subgoal_id": "locate",
+          "state": "unconfirmed",
+          "current": {
+            "state": "unconfirmed",
+            "status": "needs_planning",
+            "started": 0.9500000000000007
+          },
+          "allowed": [
+            "snapshot",
+            "revise"
+          ]
+        },
+        "error_tail": "=record,allowed=['snapshot','revise'])\nembodied_cap_harness.runtime.sdk_contract.ContractDiagnostic: use revise() to replace existing or completed strategy: {\"failure_code\": \"state_already_implemented\", \"reason\": \"use revise() to replace existing or completed strategy\", \"subgoal_id\": \"locate\", \"state\": \"unconfirmed\", \"current\": {\"state\": \"unconfirmed\", \"status\": \"needs_planning\", \"started\": 0.9500000000000007}, \"allowed\": [\"snapshot\", \"revise\"]}\n"
+      },
+      {
+        "round": "round_016",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "embodied_cap_harness/planning/episode_plan.py\", line 135, in tick\n    return self._tick(uid, context)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_04/src/embodied_cap_harness/planning/episode_plan.py\", line 147, in _tick\n    try:assessment = self.assessment(node.verify(context))\n                                     ^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 22, in verify_locate\nNameError: name 'verdict' is not defined\n"
+      },
+      {
+        "round": "round_017",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "condition": "locate.verify"
+        },
+        "error_tail": "\", line 135, in tick\n    return self._tick(uid, context)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_04/src/embodied_cap_harness/planning/episode_plan.py\", line 148, in _tick\n    except ValueError as error:raise contextual_error(error,f'{uid}.verify') from error\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: locate.verify: condition requires reason and typed evidence list\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 1,
+    "publications": [
+      {
+        "record_id": 9,
+        "region_id": "a5764c92f6a2457aaedd1f78b3fc770f",
+        "candidate_index": 0,
+        "observation_id": "ob-9-robot0_agentview_left",
+        "rgb_sha256": "864d585b41648a8049f3d312c4cefd5723fb1c5ec2b624249c14c664e2609bd4",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "binding_record_id": 14,
+        "target_ref": "target-1",
+        "subgoal_id": "locate",
+        "snapshot": {
+          "geometry_method": null,
+          "normal": null,
+          "observation_id": "ob-9-robot0_agentview_left",
+          "position": [
+            2.463743742574849,
+            -0.7792786007956768,
+            1.5029180074171282
+          ],
+          "semantic_evidence": {
+            "goal_id": "hypothesis-10",
+            "goal_revision": 0,
+            "hypothesis_id": 10,
+            "interaction": "Pull door open by grasping handle or pushing door edge",
+            "observation_id": "ob-9-robot0_agentview_left",
+            "part_role": "door",
+            "purpose": "Coarse localization of the microwave door for opening",
+            "region_id": "a5764c92f6a2457aaedd1f78b3fc770f",
+            "review": {
+              "alternatives": "Toaster oven on right counter rejected due to different location/appearance.",
+              "evidence": "Robust point selected from valid mask pixels; diagnose confirms inside_mask.",
+              "identity_evidence": "Visual inspection of agentview_left confirms dark glass panel is microwave door.",
+              "mask_matches_part": true,
+              "object_matches_task": true,
+              "part_belongs_to_object": true,
+              "part_relationship": "Door is attached to the front face of the built-in microwave.",
+              "remaining_uncertainties": [
+                "Handle specific grasp pose not yet refined."
+              ],
+              "verdict": "accepted"
+            },
+            "role_revision": 1,
+            "source": "workbench_mask_review",
+            "subgoal_id": "locate"
+          },
+          "status": "geometry_insufficient",
+          "uncertainty_m": 0.08644127226054213,
+          "usable_for": [
+            "observation",
+            "coarse_approach"
+          ]
+        },
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "fail",
+        "visible_reference_coverage": 0.06088992974238876,
+        "candidate_area_pixels": 18432,
+        "reference_area_pixels": 1708,
+        "correct_part_fraction": 0.005642361111111111,
+        "parent_fraction": 0.9810655381944444,
+        "robot_fraction": 0.0,
+        "point_inside_reference": false,
+        "point_to_visible_surface_m": 0.3071753280516563,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      }
+    ],
+    "tokens": {
+      "calls": 19,
+      "max_prompt_tokens": 23827,
+      "total_prompt_tokens": 319566,
+      "total_tokens": 327157
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_04",
+    "task": "TurnOnSinkFaucet",
+    "run": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T215026Z_be9392",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 2,
+    "publications": [
+      {
+        "record_id": 2,
+        "region_id": "c95c8ecf123242a9b187544db0b04a13",
+        "candidate_index": 0,
+        "observation_id": "ob-9-robot0_eye_in_hand",
+        "rgb_sha256": "0d674f5e61a51cc4fa1940b3a46ab8c18fac77b29321e0da9415b6839f1dd399",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "binding_record_id": 6,
+        "target_ref": "target-1",
+        "subgoal_id": "locate",
+        "snapshot": {
+          "geometry_method": null,
+          "normal": [
+            -0.70718641287668,
+            -0.4499838245646389,
+            -0.545345702351081
+          ],
+          "observation_id": "ob-9-robot0_eye_in_hand",
+          "position": [
+            2.0010227894037116,
+            -4.225535386713522,
+            0.9514448018826894
+          ],
+          "semantic_evidence": {
+            "goal_id": "hypothesis-3",
+            "goal_revision": 0,
+            "hypothesis_id": 3,
+            "interaction": "turn lever to open water flow",
+            "observation_id": "ob-9-robot0_eye_in_hand",
+            "part_role": "control_lever",
+            "purpose": "coarse localization of faucet control lever",
+            "region_id": "c95c8ecf123242a9b187544db0b04a13",
+            "review": {
+              "alternatives": "No other green lever-like objects nearby.",
+              "evidence": "Masked region c95c8... corresponds to green lever visible in ob-9-robot0_eye_in_hand. Measurement 4 confirms geometry.",
+              "identity_evidence": "Distinctive green color and shape of lever handle visible in RGB.",
+              "mask_matches_part": true,
+              "object_matches_task": true,
+              "part_belongs_to_object": true,
+              "part_relationship": "Lever is physically attached to the faucet body.",
+              "remaining_uncertainties": [],
+              "verdict": "accepted"
+            },
+            "role_revision": 1,
+            "source": "workbench_mask_review",
+            "subgoal_id": "locate"
+          },
+          "status": "stale_evidence",
+          "uncertainty_m": 0.01324198653435203,
+          "usable_for": [
+            "observation",
+            "coarse_approach"
+          ]
+        },
+        "verdict": "fail",
+        "object_review": "pass",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "fail",
+        "visible_reference_coverage": 0.007380073800738007,
+        "candidate_area_pixels": 1087,
+        "reference_area_pixels": 271,
+        "correct_part_fraction": 0.0018399264029438822,
+        "parent_fraction": 1.0,
+        "robot_fraction": 0.0,
+        "point_inside_reference": false,
+        "point_to_visible_surface_m": 0.05103286479814339,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      }
+    ],
+    "tokens": {
+      "calls": 18,
+      "max_prompt_tokens": 19168,
+      "total_prompt_tokens": 226006,
+      "total_tokens": 228435
+    }
+  },
+  {
+    "snapshot": "r8_control_20261211_plus01",
+    "task": "CloseDrawer",
+    "run": "outputs/localization/CloseDrawer_seed3_20261210T215924Z_5d0625",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_003",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ile \"/root/r8_control_20261211_plus01/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_control_20261211_plus01/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nRuntimeError: float() argument must be a string or a real number, not 'dict'\n"
+      },
+      {
+        "round": "round_006",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_control_20261211_plus01/src/embodied_cap_harness/runtime/coding_session.py\", line 197, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 34, in <module>\nModuleNotFoundError: No module named 'perception'\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 9,
+    "publications": [],
+    "tokens": {
+      "calls": 19,
+      "max_prompt_tokens": 24820,
+      "total_prompt_tokens": 330403,
+      "total_tokens": 342677
+    }
+  },
+  {
+    "snapshot": "r8_control_20261211_plus01",
+    "task": "OpenMicrowave",
+    "run": "outputs/localization/OpenMicrowave_seed3_20261210T220526Z_ff8a16",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_005",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "hypothesis_role_incomplete",
+          "reason": "plan.bind_roles must declare object, part, interaction, purpose, hypothesis_id",
+          "roles": {},
+          "subgoal_id": "locate"
+        },
+        "error_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_control_20261211_plus01/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: plan.bind_roles must declare object, part, interaction, purpose, hypothesis_id: {\"failure_code\": \"hypothesis_role_incomplete\", \"reason\": \"plan.bind_roles must declare object, part, interaction, purpose, hypothesis_id\", \"subgoal_id\": \"locate\", \"roles\": {}}\n"
+      },
+      {
+        "round": "round_006",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "clean_mask_bbox": [
+            396,
+            0,
+            639,
+            212
+          ],
+          "clean_mask_bbox_convention": "inclusive integer pixel centers",
+          "failure_code": "masked_surface_depth_unsupported",
+          "frame": "world",
+          "inside_image": true,
+          "inside_mask": true,
+          "message": "interaction position lacks masked surface depth support",
+          "nearest_clean_point_dist_m": 0.0367588992428571,
+          "observation_id": "ob-9-robot0_agentview_right",
+          "pixel": [
+            520,
+            101
+          ],
+          "position": [
+            3.232289799409083,
+            -0.6569234065912479,
+            1.5063672539918982
+          ],
+          "projected_uv": [
+            519.5118969264894,
+            100.98193183647346
+          ],
+          "reason": null,
+          "recovery": "query perception.measure source_pixels/points, compute and display another supported point; or reobserve",
+          "region_id": "24d228e513ca49c2af38f3e4f17af096",
+          "robot_self_mask": false,
+          "uncertain_boundary": false
+        },
+        "error_tail": ", \"robot_self_mask\": false, \"uncertain_boundary\": false, \"clean_mask_bbox\": [396, 0, 639, 212], \"clean_mask_bbox_convention\": \"inclusive integer pixel centers\", \"recovery\": \"query perception.measure source_pixels/points, compute and display another supported point; or reobserve\", \"region_id\": \"24d228e513ca49c2af38f3e4f17af096\", \"nearest_clean_point_dist_m\": 0.0367588992428571, \"message\": \"interaction position lacks masked surface depth support\"}\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 1,
+    "publications": [
+      {
+        "record_id": 6,
+        "region_id": "24d228e513ca49c2af38f3e4f17af096",
+        "candidate_index": 2,
+        "observation_id": "ob-9-robot0_agentview_right",
+        "rgb_sha256": "028f0ade0add1021ec1e7458afa1c0fb4ac66eea2b4245c2e232635a04621303",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "binding_record_id": 13,
+        "target_ref": "target-1",
+        "subgoal_id": "locate",
+        "snapshot": {
+          "geometry_method": null,
+          "normal": [
+            0.011191046196865326,
+            -0.7865841056405133,
+            -0.6173817338071586
+          ],
+          "observation_id": "ob-9-robot0_agentview_right",
+          "position": [
+            3.2061772824742407,
+            -0.7052756525208177,
+            1.5600704358505253
+          ],
+          "semantic_evidence": {
+            "goal_id": "hypothesis-8",
+            "goal_revision": 0,
+            "hypothesis_id": 8,
+            "interaction": "pull the vertical door handle outward to swing the hinged microwave door open",
+            "observation_id": "ob-9-robot0_agentview_right",
+            "part_role": "door_handle",
+            "purpose": "the door handle is the required interaction point to open the microwave door",
+            "region_id": "24d228e513ca49c2af38f3e4f17af096",
+            "review": {
+              "alternatives": "countertop toaster oven (hypothesis id=3) is a separate appliance on the counter to the right; its door/handle is at different location and scale - rejected because task requires opening the over-the-range microwave, not the toaster oven",
+              "evidence": "SAM segmentation (region 24d228e513ca49c2af38f3e4f17af096) covers microwave door glass and vertical handle; measurement record_id=9 confirms valid depth (median 0.878m) with crossview support from robot0_agentview_left (residual 0.041m); interaction position [3.206,-0.705,1.560] is an actual measured point at pixel [517,80] within the handle region (u=517,v=80 falls inside clean_mask_bbox [396,0,639,212]); hypothesis id=8 explicitly names door_handle part of over-the-range_microwave",
+              "identity_evidence": "vertical handle visible on right side of microwave door in ob-9-robot0_agentview_right; dark glass door panel adjacent to handle matches over-the-range microwave description from scene_candidate_0; selected point at pixel [517,80] lies on the vertical handle bar based on filtered source_pixels in handle region u=[490,545],v=[25,135]",
+              "mask_matches_part": true,
+              "object_matches_task": true,
+              "part_belongs_to_object": true,
+              "part_relationship": "handle is physically attached to the right edge of the microwave door, which is hinged on the left side of the over-the-range microwave unit mounted above the stove",
+              "remaining_uncertainties": [
+                "exact grip point on handle unverified - selected point is median of handle-region points, not confirmed as optimal grasp location",
+                "handle width/thickness not precisely measured due to partial occlusion"
+              ],
+              "verdict": "accepted"
+            },
+            "role_revision": 1,
+            "source": "workbench_mask_review",
+            "subgoal_id": "locate"
+          },
+          "status": "geometry_insufficient",
+          "uncertainty_m": 0.058977682745703974,
+          "usable_for": [
+            "observation",
+            "coarse_approach"
+          ]
+        },
+        "verdict": "fail",
+        "object_review": "fail",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "fail",
+        "visible_reference_coverage": 0.0,
+        "candidate_area_pixels": 43706,
+        "reference_area_pixels": 2675,
+        "correct_part_fraction": 0.0,
+        "parent_fraction": 0.0,
+        "robot_fraction": 0.0,
+        "point_inside_reference": false,
+        "point_to_visible_surface_m": 0.40013175933675127,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      }
+    ],
+    "tokens": {
+      "calls": 19,
+      "max_prompt_tokens": 21622,
+      "total_prompt_tokens": 305436,
+      "total_tokens": 315914
+    }
+  },
+  {
+    "snapshot": "r8_control_20261211_plus01",
+    "task": "TurnOnSinkFaucet",
+    "run": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T221004Z_a53d61",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_009",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "actual": {
+            "hypothesis_id": 9,
+            "part_role": "handle_lever"
+          },
+          "expected": {
+            "hypothesis_id": 4,
+            "interaction": "rotate handle lever to turn on water flow",
+            "object": "kitchen_faucet",
+            "part": "handle_lever",
+            "purpose": "activate faucet by manipulating the control lever"
+          },
+          "failure_code": "stage_role_mismatch",
+          "reason": "binding hypothesis/part_role differs from current subgoal roles",
+          "subgoal_id": "locate"
+        },
+        "error_tail": "e differs from current subgoal roles: {\"failure_code\": \"stage_role_mismatch\", \"reason\": \"binding hypothesis/part_role differs from current subgoal roles\", \"subgoal_id\": \"locate\", \"expected\": {\"hypothesis_id\": 4, \"interaction\": \"rotate handle lever to turn on water flow\", \"object\": \"kitchen_faucet\", \"part\": \"handle_lever\", \"purpose\": \"activate faucet by manipulating the control lever\"}, \"actual\": {\"hypothesis_id\": 9, \"part_role\": \"handle_lever\"}}\n"
+      },
+      {
+        "round": "round_010",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": ", in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_control_20261211_plus01/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: SAM region is contaminated by robot pixels (88.4%); inspect another view or refine the region before binding; filtering robot depth does not validate mask identity\n"
+      },
+      {
+        "round": "round_018",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_control_20261211_plus01/src/embodied_cap_harness/runtime/coding_session.py\", line 197, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 27, in <module>\nModuleNotFoundError: No module named 'world'\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 5,
+    "publications": [
+      {
+        "record_id": 13,
+        "region_id": "d9e5fea58d374405a8ef5f4e968199f3",
+        "candidate_index": 0,
+        "observation_id": "ob-9-robot0_agentview_right",
+        "rgb_sha256": "36bb55aaeb432b3705df47c0696d8b9f0cffab88f14fab9411af4eded160c43e",
+        "review_method": "cad-visible-surface-v1",
+        "invalidated": false,
+        "binding_record_id": 17,
+        "target_ref": "target-1",
+        "subgoal_id": "locate",
+        "snapshot": {
+          "geometry_method": null,
+          "normal": [
+            -0.053463901259217225,
+            -0.9946567601048824,
+            -0.08831500914229203
+          ],
+          "observation_id": "ob-9-robot0_agentview_right",
+          "position": [
+            1.9985395026963013,
+            -4.230369726758026,
+            0.9702680945120119
+          ],
+          "semantic_evidence": {
+            "goal_id": "hypothesis-15",
+            "goal_revision": 0,
+            "hypothesis_id": 15,
+            "interaction": "rotate handle lever to turn on water flow",
+            "observation_id": "ob-9-robot0_agentview_right",
+            "part_role": "handle_lever",
+            "purpose": "activate faucet by manipulating the control lever",
+            "region_id": "d9e5fea58d374405a8ef5f4e968199f3",
+            "review": {
+              "alternatives": "eye-in-hand segmentations rejected due to depth_conflict_point_in_free_space indicating free-space capture; agentview_left region rejected due to 88.4% robot pixel contamination",
+              "evidence": "SAM segmentation in agentview_right captures faucet handle lever [304,205,341,260] with score 0.87; valid_depth_fraction=1.0; self_overlap=0.0; depth_consistent crossview residuals <0.014m across all three cameras",
+              "identity_evidence": "visible horizontal lever extending from faucet spout base in agentview_right; shape matches single-handle kitchen faucet control; adjacent to vertical spout pipe",
+              "mask_matches_part": true,
+              "object_matches_task": true,
+              "part_belongs_to_object": true,
+              "part_relationship": "handle attached to faucet body at spout base, clearly visible in agentview_right without occlusion",
+              "remaining_uncertainties": [
+                "rotation axis orientation not explicitly measured but lever geometry suggests horizontal rotation"
+              ],
+              "verdict": "accepted"
+            },
+            "role_revision": 3,
+            "source": "workbench_mask_review",
+            "subgoal_id": "locate"
+          },
+          "status": "geometry_insufficient",
+          "uncertainty_m": 0.028250858442393046,
+          "usable_for": [
+            "observation",
+            "coarse_approach"
+          ]
+        },
+        "verdict": "fail",
+        "object_review": "fail",
+        "part_review": "fail",
+        "mask_review": "fail",
+        "geometry_review": "fail",
+        "visible_reference_coverage": 0.8666666666666667,
+        "candidate_area_pixels": 654,
+        "reference_area_pixels": 75,
+        "correct_part_fraction": 0.09938837920489296,
+        "parent_fraction": 0.8975535168195719,
+        "robot_fraction": 0.0,
+        "point_inside_reference": false,
+        "point_to_visible_surface_m": 0.04544043894249219,
+        "scope": "visible CAD-annotated part surface; not contact or task effect"
+      }
+    ],
+    "tokens": {
+      "calls": 18,
+      "max_prompt_tokens": 22234,
+      "total_prompt_tokens": 293232,
+      "total_tokens": 302366
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_05",
+    "task": "CloseDrawer",
+    "run": "outputs/localization/CloseDrawer_seed3_20261210T221943Z_faf0b8",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_002",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_009",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 194, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 14\n    'identity_evidence':'Open drawer front visible at lower-left of cabinet below microwave counter; matches task \n                        ^\nSyntaxError: unterminated string literal (detected at line 14)\n"
+      },
+      {
+        "round": "round_010",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "clean_mask_bbox": [
+            16,
+            353,
+            285,
+            479
+          ],
+          "clean_mask_bbox_convention": "inclusive integer pixel centers",
+          "failure_code": "masked_surface_depth_unsupported",
+          "frame": "world",
+          "inside_image": true,
+          "inside_mask": true,
+          "message": "interaction position lacks masked surface depth support",
+          "nearest_clean_point_dist_m": 0.02623199483104932,
+          "observation_id": "ob-9-robot0_agentview_left",
+          "pixel": [
+            83,
+            451
+          ],
+          "position": [
+            3.062598264302977,
+            -1.095174156342927,
+            0.7622436905398762
+          ],
+          "projected_uv": [
+            83.00523219240202,
+            450.70359728652426
+          ],
+          "reason": null,
+          "recovery": "query perception.measure source_pixels/points, compute and display another supported point; or reobserve",
+          "region_id": "d64d18e99d514d3c9bfe63cc6bfefde5",
+          "robot_self_mask": false,
+          "uncertain_boundary": false
+        },
+        "error_tail": "\"robot_self_mask\": false, \"uncertain_boundary\": false, \"clean_mask_bbox\": [16, 353, 285, 479], \"clean_mask_bbox_convention\": \"inclusive integer pixel centers\", \"recovery\": \"query perception.measure source_pixels/points, compute and display another supported point; or reobserve\", \"region_id\": \"d64d18e99d514d3c9bfe63cc6bfefde5\", \"nearest_clean_point_dist_m\": 0.02623199483104932, \"message\": \"interaction position lacks masked surface depth support\"}\n"
+      },
+      {
+        "round": "round_012",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "binding_not_current_or_qualified",
+          "max_uncertainty_m": 0.02,
+          "measurement_reason": "target_measurement_uncertainty_exceeded",
+          "observation_id": "ob-9-robot0_agentview_left",
+          "reason": "measurement does not qualify for current coarse localization; no target published",
+          "recovery": "inspect quality and current clean views; improve support or reobserve, then revise evidence; do not replay unchanged binding",
+          "region_id": "d64d18e99d514d3c9bfe63cc6bfefde5",
+          "status": "geometry_insufficient",
+          "uncertainty_m": 0.033121307328974725
+        },
+        "error_tail": "ent coarse localization; no target published\", \"status\": \"geometry_insufficient\", \"measurement_reason\": \"target_measurement_uncertainty_exceeded\", \"uncertainty_m\": 0.033121307328974725, \"max_uncertainty_m\": 0.02, \"observation_id\": \"ob-9-robot0_agentview_left\", \"region_id\": \"d64d18e99d514d3c9bfe63cc6bfefde5\", \"recovery\": \"inspect quality and current clean views; improve support or reobserve, then revise evidence; do not replay unchanged binding\"}\n"
+      },
+      {
+        "round": "round_013",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 45, in call\n    record = self.request('/submit', payload)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 28, in request\n    raise RuntimeError('HTTP request rejected: ' + error.read().decode(errors='replace')) from None\nRuntimeError: HTTP request rejected: {\"error\": \"invalid_request_size\"}\n"
+      },
+      {
+        "round": "round_014",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: derived mask must be boolean, source-sized, with at least 20 supported pixels; this minimum is not semantic coverage certification\n"
+      },
+      {
+        "round": "round_015",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 45, in call\n    record = self.request('/submit', payload)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 28, in request\n    raise RuntimeError('HTTP request rejected: ' + error.read().decode(errors='replace')) from None\nRuntimeError: HTTP request rejected: {\"error\": \"invalid_request_size\"}\n"
+      }
+    ],
+    "actions": {
+      "observe": 1
+    },
+    "observation_motions": 0,
+    "candidate_count": 2,
+    "publications": [],
+    "tokens": {
+      "calls": 18,
+      "max_prompt_tokens": 23970,
+      "total_prompt_tokens": 301868,
+      "total_tokens": 308022
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_05",
+    "task": "OpenMicrowave",
+    "run": "outputs/localization/OpenMicrowave_seed3_20261210T222320Z_b720c1",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_002",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": " in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nRuntimeError: float() argument must be a string or a real number, not 'dict'\n"
+      },
+      {
+        "round": "round_017",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: interaction point conflicts with current camera depth: robot0_agentview_left\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 1,
+    "publications": [],
+    "tokens": {
+      "calls": 18,
+      "max_prompt_tokens": 22665,
+      "total_prompt_tokens": 277754,
+      "total_tokens": 283708
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_05",
+    "task": "TurnOnSinkFaucet",
+    "run": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T222601Z_c0d805",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_003",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ding-cell>\", line 18, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_004",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "subgoal_exists",
+          "reason": "subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations",
+          "subgoal_id": "locate",
+          "current": {
+            "state": "unconfirmed",
+            "status": "pending",
+            "started": null
+          }
+        },
+        "error_tail": "t.ContractDiagnostic: subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations: {\"failure_code\": \"subgoal_exists\", \"reason\": \"subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations\", \"subgoal_id\": \"locate\", \"current\": {\"state\": \"unconfirmed\", \"status\": \"pending\", \"started\": null}}\n"
+      },
+      {
+        "round": "round_005",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "subgoal_exists",
+          "reason": "subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations",
+          "subgoal_id": "locate",
+          "current": {
+            "state": "unconfirmed",
+            "status": "pending",
+            "started": null
+          }
+        },
+        "error_tail": "t.ContractDiagnostic: subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations: {\"failure_code\": \"subgoal_exists\", \"reason\": \"subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations\", \"subgoal_id\": \"locate\", \"current\": {\"state\": \"unconfirmed\", \"status\": \"pending\", \"started\": null}}\n"
+      },
+      {
+        "round": "round_006",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "subgoal_exists",
+          "reason": "subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations",
+          "subgoal_id": "locate",
+          "current": {
+            "state": "unconfirmed",
+            "status": "pending",
+            "started": null
+          }
+        },
+        "error_tail": "t.ContractDiagnostic: subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations: {\"failure_code\": \"subgoal_exists\", \"reason\": \"subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations\", \"subgoal_id\": \"locate\", \"current\": {\"state\": \"unconfirmed\", \"status\": \"pending\", \"started\": null}}\n"
+      },
+      {
+        "round": "round_007",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ding-cell>\", line 12, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_008",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ding-cell>\", line 12, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_009",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ding-cell>\", line 12, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_010",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "subgoal_exists",
+          "reason": "subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations",
+          "subgoal_id": "locate",
+          "current": {
+            "state": "unconfirmed",
+            "status": "pending",
+            "started": null
+          }
+        },
+        "error_tail": "t.ContractDiagnostic: subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations: {\"failure_code\": \"subgoal_exists\", \"reason\": \"subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations\", \"subgoal_id\": \"locate\", \"current\": {\"state\": \"unconfirmed\", \"status\": \"pending\", \"started\": null}}\n"
+      },
+      {
+        "round": "round_011",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ding-cell>\", line 12, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_012",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ding-cell>\", line 12, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_013",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "subgoal_exists",
+          "reason": "subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations",
+          "subgoal_id": "locate",
+          "current": {
+            "state": "unconfirmed",
+            "status": "pending",
+            "started": null
+          }
+        },
+        "error_tail": "t.ContractDiagnostic: subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations: {\"failure_code\": \"subgoal_exists\", \"reason\": \"subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations\", \"subgoal_id\": \"locate\", \"current\": {\"state\": \"unconfirmed\", \"status\": \"pending\", \"started\": null}}\n"
+      },
+      {
+        "round": "round_014",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ding-cell>\", line 12, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_015",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ding-cell>\", line 12, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_016",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "ding-cell>\", line 12, in <module>\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_05/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_017",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "subgoal_exists",
+          "reason": "subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations",
+          "subgoal_id": "locate",
+          "current": {
+            "state": "unconfirmed",
+            "status": "pending",
+            "started": null
+          }
+        },
+        "error_tail": "t.ContractDiagnostic: subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations: {\"failure_code\": \"subgoal_exists\", \"reason\": \"subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations\", \"subgoal_id\": \"locate\", \"current\": {\"state\": \"unconfirmed\", \"status\": \"pending\", \"started\": null}}\n"
+      },
+      {
+        "round": "round_018",
+        "failure_phase": "execute",
+        "diagnostic": {
+          "failure_code": "subgoal_exists",
+          "reason": "subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations",
+          "subgoal_id": "locate",
+          "current": {
+            "state": "unconfirmed",
+            "status": "pending",
+            "started": null
+          }
+        },
+        "error_tail": "t.ContractDiagnostic: subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations: {\"failure_code\": \"subgoal_exists\", \"reason\": \"subgoal 'locate' already exists; inspect plan.snapshot(), or use plan.revise(uid, spec, reason) instead of replaying committed declarations\", \"subgoal_id\": \"locate\", \"current\": {\"state\": \"unconfirmed\", \"status\": \"pending\", \"started\": null}}\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 0,
+    "publications": [],
+    "tokens": {
+      "calls": 18,
+      "max_prompt_tokens": 19611,
+      "total_prompt_tokens": 230162,
+      "total_tokens": 234723
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_06",
+    "task": "CloseDrawer",
+    "run": "outputs/localization/CloseDrawer_seed3_20261210T223350Z_a264a4",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_003",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": " in <module>\n  File \"/root/r8_dev_20261211_06/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_06/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nRuntimeError: float() argument must be a string or a real number, not 'dict'\n"
+      },
+      {
+        "round": "round_004",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "last):\n  File \"/root/r8_dev_20261211_06/src/embodied_cap_harness/runtime/coding_session.py\", line 197, in main\n    exec(compiled, namespace)\n  File \"<coding-cell>\", line 6, in <module>\n  File \"/root/r8_dev_20261211_06/src/embodied_cap_harness/planning/episode_plan.py\", line 48, in add\n    raise ValueError('state body must be a function or None (deferred implementation)')\nValueError: state body must be a function or None (deferred implementation)\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 6,
+    "publications": [],
+    "tokens": {
+      "calls": 19,
+      "max_prompt_tokens": 22216,
+      "total_prompt_tokens": 296102,
+      "total_tokens": 300866
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_06",
+    "task": "OpenMicrowave",
+    "run": "outputs/localization/OpenMicrowave_seed3_20261210T223728Z_10eab2",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_006",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 2, in <module>\n  File \"/root/r8_dev_20261211_06/src/embodied_cap_harness/runtime/coding_session.py\", line 126, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_06/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 6,
+    "publications": [],
+    "tokens": {
+      "calls": 19,
+      "max_prompt_tokens": 26203,
+      "total_prompt_tokens": 348508,
+      "total_tokens": 352221
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_06",
+    "task": "TurnOnSinkFaucet",
+    "run": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T224044Z_92f5b7",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_018",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "_20261211_06/src/embodied_cap_harness/runtime/policy_worker.py\", line 45, in call\n    record = self.request('/submit', payload)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_06/src/embodied_cap_harness/runtime/policy_worker.py\", line 28, in request\n    raise RuntimeError('HTTP request rejected: ' + error.read().decode(errors='replace')) from None\nRuntimeError: HTTP request rejected: {\"error\": \"invalid_request_size\"}\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 1,
+    "publications": [],
+    "tokens": {
+      "calls": 19,
+      "max_prompt_tokens": 24315,
+      "total_prompt_tokens": 302400,
+      "total_tokens": 305732
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_07",
+    "task": "CloseDrawer",
+    "run": "outputs/localization/CloseDrawer_seed3_20261210T225513Z_6e312f",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_009",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_010",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_011",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_012",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_013",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_014",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_015",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_016",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_017",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_018",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 1,
+    "publications": [],
+    "tokens": {
+      "calls": 19,
+      "max_prompt_tokens": 21740,
+      "total_prompt_tokens": 280406,
+      "total_tokens": 284922
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_07",
+    "task": "OpenMicrowave",
+    "run": "outputs/localization/OpenMicrowave_seed3_20261210T225825Z_2a23ec",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_003",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_004",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_007",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_008",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_009",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_010",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_011",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_012",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_013",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_014",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_015",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_016",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_017",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      },
+      {
+        "round": "round_018",
+        "failure_phase": "execute",
+        "diagnostic": null,
+        "error_tail": "oding-cell>\", line 9, in <module>\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 128, in call\n    value=api.workbench(domain=self.domain, method=method, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/policy_worker.py\", line 60, in call\n    raise fault\nValueError: box outside declared image coordinate space\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 2,
+    "publications": [],
+    "tokens": {
+      "calls": 18,
+      "max_prompt_tokens": 21141,
+      "total_prompt_tokens": 259194,
+      "total_tokens": 262992
+    }
+  },
+  {
+    "snapshot": "r8_dev_20261211_07",
+    "task": "TurnOnSinkFaucet",
+    "run": "outputs/localization/TurnOnSinkFaucet_seed3_20261210T230032Z_7d78a6",
+    "status": "decision_budget_exhausted",
+    "independent_passed": false,
+    "rounds": 18,
+    "errors": [
+      {
+        "round": "round_008",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 8\n    print(f\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_009",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(f\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_010",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_011",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_012",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_013",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_014",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_015",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_016",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_017",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+      },
+      {
+        "round": "round_018",
+        "failure_phase": "compile",
+        "diagnostic": null,
+        "error_tail": "Traceback (most recent call last):\n  File \"/root/r8_dev_20261211_07/src/embodied_cap_harness/runtime/coding_session.py\", line 196, in main\n    compiled=compile(request['source'], '<coding-cell>', 'exec')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<coding-cell>\", line 4\n    print(\n         ^\nSyntaxError: '(' was never closed\n"
+      }
+    ],
+    "actions": {},
+    "observation_motions": 0,
+    "candidate_count": 2,
+    "publications": [],
+    "tokens": {
+      "calls": 19,
+      "max_prompt_tokens": 22327,
+      "total_prompt_tokens": 302926,
+      "total_tokens": 305814
+    }
+  }
+]

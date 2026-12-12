@@ -1,0 +1,13 @@
+{
+  "dev16_fingerprint": "5caa541fe212efe4eab9b34d6178d243f85f55933ca85a3d540af11598a4a6fa",
+  "archive_sha256": "2212627f5126cf372a11a57f3e520523a93f647d04d51a78bf19be824f49ba3a",
+  "source_deviations": [],
+  "formal_r7": "0/9 independent pass",
+  "dev16": "0/3 independent pass; two unaccepted publications",
+  "archives_pending": [],
+  "restored_archive": {
+    "path": "docs/validation/localization_acceptance/r7_execution/development_remaining_verified.tar.gz",
+    "sha256": "ce819de6a642b6a02a994922766569329a291e811b0d8a080d39af592ed0bbc1",
+    "extracted_to": "outputs/history/r7"
+  }
+}

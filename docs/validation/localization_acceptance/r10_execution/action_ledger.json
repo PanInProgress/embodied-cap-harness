@@ -1,0 +1,197 @@
+[
+  {
+    "batch": "r10_dev_20261211_03",
+    "run": "CloseDrawer_seed3_20261211T114845Z_ab560d",
+    "actions": []
+  },
+  {
+    "batch": "r10_dev_20261211_03",
+    "run": "TurnOnSinkFaucet_seed3_20261211T120024Z_3c3147",
+    "actions": [
+      {
+        "operation": "move_arm",
+        "arguments": {
+          "args": [],
+          "kwargs": {
+            "delta": [
+              0.0,
+              -0.15,
+              0.0
+            ]
+          }
+        },
+        "before": [
+          "ob-9-robot0_agentview_left",
+          "ob-9-robot0_agentview_right",
+          "ob-9-robot0_eye_in_hand"
+        ],
+        "after": [
+          "ob-52-robot0_agentview_left",
+          "ob-52-robot0_agentview_right",
+          "ob-52-robot0_eye_in_hand"
+        ],
+        "effect_confirmed": false,
+        "status": null,
+        "result_keys": [
+          "checks",
+          "command_id",
+          "episode_id",
+          "events_diff",
+          "failure_layer",
+          "fallback",
+          "final_state",
+          "name",
+          "observation_ids",
+          "observation_step",
+          "ok",
+          "partial_execution",
+          "reason",
+          "residual",
+          "slot_id",
+          "state",
+          "steps",
+          "world_after",
+          "world_before"
+        ],
+        "actual_steps": 43,
+        "displacement_m": 0.14292790736443334,
+        "execution_assessment": {
+          "available_recoveries": [],
+          "current_execution_authorized": false,
+          "failure_layer": "NONE",
+          "next_action": "continue",
+          "note": "Completion is a historical result; every subsequent motion requires fresh checks.",
+          "reason_code": "",
+          "recovery_arguments": {},
+          "requires_high_level_decision": false,
+          "status": "completed"
+        }
+      },
+      {
+        "operation": "observe",
+        "arguments": {
+          "args": [],
+          "kwargs": {}
+        },
+        "before": [
+          "ob-52-robot0_agentview_left",
+          "ob-52-robot0_agentview_right",
+          "ob-52-robot0_eye_in_hand"
+        ],
+        "after": [
+          "ob-52-robot0_agentview_left",
+          "ob-52-robot0_agentview_right",
+          "ob-52-robot0_eye_in_hand"
+        ],
+        "effect_confirmed": false,
+        "status": null,
+        "result_keys": [
+          "arm_translation_budget_m",
+          "base_forward_xy",
+          "base_left_xy",
+          "base_pose",
+          "base_pose_reference",
+          "base_position",
+          "base_translation_budget_m",
+          "camera_mounts",
+          "contacts",
+          "eef_position",
+          "eef_quaternion",
+          "eef_speed_m_s",
+          "failure_memory",
+          "gripper_aperture",
+          "observation_ids",
+          "observation_memory",
+          "observations",
+          "ok",
+          "reason",
+          "robot_source",
+          "robot_step",
+          "search_history",
+          "slot_count",
+          "torso_limits",
+          "torso_position",
+          "world_memory",
+          "world_step",
+          "world_version"
+        ],
+        "actual_steps": null,
+        "displacement_m": null,
+        "execution_assessment": null
+      }
+    ]
+  },
+  {
+    "batch": "r10_dev_20261211_03",
+    "run": "OpenMicrowave_seed3_20261211T115206Z_ecd2fa",
+    "actions": [
+      {
+        "operation": "observe",
+        "arguments": {
+          "args": [],
+          "kwargs": {}
+        },
+        "before": [
+          "ob-9-robot0_agentview_left",
+          "ob-9-robot0_agentview_right",
+          "ob-9-robot0_eye_in_hand"
+        ],
+        "after": [
+          "ob-9-robot0_agentview_left",
+          "ob-9-robot0_agentview_right",
+          "ob-9-robot0_eye_in_hand"
+        ],
+        "effect_confirmed": false,
+        "status": null,
+        "result_keys": [
+          "arm_translation_budget_m",
+          "base_forward_xy",
+          "base_left_xy",
+          "base_pose",
+          "base_pose_reference",
+          "base_position",
+          "base_translation_budget_m",
+          "camera_mounts",
+          "contacts",
+          "eef_position",
+          "eef_quaternion",
+          "eef_speed_m_s",
+          "failure_memory",
+          "gripper_aperture",
+          "observation_ids",
+          "observation_memory",
+          "observations",
+          "ok",
+          "reason",
+          "robot_source",
+          "robot_step",
+          "search_history",
+          "slot_count",
+          "torso_limits",
+          "torso_position",
+          "world_memory",
+          "world_step",
+          "world_version"
+        ],
+        "actual_steps": null,
+        "displacement_m": null,
+        "execution_assessment": null
+      }
+    ]
+  },
+  {
+    "batch": "r10_dev_20261211_04",
+    "run": "TurnOnSinkFaucet_seed3_20261211T121413Z_d72261",
+    "actions": []
+  },
+  {
+    "batch": "r10_dev_20261211_04",
+    "run": "CloseDrawer_seed3_20261211T121007Z_60b004",
+    "actions": []
+  },
+  {
+    "batch": "r10_dev_20261211_04",
+    "run": "OpenMicrowave_seed3_20261211T121226Z_87f271",
+    "actions": []
+  }
+]

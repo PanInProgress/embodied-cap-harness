@@ -1,0 +1,12 @@
+{
+  "revision": "cloud_direct_r5",
+  "fingerprint": "17a1b75d334b4a06851c0ec5093071ee48da305c4db082fe041b2960e036029f",
+  "local_tests": 282,
+  "cloud_tests": 282,
+  "cloud_pid": 288617,
+  "render_preflight": "passed",
+  "model_transport": "cloud_direct",
+  "credential_mode": "stdin_process_memory",
+  "localization_acceptance": "running",
+  "contact_acceptance": "not_started"
+}

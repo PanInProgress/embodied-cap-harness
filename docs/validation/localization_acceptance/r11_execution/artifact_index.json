@@ -1,0 +1,45 @@
+{
+  "dev03_dataset": {
+    "remote": "/root/r11_dev03_dataset.tar.gz",
+    "bytes": 626841737,
+    "sha256": "9d3d82c16062e4d1b65f281d5728b9923450930751a5c34bc649281ea2236bc6",
+    "downloaded": false
+  },
+  "dev03_review": {
+    "local": "outputs/r11/dev03_review.tar.gz",
+    "bytes": 1560289,
+    "sha256": "bc7260610f16cf07b2d7b74aacaea11d30dcb945a63ba32d4130ffab888f6d96",
+    "verified": true
+  },
+  "dev04_dataset": {
+    "remote": "/root/r11_dev04_dataset.tar.gz",
+    "bytes": 769012153,
+    "sha256": "9953eaeca2fbf86ff11bfafaf302055b5a7d43b6d9f1eb3662ad2dee5d96fa12",
+    "downloaded": false
+  },
+  "dev04_review": {
+    "local": "outputs/r11/dev04_review.tar.gz",
+    "bytes": 1267798,
+    "sha256": "65eac0b80a70c39446d5fad214dd7cae4a518b81717f588d8dbdb3c80db9e353",
+    "verified": true
+  },
+  "dev05_dataset": {
+    "remote": "/root/r11_dev05_dataset.tar.gz",
+    "bytes": 664473582,
+    "sha256": "0e579f82b3bd3e3c5505197f92896f26373237e69eef412f2a9c2d3e4d221cef",
+    "downloaded": false
+  },
+  "dev05_full_review": {
+    "local": "outputs/r11/dev05_full_review.tar.gz",
+    "bytes": 26947907,
+    "sha256": "2475e8ab91feb8de4c12f9ec525544e3e928ff8a803315fdb07480be5b49d1bb",
+    "verified": true
+  },
+  "dev05_complete_review": {
+    "local": "outputs/r11/dev05_review_complete.tar.gz",
+    "bytes": 2377448,
+    "sha256": "052c7c6fddbab7254da664855f714698d382d57be3cf591e7a3e6aa9f6e58575",
+    "verified": true,
+    "correction": "includes unknown world binding39; original archive retained"
+  }
+}

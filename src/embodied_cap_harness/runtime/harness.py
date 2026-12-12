@@ -1020,7 +1020,7 @@ class Harness:
             use_camera_obs=True, camera_names=CAMERAS,
             camera_heights=self.image_height, camera_widths=img, camera_depths=True,
             control_freq=FPS, seed=seed)
-        self.world = WorldService()
+        self.world = WorldService(archive_all=True)
         self.rng = {camera: np.random.default_rng(42 + index)
                     for index, camera in enumerate(CAMERAS)}
         self.run_dir = os.path.join(
@@ -1089,6 +1089,10 @@ class Harness:
     def _segment(self, obs, step, force=False):
         if self.world.snapshot().step == step:
             return
+        # Cached camera observables can precede the last physics integration.
+        # Forward and refresh before assigning the current timestamp/calibration.
+        self.env.sim.forward()
+        obs=self.env._get_observations(force_update=True)
         from embodied_cap_harness.world.world_input import ingest_robot_observation
         from embodied_cap_harness.perception.noise import inject_depth_noise
         noise=(lambda depth,cam:inject_depth_noise(depth,self.rng[cam])) if self.inject_synthetic_depth_noise else None
@@ -1333,6 +1337,9 @@ class Harness:
         api.execution_episode_id = path.name
         api.execution_journal = ExecutionJournal(path / 'execution.sqlite3', path.name)
         ctx.step_count=initial_step
+        agent_mode=os.environ.get('HARNESS_AGENT_MODE', 'coding')
+        if agent_mode not in {'coding','legacy'}:
+            raise ValueError('HARNESS_AGENT_MODE must be coding or legacy')
         def refresh_target_candidates(part):
             from embodied_cap_harness.world.world_parts import PartHandle,MeasuredPartHandle
             ref=api.active_target_refs.get(part.part_id)
@@ -1353,6 +1360,9 @@ class Harness:
             api.unknown_paths.update(paths)
         api.refresh_target_candidates = refresh_target_candidates
         api.frame_count = lambda: self.frame_count
+        if agent_mode == 'coding':
+            from embodied_cap_harness.runtime.coding_agent import run_coding
+            return run_coding(self, api, final, path)
         failure = ""
         previous_plan = None
         graph = TaskGraph(localization_only=self.localization_only) if self.node_harness else None

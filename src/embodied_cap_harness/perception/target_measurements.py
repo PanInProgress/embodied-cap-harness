@@ -64,6 +64,12 @@ def resolve_measurement(world,target_ref):
     with world._lock:
         record=world.target_measurements.get(target_ref)
         if record is None:return dict(status='unknown_target',reason='unknown_target_ref')
+        geometric_support=False
+        if record.get('geometry_record_id') is not None:
+            uid=record['geometry_record_id']
+            if uid in world.episode_records.invalid:return dict(record,status='stale_evidence',reason='geometry_source_rejected')
+            current={f.observation_id for f in world.latest_observations()}
+            geometric_support=bool(set(record.get('geometry_source_ids',[]))<=current and record.get('geometry_source_ids'))
         quality=measurement_quality(record)
         if not quality['valid']:
             return dict(record,status='geometry_insufficient',reason=quality['reason'],max_uncertainty_m=quality['max_uncertainty_m'])
@@ -92,8 +98,13 @@ def resolve_measurement(world,target_ref):
         points=np.array([position])
         evidence=np.array([frame.classify(points)[0] for frame in snap.current])
         age=snap.timestamp-timestamp
-        if age<0 or age>2. or not np.any(evidence==2) or np.any(evidence==1):
-            return dict(record,status='stale_evidence',reason='target_requires_current_reobservation')
+        if age<0 or age>2. or not (np.any(evidence==2) or geometric_support) or np.any(evidence==1):
+            return dict(record,status='stale_evidence',reason='target_requires_current_reobservation',
+                currentness_diagnostic=dict(source_observation_id=record['observation_id'],age_seconds=float(age),
+                    max_age_seconds=2.,age_invalid=bool(age<0 or age>2.),
+                    no_current_surface_support=bool(not (np.any(evidence==2) or geometric_support)),
+                    free_space_conflict=bool(np.any(evidence==1)),
+                    views=[f.explain(points)[0] for f in snap.current]))
         if association.get('status')=='ambiguous':
             return dict(record,status='ambiguous',reason='identity_ambiguous')
         if association.get('status')=='bound':
@@ -104,6 +115,29 @@ def resolve_measurement(world,target_ref):
         return dict(record,status='localized',reason='',interaction_ready=bool(ready),
             position=list(position),normal=list(normal) if normal is not None else None,
             world_revision=snap.version)
+
+
+def register_geometric_target(world,frame,geometry,record_id,query):
+    """Register a recomputed alternative measurement; no semantic identity or contact claim."""
+    uncertainty=geometry['quality']['uncertainty_m']
+    if not np.isfinite(uncertainty) or uncertainty>MAX_TARGET_UNCERTAINTY_M:
+        raise ValueError('alternative measurement uncertainty exceeds coarse localization requirement')
+    normal=geometry.get('normal')
+    if normal is not None:
+        normal=np.asarray(normal,float);normal/=np.linalg.norm(normal)
+        if np.dot(normal,np.linalg.inv(frame.world_to_pixel)[:3,3]-geometry['position'])<0:normal=-normal
+        normal=normal.tolist()
+    with world._lock:
+        world._next_measurement+=1;ref='target-'+str(world._next_measurement)
+        result=dict(target_ref=ref,measurement_id=ref,query=query,frame='world',
+            observation_id=frame.observation_id,camera_id=frame.camera_id,step=frame.step,timestamp=frame.timestamp,
+            world_revision=world.snapshot().version,camera_position=np.linalg.inv(frame.world_to_pixel)[:3,3].tolist(),
+            position=list(geometry['position']),normal=normal,normal_valid=normal is not None,
+            uncertainty_m=float(uncertainty),points=[list(geometry['position'])],depth_support=0,
+            geometry_record_id=record_id,geometry_source_ids=geometry['observation_ids'],geometry_method=geometry['method'],
+            association=dict(status='unassociated',entity_id=None,part_id=None))
+        world.target_measurements[ref]=result
+        return dict(result)
 
 def promote_measurement(world,target_ref):
     """Create a measured geometric part, without inventing an entity identity."""

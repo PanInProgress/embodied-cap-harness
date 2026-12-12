@@ -12,7 +12,8 @@ def binding_contract(records,subgoal_id,hypothesis,part_role):
     if any(not isinstance(roles.get(k),str) or not roles[k].strip() for k in ('object','part','interaction','purpose')) or type(roles.get('hypothesis_id')) is not int:
         raise fault('hypothesis_role_incomplete','plan.bind_roles must declare object, part, interaction, purpose, hypothesis_id',subgoal_id=subgoal_id,roles=roles)
     if roles['hypothesis_id']!=hypothesis['id'] or part_role!=roles['part']:
-        raise fault('stage_role_mismatch','binding hypothesis/part_role differs from current subgoal roles',subgoal_id=subgoal_id,expected=roles,actual={'hypothesis_id':hypothesis['id'],'part_role':part_role})
+        raise fault('stage_role_mismatch','binding hypothesis/part_role differs from current subgoal roles',subgoal_id=subgoal_id,expected=roles,actual={'hypothesis_id':hypothesis['id'],'part_role':part_role},
+            recovery='Inspect the revised hypothesis and its new clean evidence. If the intended stage role is still supported, call plan.bind_roles(subgoal_id, roles, reason=...) BEFORE bind_target, including the new hypothesis_id. Do not put role revision after a binding that already fails; no roles are changed automatically.')
     hp=hypothesis['payload']
     if hp.get('object')!=roles['object'] or hp.get('part')!=roles['part']:
         raise fault('stage_role_mismatch','hypothesis object/part differs from planned role; revise deliberately with evidence',expected=roles,actual=hp)

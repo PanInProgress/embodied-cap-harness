@@ -120,6 +120,7 @@ def project_messages(archive):
             live_function_rounds={state['source_query']['round_number'] for state in feedback['python_state'].values()
                 if state.get('type')=='function' and state.get('source_query')}
             break
+    historical_feedback_omissions={}
     def feedback_message(message,keep_images=True,text_cap=1600):
         copy=deepcopy(message)
         if not isinstance(copy.get('content'),list):return copy
@@ -142,9 +143,25 @@ def project_messages(archive):
                 if latest_cell_id is not None and value.get('cell_id')!=latest_cell_id:
                     value.pop('python_state',None)
                     value['namespace_access']='Current actual Python state is in latest feedback; historical state in world.execution.'
+                    diagnostic=value.get('diagnostic')
+                    if not keep_images and isinstance(diagnostic,dict):
+                        # Historical structured diagnostics can dwarf their already
+                        # compacted traceback. Keep cause/provenance; latest errors
+                        # and active visual-review feedback remain complete.
+                        value['diagnostic']={k:diagnostic[k] for k in (
+                            'failure_code','reason','status','subgoal_id','region_id','hypothesis_id',
+                            'observation_id','region_observation_id','current_observation_ids',
+                            'hypothesis_observation_ids') if k in diagnostic}
+                        value['diagnostic']['full_cell_query']={'round_number':value.get('cell_id'),'method':'world.execution'}
                 if len(value.get('stdout',''))>text_cap:
                     value['stdout']=value['stdout'][:text_cap]+' [full stdout: world.execution]'
                 if len(value.get('error') or '')>text_cap:value['error']=value['error'][-text_cap:]
+                if (latest_cell_id is not None and value.get('cell_id')!=latest_cell_id
+                        and not keep_images and text_cap<=160):
+                    fields={'ok','cell_id','failure_phase','error','diagnostic','stdout','cell_commit','displayed_region_ids'}
+                    historical_feedback_omissions[value.get('cell_id')]=sorted(set(value)-fields)
+                    value={k:v for k,v in value.items() if k in fields}
+                    value['full_cell_query']={'round_number':value.get('cell_id'),'method':'world.execution'}
                 part['text']=json.dumps(value)
             filtered.append(part)
         if omitted_imgs:
@@ -154,6 +171,7 @@ def project_messages(archive):
     def assistant_message(message,cap=2000):
         return deepcopy(message) # Whole code/JSON units, never character-cut code.
     assistant_round={i:n for n,i in enumerate((j for j,m in enumerate(archive) if m.get('role')=='assistant'),1)}
+    omitted_code_rounds=set()
     def code_summary(i,message):
         raw=str(message.get('content',''))
         first_line=raw.splitlines()[0].strip() if raw.splitlines() else ''
@@ -166,6 +184,7 @@ def project_messages(archive):
             except (ValueError,TypeError):
                 summ=first_line[:160]
         rn=assistant_round.get(i)
+        if rn is not None:omitted_code_rounds.add(rn)
         return dict(role='assistant',content=(
             f'SUMMARY: {summ}\n'
             f'# (Earlier round {rn} code omitted for context budget; query world.execution(round_number={rn}) if needed.)'
@@ -236,8 +255,9 @@ def project_messages(archive):
         for cell in cells:
             cell.pop('code',None);cell.pop('stdout',None)
             cell['summary']=cell.get('summary','')[:200]
-            lines=(cell.get('error') or '').splitlines()
-            cell['error']=lines[-1][-240:] if lines else ''
+            # The chronological feedback already contains each error (latest in
+            # full). Avoid repeating its traceback again in the current snapshot.
+            cell.pop('error',None)
             cell['full_cell_query']={'round_number':cell['round'],'method':'world.execution'}
         meas=current_payload.get('measurements',[])
         valid_meas_ids={r['id'] for r in meas if r.get('valid',True)}
@@ -336,7 +356,10 @@ def project_messages(archive):
     return keep,dict(rebuilt=True,archive_messages=len(archive),projected_messages=len(keep),**estimate,
         optional_candidate_galleries_omitted=omitted_galleries,
         assistant_cells_preserved=sum(m.get('role')=='assistant' for m in keep),
-        code_omissions=[json.loads(m['content']).get('source_query') for m in keep if m.get('role')=='assistant' and '[whole cell omitted' in str(m.get('content'))],
+        code_omissions=[{'round_number':n,'method':'world.execution'} for n in sorted(omitted_code_rounds)
+            if any(m.get('role')=='assistant' and f'# (Earlier round {n} code omitted' in str(m.get('content')) for m in keep)],
+        historical_feedback_omissions=[{'round_number':n,'fields':fields,'method':'world.execution'}
+            for n,fields in historical_feedback_omissions.items()],
         inactive_region_ids=list(dict.fromkeys(r for i in region_feedback if i not in selected for r in regions.get(i,[])
             if r not in {uid for j in selected for uid in regions.get(j,[])})),
         active_region_rule='latest visual-review cell; display multiple candidates together for comparison; redisplay older candidates before binding',

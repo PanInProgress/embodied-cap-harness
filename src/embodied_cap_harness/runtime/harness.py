@@ -1020,7 +1020,7 @@ class Harness:
             use_camera_obs=True, camera_names=CAMERAS,
             camera_heights=self.image_height, camera_widths=img, camera_depths=True,
             control_freq=FPS, seed=seed)
-        self.world = WorldService()
+        self.world = WorldService(archive_all=True)
         self.rng = {camera: np.random.default_rng(42 + index)
                     for index, camera in enumerate(CAMERAS)}
         self.run_dir = os.path.join(

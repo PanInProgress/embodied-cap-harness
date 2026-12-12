@@ -59,6 +59,40 @@ def region_detail(rgb,overlay,box):
     return dict(image_payload(sheet),kind='region_detail',original_box=bounds)
 
 
+def candidate_comparison(frame,masks,scores,box):
+    """Identical source-local crops; full-scene thumbnails hide thin parts."""
+    h,w=frame.depth.shape
+    margin=48
+    bounds=[max(0,int(box[0])-margin),max(0,int(box[1])-margin),
+            min(w,int(np.ceil(box[2]))+margin),min(h,int(np.ceil(box[3]))+margin)]
+    sheet=Image.new('RGB',(900,300*((len(masks)+2)//3)),(30,30,30));draw=ImageDraw.Draw(sheet)
+    summaries=[];panels=[]
+    for i,(candidate,score) in enumerate(zip(masks,scores)):
+        mask=np.asarray(candidate,bool).squeeze();area=int(mask.sum())
+        y,x=np.where(mask);valid=mask&np.isfinite(frame.depth)&(frame.depth>.05)&(frame.depth<5)&~frame.self_mask&~frame.uncertain_mask
+        summaries.append(dict(candidate_index=i,score=float(score),area_pixels=area,
+            mask_bbox_pixels=[int(x.min()),int(y.min()),int(x.max()+1),int(y.max()+1)] if area else None,
+            valid_depth_fraction=float(valid.sum()/max(1,area)),
+            robot_fraction=float((mask&frame.self_mask).sum()/max(1,area)),
+            uncertain_fraction=float((mask&frame.uncertain_mask).sum()/max(1,area)),
+            semantic_identity='unknown; SAM score is not part identity'))
+        overlay=frame.rgb.copy();overlay[mask]=(overlay[mask]*.5+np.array([0,255,0])*.5).astype(np.uint8)
+        preview=Image.fromarray(overlay).crop(bounds)
+        preview.thumbnail((292,238))
+        left,top=(i%3)*300,(i//3)*300
+        draw.text((left+3,top+3),f'candidate {i}; SAM={float(score):.3f}',fill='white')
+        draw.text((left+3,top+19),'annotation, not identity; same crop',fill='white')
+        sheet.paste(preview,(left+4,top+43))
+        sx=preview.width/(bounds[2]-bounds[0]);sy=preview.height/(bounds[3]-bounds[1])
+        panels.append(dict(candidate_index=i,panel_box=[left+4,top+43,left+4+preview.width,top+43+preview.height],
+            gallery_pixel_to_original=[[1/sx,0,bounds[0]+.5/sx-.5-(left+4)/sx],
+                                       [0,1/sy,bounds[1]+.5/sy-.5-(top+43)/sy]]))
+    return dict(image_payload(sheet),kind='candidate_gallery',observation_id=frame.observation_id,
+        camera_id=frame.camera_id,original_box=bounds,original_size=[w,h],
+        panels=panels,
+        view_scope='source-local comparison; clean RGB is in region_detail; no new viewpoint'),summaries
+
+
 class Workbench:
     MOTION_METHODS=frozenset({'move_arm','set_eef_orientation','set_gripper','move_base',
         'move_torso','compliant_contact','observe','contact_status'})
@@ -76,6 +110,8 @@ class Workbench:
         self.binding_failures={}
         self.current_cell={}
         self.crop_queries={}
+        self.segment_queries={}
+        self.trace=None
 
     def region_record(self,uid):
         return next((r for r in self.world.episode_records.query('Measurement')
@@ -89,6 +125,7 @@ class Workbench:
             meta=self.world._observations.get(uid,{})
             blob=meta.get('blob')
             if blob and self.world.evidence_root:
+                self.world.flush_evidence()
                 from embodied_cap_harness.world.world_types import Observation
                 with np.load(self.world.evidence_root/blob,allow_pickle=False) as data:
                     frame=Observation(uid,meta['camera_id'],meta['step'],meta['timestamp'],
@@ -99,6 +136,12 @@ class Workbench:
         return frame
 
     def handle(self, operation, args, kwargs):
+        if self.trace:
+            return self.trace.tool(operation,args,kwargs,lambda:self._handle(operation,args,kwargs),
+                                   after=lambda:self.trace.sync_world(self.world))
+        return self._handle(operation,args,kwargs)
+
+    def _handle(self, operation, args, kwargs):
         capture=getattr(self.api,'evaluation_capture',None)
         if capture:capture()
         if operation == 'workbench':
@@ -495,6 +538,9 @@ class Workbench:
                     original_area_pixels=int(mask.sum()),area_pixels=int(derived.sum()),retained_fraction=float(derived.sum()/mask.sum()),
                     semantic_identity='unverified',model_version='source-linked-python-v1')
                 row=records.append('Measurement',payload,[f.observation_id]);overlay=f.rgb.copy()
+                if self.trace:
+                    self.trace.write('perception/'+newid+'/derived.json',dict(
+                        observation_id=f.observation_id,mask=derived,lineage=payload))
                 overlay[derived]=(overlay[derived]*.5+np.array([0,255,0])*.5).astype(np.uint8)
                 return dict(region_id=newid,record_id=row['id'],lineage=payload,observation_id=f.observation_id,
                     overlay=dict(image_payload(overlay),region_id=newid),detail=dict(region_detail(f.rgb,overlay,box),region_id=newid))
@@ -698,6 +744,11 @@ class Workbench:
                     cloud=dict(points=[],quality=dict(area_pixels=int(mask.sum()),valid_depth_fraction=0.,
                         self_overlap_fraction=float((mask&f.self_mask).sum()/mask.sum()),
                         uncertain_fraction=float((mask&f.uncertain_mask).sum()/mask.sum())))
+                if self.trace:
+                    artifact='geometry/'+uuid4().hex+'.json'
+                    self.trace.write(artifact,dict(observation_id=f.observation_id,region_id=kw['region_id'],
+                        position=position,cloud=cloud,geometry_record_id=geometry_id))
+                    self.trace.event('geometry_computed',region_id=kw['region_id'],artifact=artifact)
                 if cloud['quality']['self_overlap_fraction']>.05:
                     raise ValueError('SAM region is contaminated by robot pixels ('+
                         format(cloud['quality']['self_overlap_fraction'],'.1%')+
@@ -854,16 +905,23 @@ class Workbench:
                          argv=['sam3_box_infer.py', str(source.resolve()), str(output.resolve())])
                     with np.load(output) as batch:
                         self.sam_batches[batch_key]=(batch['masks'].copy(),batch['scores'].copy())
+                    if self.trace:
+                        self.trace.write('perception/'+batch_key+'/sam_batch.json',dict(
+                            observation_id=f.observation_id,box=box,masks=self.sam_batches[batch_key][0],
+                            scores=self.sam_batches[batch_key][1],model='sam3_instance_box_v2'))
                 masks,scores=self.sam_batches[batch_key]
                 if not len(masks):raise ValueError('SAM produced no region')
                 index=kw.get('candidate_index')
                 if index is None:index=int(np.argmax(scores))
                 if type(index) is not int or not 0<=index<len(masks):raise ValueError('candidate_index outside SAM candidate pool')
                 key=records.cache_key([f.observation_id],{'box':box.tolist(),'candidate_index':index},'sam3_instance_box_v2')
+                self.segment_queries[key]=self.segment_queries.get(key,0)+1
                 if key in self.cache:
                     row=self.cache[key]
                     if row['record_id'] in records.invalid:raise ValueError('candidate rejected; provide new evidence or changed prompt')
-                    return row
+                    return dict(row,query_evidence=dict(new_observation=False,new_inference=False,
+                        repeated_query_count=self.segment_queries[key]-1,
+                        recovery='Cached result is not new evidence. Compare other candidates, inspect clean context, or obtain a checked physical viewpoint if identity remains unclear.'))
                 mask = np.asarray(masks[index], bool).squeeze()
                 if mask.shape != f.depth.shape:
                     raise ValueError('SAM mask dimensions mismatch')
@@ -872,6 +930,7 @@ class Workbench:
                 overlay = f.rgb.copy()
                 overlay[mask] = (overlay[mask]*.5 + np.array([0,255,0])*.5).astype(np.uint8)
                 record = records.append('Measurement', dict(method='sam3_box', box=box.tolist(),
+                    sam_batch_key=batch_key,
                     candidate_index=index,candidate_count=len(masks),score=float(scores[index]),
                     coordinate_transform=coordinates,region_id=uid, semantic_identity='unverified', model_version='sam3_instance_box_v2',
                     prompt_mode='instance_box_xyxy_pixels',checkpoint_name='sam3.pt'), [f.observation_id])
@@ -901,15 +960,9 @@ class Workbench:
                               observation_id=f.observation_id, identity_verified=False)
                 result['coordinate_transform']=coordinates
                 result.update(candidate_index=index,candidate_count=len(masks),scores=np.asarray(scores).tolist())
+                result['selection_method']='explicit_index' if 'candidate_index' in kw else 'highest_sam_score_default_not_semantic_verification'
                 if len(masks)>1:
-                    sheet=Image.new('RGB',(1200,230*((len(masks)+3)//4)),(30,30,30));draw=ImageDraw.Draw(sheet)
-                    for i,(alternative,score) in enumerate(zip(masks,scores)):
-                        preview=f.rgb.copy();m=np.asarray(alternative,bool).squeeze()
-                        preview[m]=(preview[m]*.5+np.array([0,255,0])*.5).astype(np.uint8)
-                        thumb=Image.fromarray(preview);thumb.thumbnail((296,200))
-                        x,y=(i%4)*300,(i//4)*230
-                        sheet.paste(thumb,(x,y+25));draw.text((x+3,y+3),f'candidate {i}; score={float(score):.3f}',fill='white')
-                    result['candidate_gallery']=dict(image_payload(sheet),kind='candidate_gallery')
+                    result['candidate_gallery'],result['candidate_summaries']=candidate_comparison(f,masks,scores,box)
                 self.cache[key] = result
                 return result
             if method == 'measure':

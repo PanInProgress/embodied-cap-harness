@@ -86,6 +86,12 @@ perception.segment(observation_id=...,box=[...],label=...,coordinate_space='orig
 SAM uses BOX prompts: label is metadata, not a semantic detector. display(result) shows actual mask,
 parent detail and alternative candidate_gallery. Scores do not prove part identity. Another candidate
 with SAME frame/box reuses cached inference. Inspect a selected mask in a later turn before binding.
+candidate_gallery compares identical source-local crops; candidate_summaries supplies numeric support,
+not identity. A default highest-score selection is just a proposal: compare alternative boundaries
+against CLEAN RGB before committing. A tight box can omit the visible part or SAM can include adjacent
+body/background even with a correct box. If no candidate isolates the required part, revise the prompt,
+compute a source-linked region, or obtain a checked new physical view. Do not call a cached re-query
+new evidence. Explain which visible feature distinguishes the required part and what remains unknown.
 Check actual mask, parent relationship and contamination. >5% robot pixels blocks binding. Prompt
 edge contact is only a hint, not proof of clipping; partial visible surfaces can support coarse use.
 
@@ -267,6 +273,14 @@ def run_coding(harness, api, final, path):
     api.record = lambda row: None
     api.frame_count = lambda: harness.frame_count
     workbench = Workbench(api, path/'workbench')
+    from .episode_trace import EpisodeTrace
+    trace_log=EpisodeTrace(path/'trace')
+    workbench.trace=trace_log
+    if harness.world.evidence_root is None:harness.world.evidence_root=path/'world'
+    harness.world.retain_episode_evidence()
+    trace_log.write('episode.json',dict(task=task_instruction,scope=final['scope'],
+        max_rounds=harness.max_rounds,explanation_kind='explicit model decision, not hidden reasoning'))
+    trace_log.event('episode_started')
     evaluator=None
     if getattr(harness,'offline_evaluation',False):
         import sys
@@ -287,10 +301,18 @@ def run_coding(harness, api, final, path):
             final.setdefault('context_projections',[]).append(trace)
             workbench.presented_regions=set(trace.get('visible_region_ids',[]))
             if trace.get('estimated_tokens',0)>30000:
+                trace_log.request(request_id,dict(model=model,messages=request_messages,max_tokens=6000,
+                    enable_thinking=False),'coding_agent',sent=False,projection=trace)
                 raise ContextBudgetExceeded('required visual/context evidence exceeds conservative budget; no camera or active mask silently removed')
         else:request_messages=context
+        payload=dict(model=model,messages=request_messages,max_tokens=6000,enable_thinking=False)
+        purpose='coding_agent' if context is None else 'neutral_scene_description'
+        if context is not None:payload['response_format']={'type':'json_object'}
+        trace_log.request(request_id,payload,purpose,projection=trace if context is None else None)
         if client is not None:
-            return client(request_messages)
+            answer=client(request_messages)
+            trace_log.response(request_id,dict(transport='injected_client',content=answer))
+            return answer
         mailbox=os.environ.get('HARNESS_MODEL_MAILBOX')
         if mailbox:
             from embodied_cap_harness.runtime.model_mailbox import request as mailbox_request
@@ -299,6 +321,7 @@ def run_coding(harness, api, final, path):
                 mb_payload['response_format']={'type':'json_object'}
             body=mailbox_request(mailbox, mb_payload,
                 seconds=float(os.environ.get('HARNESS_MODEL_WAIT_SECONDS','600')))
+            trace_log.response(request_id,body)
             if 'error' in body:raise RuntimeError('local_model_relay:'+body['error'])
             final.setdefault('model_usage',[]).append(body.get('usage'))
             return body['content']
@@ -314,7 +337,7 @@ def run_coding(harness, api, final, path):
             status='pending',usage=None,cost='unknown_until_usage')
         final.setdefault('model_requests',[]).append(entry)
         try:
-            body=complete(API,model_key(),payload,final.setdefault('model_attempts',[]),request_id=request_id,purpose=purpose)
+            body=complete(API,model_key(),payload,final.setdefault('model_attempts',[]),request_id=request_id,purpose=purpose,trace=trace_log)
         except BaseException as error:
             entry.update(status='failed',error_type=type(error).__name__,elapsed_seconds=time.monotonic()-started)
             raise
@@ -340,10 +363,17 @@ def run_coding(harness, api, final, path):
     try:
         harness._round_observation(api.ctx, 1)
         for turn in range(1, harness.max_rounds+1):
+            trace_log.round_id=turn
+            trace_log.event('round_started')
             folder = path/f'round_{turn:03d}'
             folder.mkdir(exist_ok=True)
             harness.round_dir = folder
             current = harness.world.latest_observations()
+            trace_log.sync_world(harness.world)
+            trace_log.write(f'rounds/{turn:04d}/observations.json',[
+                dict(observation_id=f.observation_id,camera_id=f.camera_id,step=f.step,timestamp=f.timestamp,
+                     rgb=f.rgb,depth=f.depth,world_to_pixel=f.world_to_pixel,
+                     self_mask=f.self_mask,uncertain_mask=f.uncertain_mask) for f in current])
             if evaluator:evaluator.capture()
             cur_obs_ids = tuple(f.observation_id for f in current)
             obs_changed = cur_obs_ids != last_sent_obs_ids
@@ -379,6 +409,7 @@ def run_coding(harness, api, final, path):
             except (ValueError,TypeError) as error:
                 protocol_error=str(error)
                 reply=dict(code='',summary='model protocol correction required')
+            trace_log.round_output(turn,raw,reply)
             messages.append(dict(role='assistant',content=raw if isinstance(raw,str) else json.dumps(raw)))
             (folder/'cell.py').write_text(reply['code'],encoding='utf8')
             record_start=len(harness.world.episode_records.rows)
@@ -428,6 +459,12 @@ def run_coding(harness, api, final, path):
                 code=reply['code'][:900],ok=result['ok'],stdout=result.get('stdout','')[:400],
                 error=(result.get('error') or '')[-500:],evidence_progress=result['evidence_progress']))
             harness._json(folder/'cell_result.json',result)
+            trace_log.write(f'rounds/{turn:04d}/execution.json',result)
+            trace_log.write(f'rounds/{turn:04d}/record_delta.json',dict(rows=committed,
+                invalid=harness.world.episode_records.invalid))
+            for row in committed:
+                if row['kind']=='ActionRecord':trace_log.append('actions.jsonl',row)
+            trace_log.sync_world(harness.world)
             feedback = [dict(type='text',text=json.dumps({k:v for k,v in result.items() if k!='displays'}))]
             for item in result.get('displays',[]):
                 if item['type']=='image' and item.get('kind'):
@@ -437,9 +474,14 @@ def run_coding(harness, api, final, path):
                 if item['type']=='image' and item.get('region_id') in workbench.regions:
                     workbench.presented_regions.add(item['region_id'])
             messages.append(dict(role='user',content=feedback))
+            trace_log.write(f'rounds/{turn:04d}/feedback.json',feedback)
+            trace_log.event('round_finished',ok=result['ok'])
             harness._json(path/'conversation.json',messages)
             harness.world.save(path/'world')
             final['rounds'].append(dict(round=turn,code_ok=result['ok'],summary=reply.get('summary','')))
+            if trace_log.recording_failure is not None:
+                final['status']='evidence_trace_incomplete'
+                break
             if not harness.localization_only:
                 final['success'] = bool(harness.env._check_success())
             if final['success']:
@@ -482,4 +524,21 @@ def run_coding(harness, api, final, path):
         # the checkpoint from the previous successful coding cell.
         harness._json(path/'conversation.json',messages)
         harness.world.save(path/'world')
+        trace_log.sync_world(harness.world)
+        import sys
+        active_error=sys.exc_info()[0]
+        if trace_log.audit()['pending_rounds']:
+            trace_log.event('round_aborted',status=final.get('status'),
+                            error_type=active_error.__name__ if active_error else None)
+        trace_log.event('episode_closed',status=final.get('status'),
+                        error_type=active_error.__name__ if active_error else None)
+        trace_log.write('result.json',final)
+        final['trace_integrity']=trace_log.audit()
+        trace_log.write('integrity.json',final['trace_integrity'])
+        if (not final['trace_integrity']['assets_complete'] or final['trace_integrity']['pending_tools']
+                or final['trace_integrity']['pending_attempts'] or final['trace_integrity']['pending_writes']
+                or final['trace_integrity']['failed_tool_records'] or final['trace_integrity']['recording_failure']):
+            final['status']='evidence_trace_incomplete'
+            final['independent_localization_passed']=False
+        trace_log.write('result.json',final)
 

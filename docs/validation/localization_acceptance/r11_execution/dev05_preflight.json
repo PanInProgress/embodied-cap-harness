@@ -1,0 +1,14 @@
+{
+  "preflight": {
+    "passed": true,
+    "verification": {
+      "valid": true,
+      "changed": [],
+      "fingerprint": "1db2c5cd5228f13b7c64236897c451c464b777359cb4add8c208579b63626a2f",
+      "files": 179,
+      "cloud_secret_directory": false
+    }
+  },
+  "owner": false,
+  "regression": "................................................................................................................................\n----------------------------------------------------------------------\nRan 367 tests in 38.540s\n\nOK\n{\"runs\": 1, \"regions\": 1, \"independent_acceptance\": \"requires_review\"}\n"
+}

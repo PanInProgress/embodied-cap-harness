@@ -1,0 +1,184 @@
+[
+  {
+    "run": "CloseDrawer_seed3_20261211T145233Z_4e4d57",
+    "kind": "candidate",
+    "record_id": 15,
+    "region_record_id": 15,
+    "image": "CloseDrawer_seed3_20261211T145233Z_4e4d57_candidate_15.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/CloseDrawer_seed3_20261211T145233Z_4e4d57/independent_review/region_15.png",
+    "original_sha256": "fd95d40b59d49336db19cfd0d32b910eca74d1f0d992964b9abcda84027c52fa",
+    "derived_sha256": "1a42e49f285c3f551038edcf23397d93e83449bc91fc787bb042eed0211ece00",
+    "bounds": [
+      0,
+      332,
+      369,
+      480
+    ],
+    "visual_review": "reviewed_by_assistant",
+    "reason": "早期candidate15前板视觉成立但已失效；29包含内侧；36及publication39为派生前板区域。独立恢复源RGB不一致，几何和纯度保持unknown，不凭视觉补为通过。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T145233Z_4e4d57",
+    "kind": "candidate",
+    "record_id": 29,
+    "region_record_id": 29,
+    "image": "CloseDrawer_seed3_20261211T145233Z_4e4d57_candidate_29.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/CloseDrawer_seed3_20261211T145233Z_4e4d57/independent_review/region_29.png",
+    "original_sha256": "db8a720bf9dedebf1073f50b08fd4db4de8600098cf779cea267876a271ff9d7",
+    "derived_sha256": "13eb741203c86ce3b976e4cf67f1f5e37ed1f9987b4974f6bd852c61ad0b3508",
+    "bounds": [
+      0,
+      302,
+      369,
+      480
+    ],
+    "visual_review": "reviewed_by_assistant",
+    "reason": "早期candidate15前板视觉成立但已失效；29包含内侧；36及publication39为派生前板区域。独立恢复源RGB不一致，几何和纯度保持unknown，不凭视觉补为通过。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T145233Z_4e4d57",
+    "kind": "candidate",
+    "record_id": 36,
+    "region_record_id": 36,
+    "image": "CloseDrawer_seed3_20261211T145233Z_4e4d57_candidate_36.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/CloseDrawer_seed3_20261211T145233Z_4e4d57/independent_review/region_36.png",
+    "original_sha256": "5c3fe1a0213bd7a98e1de1f64d47e208c34d0a5a2abba6fffaf630fb9b6154e3",
+    "derived_sha256": "474005f179c046aa581dca226d086c9b5020c6701514ba1c5ad94b7c47fe5604",
+    "bounds": [
+      2,
+      392,
+      299,
+      480
+    ],
+    "visual_review": "reviewed_by_assistant",
+    "reason": "早期candidate15前板视觉成立但已失效；29包含内侧；36及publication39为派生前板区域。独立恢复源RGB不一致，几何和纯度保持unknown，不凭视觉补为通过。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T150106Z_033c48",
+    "kind": "candidate",
+    "record_id": 13,
+    "region_record_id": 13,
+    "image": "OpenMicrowave_seed3_20261211T150106Z_033c48_candidate_13.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/OpenMicrowave_seed3_20261211T150106Z_033c48/independent_review/region_13.png",
+    "original_sha256": "ddc783a40db23ea92826f5b5489443864b3211933e8e84a68032f2d126e2fb4d",
+    "derived_sha256": "6cc1a75f1c989f99349926df2a6eb34009633955b2a5e9958fd8c908ff2c6915",
+    "bounds": [
+      432,
+      0,
+      574,
+      265
+    ],
+    "visual_review": "reviewed_by_assistant",
+    "reason": "13为墙面；15包括控制面板；16/publication20在把手附近但混邻接结构。点距7.015mm不能抵消89.43%部件纯度失败。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T150106Z_033c48",
+    "kind": "candidate",
+    "record_id": 15,
+    "region_record_id": 15,
+    "image": "OpenMicrowave_seed3_20261211T150106Z_033c48_candidate_15.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/OpenMicrowave_seed3_20261211T150106Z_033c48/independent_review/region_15.png",
+    "original_sha256": "3f4415112eb466e566e92e30b288587f5611c8a3affe3deb1f05fb9d011e75f8",
+    "derived_sha256": "e5f85253bbc33df9b94f7d226be804631fece12811c5011c27a3a0d9b5658de5",
+    "bounds": [
+      240,
+      0,
+      446,
+      202
+    ],
+    "visual_review": "reviewed_by_assistant",
+    "reason": "13为墙面；15包括控制面板；16/publication20在把手附近但混邻接结构。点距7.015mm不能抵消89.43%部件纯度失败。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T150106Z_033c48",
+    "kind": "candidate",
+    "record_id": 16,
+    "region_record_id": 16,
+    "image": "OpenMicrowave_seed3_20261211T150106Z_033c48_candidate_16.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/OpenMicrowave_seed3_20261211T150106Z_033c48/independent_review/region_16.png",
+    "original_sha256": "77a8804857386fe26fd55d68fe73d9d4e8e779a7770c98be45e78abe7bde72d6",
+    "derived_sha256": "90098d622455cbbf8a852a09e67176eb23551d5f3dd69c7c7d25af371def2afc",
+    "bounds": [
+      253,
+      0,
+      388,
+      193
+    ],
+    "visual_review": "reviewed_by_assistant",
+    "reason": "13为墙面；15包括控制面板；16/publication20在把手附近但混邻接结构。点距7.015mm不能抵消89.43%部件纯度失败。"
+  },
+  {
+    "run": "OpenMicrowave_seed3_20261211T150106Z_033c48",
+    "kind": "publication",
+    "record_id": 20,
+    "region_record_id": 16,
+    "image": "OpenMicrowave_seed3_20261211T150106Z_033c48_publication_20.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/OpenMicrowave_seed3_20261211T150106Z_033c48/independent_review/binding_20.png",
+    "original_sha256": "77a8804857386fe26fd55d68fe73d9d4e8e779a7770c98be45e78abe7bde72d6",
+    "derived_sha256": "90098d622455cbbf8a852a09e67176eb23551d5f3dd69c7c7d25af371def2afc",
+    "bounds": [
+      253,
+      0,
+      388,
+      193
+    ],
+    "visual_review": "reviewed_by_assistant",
+    "reason": "13为墙面；15包括控制面板；16/publication20在把手附近但混邻接结构。点距7.015mm不能抵消89.43%部件纯度失败。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T150412Z_f6ad32",
+    "kind": "candidate",
+    "record_id": 9,
+    "region_record_id": 9,
+    "image": "TurnOnSinkFaucet_seed3_20261211T150412Z_f6ad32_candidate_9.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/TurnOnSinkFaucet_seed3_20261211T150412Z_f6ad32/independent_review/region_9.png",
+    "original_sha256": "6c4e42fd0ebfa4f4c9c31ce76af9d34025af0fff0291dc914e7b08428c15f6d4",
+    "derived_sha256": "e81c6d69608f77230e059678d17b0be2c61f8f90275f2a85d68415ddfc96be04",
+    "bounds": [
+      329,
+      0,
+      484,
+      92
+    ],
+    "visual_review": "reviewed_by_assistant",
+    "reason": "candidate9/publication14覆盖龙头本体及出水结构，未隔离控制杆。部件纯度14.19%，点距243.196mm且不在正确参考部件。"
+  },
+  {
+    "run": "TurnOnSinkFaucet_seed3_20261211T150412Z_f6ad32",
+    "kind": "publication",
+    "record_id": 14,
+    "region_record_id": 9,
+    "image": "TurnOnSinkFaucet_seed3_20261211T150412Z_f6ad32_publication_14.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/TurnOnSinkFaucet_seed3_20261211T150412Z_f6ad32/independent_review/binding_14.png",
+    "original_sha256": "6c4e42fd0ebfa4f4c9c31ce76af9d34025af0fff0291dc914e7b08428c15f6d4",
+    "derived_sha256": "e81c6d69608f77230e059678d17b0be2c61f8f90275f2a85d68415ddfc96be04",
+    "bounds": [
+      329,
+      0,
+      484,
+      92
+    ],
+    "visual_review": "reviewed_by_assistant",
+    "reason": "candidate9/publication14覆盖龙头本体及出水结构，未隔离控制杆。部件纯度14.19%，点距243.196mm且不在正确参考部件。"
+  },
+  {
+    "run": "CloseDrawer_seed3_20261211T145233Z_4e4d57",
+    "kind": "publication",
+    "record_id": 39,
+    "region_record_id": 36,
+    "image": "CloseDrawer_seed3_20261211T145233Z_4e4d57_publication_39.jpg",
+    "original_image": "/root/r11_dev_20261211_05/outputs/localization/CloseDrawer_seed3_20261211T145233Z_4e4d57/independent_review/binding_39.png",
+    "original_sha256": "5c3fe1a0213bd7a98e1de1f64d47e208c34d0a5a2abba6fffaf630fb9b6154e3",
+    "derived_sha256": "5569b3981fa052c6503022a2781a03a387d9adb95d2b95197f0e367fe3f56f84",
+    "bounds": [
+      2,
+      392,
+      299,
+      480
+    ],
+    "independent_verdict": "unknown",
+    "correction": "world publication included even when independent published_bindings omits unresolved reference",
+    "visual_review": "reviewed_by_assistant",
+    "reason": "早期candidate15前板视觉成立但已失效；29包含内侧；36及publication39为派生前板区域。独立恢复源RGB不一致，几何和纯度保持unknown，不凭视觉补为通过。"
+  }
+]

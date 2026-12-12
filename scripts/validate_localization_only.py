@@ -69,6 +69,9 @@ def main():
         temporary=Path(args.output)/'latest_summary.tmp'
         temporary.write_text(json.dumps(reports,ensure_ascii=False,indent=2),encoding='utf8')
         temporary.replace(Path(args.output)/'latest_summary.json')
+        if report.get('program_status')=='evidence_trace_incomplete' or (
+            report.get('program_status')=='interrupted' and 'evidence_trace_unavailable' in report.get('error','')):
+            raise SystemExit('evidence recording failed; preserve partial effects and stop cohort, no next episode or automatic replay')
         if report.get('program_status')=='interrupted' and rendering_failure(report.get('error','')):
             raise SystemExit('rendering backend initialization failed; preserve evidence and stop batch')
         if report.get('program_status')=='interrupted' and 'local_model_relay' in report.get('error',''):

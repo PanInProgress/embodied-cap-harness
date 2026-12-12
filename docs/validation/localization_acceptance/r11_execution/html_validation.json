@@ -1,0 +1,23 @@
+[
+  {
+    "task": "CloseDrawer",
+    "rounds": 14,
+    "images": 100,
+    "html_sha256": "3bb7422f7a5bd408f4218b128db9618f6a7c40e6668c311266d9c5d4a01415d1",
+    "path": "outputs\\r11\\dev05_full\\collection\\CloseDrawer_seed3_20261211T145233Z_4e4d57_rounds.html"
+  },
+  {
+    "task": "OpenMicrowave",
+    "rounds": 5,
+    "images": 47,
+    "html_sha256": "3ff570b9aeb509ee6deac0e5c77adbfc19eafdb44ed04fa71c8d0208f222e4fc",
+    "path": "outputs\\r11\\dev05_full\\collection\\OpenMicrowave_seed3_20261211T150106Z_033c48_rounds.html"
+  },
+  {
+    "task": "TurnOnSinkFaucet",
+    "rounds": 5,
+    "images": 30,
+    "html_sha256": "e21d872c6f290352572c0e67ff3e00663354ea48006b605bd79b56a153ea749a",
+    "path": "outputs\\r11\\dev05_full\\collection\\TurnOnSinkFaucet_seed3_20261211T150412Z_f6ad32_rounds.html"
+  }
+]

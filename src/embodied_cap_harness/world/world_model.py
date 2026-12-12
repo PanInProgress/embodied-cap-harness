@@ -151,6 +151,21 @@ class WorldService(WorldQueries,WorldMemory):
     def flush_evidence(self):
         if self._archive_writer is not None:self._archive_writer.flush()
 
+    def retain_episode_evidence(self):
+        """Retain observations before RAM eviction, without changing measured state."""
+        if self.evidence_root is None:raise ValueError('episode evidence directory required')
+        retained=dict(self._raw)
+        retained.update({f.observation_id:f for f in self._current})
+        retained.update(self._keyframes)
+        self.archive_all=True
+        for uid,frame in retained.items():
+            prior=dict(self._observations.get(uid,{}))
+            self._archive(frame)
+            if prior:
+                prior['blob']=self._observations[uid]['blob']
+                self._observations[uid]=MappingProxyType(prior)
+        self.flush_evidence()
+
     def close(self):
         if self._archive_writer is not None:self._archive_writer.close()
 
@@ -547,7 +562,15 @@ class WorldService(WorldQueries,WorldMemory):
         for oid,meta in snap.observations.items():
             meta=dict(meta)
             if oid not in retained:
-                meta.pop('blob',None);meta['image_retained']=False;observations.append(meta);continue
+                blob=meta.get('blob')
+                if blob and self.evidence_root:
+                    import os
+                    source=self.evidence_root/blob
+                    if not source.is_file():raise FileNotFoundError('archived observation missing: '+oid)
+                    meta['blob']=os.path.relpath(source,root)
+                    meta['image_retained']=True
+                else:meta.pop('blob',None);meta['image_retained']=False
+                observations.append(meta);continue
             name=hashlib.sha256(oid.encode()).hexdigest()+'.npz'
             relative=os.path.relpath(shared/name,root)
             target=root/relative;target.parent.mkdir(exist_ok=True)
